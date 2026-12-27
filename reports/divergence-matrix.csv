@@ -1,0 +1,1137 @@
+adapter,adapter_version,case,host,version,status,key,expected,actual,kind,prior_art,error,tags,error_parity
+paramiko,5.1.0,list-sendenv-accumulate,alpha,9.6p1,silently_wrong,sendenv,"[""FOO"", ""BAR"", ""BAZ""]","[""FOO""]",value,,,list;sendenv,false
+paramiko,5.1.0,list-sendenv-accumulate,alpha,9.9p2,silently_wrong,sendenv,"[""FOO"", ""BAR"", ""BAZ""]","[""FOO""]",value,,,list;sendenv,false
+paramiko,5.1.0,list-sendenv-accumulate,alpha,10.2p1,silently_wrong,sendenv,"[""FOO"", ""BAR"", ""BAZ""]","[""FOO""]",value,,,list;sendenv,false
+paramiko,5.1.0,list-sendenv-across-blocks,alpha,9.6p1,silently_wrong,sendenv,"[""A"", ""B""]","[""A""]",value,,,list;sendenv,false
+paramiko,5.1.0,list-sendenv-across-blocks,alpha,9.9p2,silently_wrong,sendenv,"[""A"", ""B""]","[""A""]",value,,,list;sendenv,false
+paramiko,5.1.0,list-sendenv-across-blocks,alpha,10.2p1,silently_wrong,sendenv,"[""A"", ""B""]","[""A""]",value,,,list;sendenv,false
+paramiko,5.1.0,list-certificatefile-accumulate,alpha,9.6p1,silently_wrong,certificatefile,"[""~/.ssh/c1-cert.pub"", ""~/.ssh/c2-cert.pub""]","[""~/.ssh/c1-cert.pub""]",value,,,list;certificatefile,false
+paramiko,5.1.0,list-certificatefile-accumulate,alpha,9.9p2,silently_wrong,certificatefile,"[""~/.ssh/c1-cert.pub"", ""~/.ssh/c2-cert.pub""]","[""~/.ssh/c1-cert.pub""]",value,,,list;certificatefile,false
+paramiko,5.1.0,list-certificatefile-accumulate,alpha,10.2p1,silently_wrong,certificatefile,"[""~/.ssh/c1-cert.pub"", ""~/.ssh/c2-cert.pub""]","[""~/.ssh/c1-cert.pub""]",value,,,list;certificatefile,false
+paramiko,5.1.0,include-relative-glob-sorted,alpha,9.6p1,documented_gap,port,"[""2201""]","[""22""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,include-relative-glob-sorted,alpha,9.6p1,documented_gap,serveraliveinterval,"[""15""]","[""0""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,include-relative-glob-sorted,alpha,9.6p1,documented_gap,user,"[""included""]","[""main""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,include-relative-glob-sorted,alpha,9.9p2,documented_gap,port,"[""2201""]","[""22""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,include-relative-glob-sorted,alpha,9.9p2,documented_gap,serveraliveinterval,"[""15""]","[""0""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,include-relative-glob-sorted,alpha,9.9p2,documented_gap,user,"[""included""]","[""main""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,include-relative-glob-sorted,alpha,10.2p1,documented_gap,port,"[""2201""]","[""22""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,include-relative-glob-sorted,alpha,10.2p1,documented_gap,serveraliveinterval,"[""15""]","[""0""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,include-relative-glob-sorted,alpha,10.2p1,documented_gap,user,"[""included""]","[""main""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,include-relative-single,alpha,9.6p1,documented_gap,port,"[""2201""]","[""2299""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,include-relative-single,alpha,9.6p1,documented_gap,user,"[""included""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,include-relative-single,alpha,9.9p2,documented_gap,port,"[""2201""]","[""2299""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,include-relative-single,alpha,9.9p2,documented_gap,user,"[""included""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,include-relative-single,alpha,10.2p1,documented_gap,port,"[""2201""]","[""2299""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,include-relative-single,alpha,10.2p1,documented_gap,user,"[""included""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,include-tilde-glob,alpha,9.6p1,documented_gap,port,"[""2255""]","[""22""]",documented,paramiko-include-unsupported,,include;include-tilde,false
+paramiko,5.1.0,include-tilde-glob,alpha,9.6p1,documented_gap,user,"[""tildeuser""]","[""main""]",documented,paramiko-include-unsupported,,include;include-tilde,false
+paramiko,5.1.0,include-tilde-glob,alpha,9.9p2,documented_gap,port,"[""2255""]","[""22""]",documented,paramiko-include-unsupported,,include;include-tilde,false
+paramiko,5.1.0,include-tilde-glob,alpha,9.9p2,documented_gap,user,"[""tildeuser""]","[""main""]",documented,paramiko-include-unsupported,,include;include-tilde,false
+paramiko,5.1.0,include-tilde-glob,alpha,10.2p1,documented_gap,port,"[""2255""]","[""22""]",documented,paramiko-include-unsupported,,include;include-tilde,false
+paramiko,5.1.0,include-tilde-glob,alpha,10.2p1,documented_gap,user,"[""tildeuser""]","[""main""]",documented,paramiko-include-unsupported,,include;include-tilde,false
+paramiko,5.1.0,include-absolute-path,alpha,9.6p1,documented_gap,port,"[""2266""]","[""22""]",documented,paramiko-include-unsupported,,include;include-absolute,false
+paramiko,5.1.0,include-absolute-path,alpha,9.6p1,documented_gap,user,"[""absuser""]","[""main""]",documented,paramiko-include-unsupported,,include;include-absolute,false
+paramiko,5.1.0,include-absolute-path,alpha,9.9p2,documented_gap,port,"[""2266""]","[""22""]",documented,paramiko-include-unsupported,,include;include-absolute,false
+paramiko,5.1.0,include-absolute-path,alpha,9.9p2,documented_gap,user,"[""absuser""]","[""main""]",documented,paramiko-include-unsupported,,include;include-absolute,false
+paramiko,5.1.0,include-absolute-path,alpha,10.2p1,documented_gap,port,"[""2266""]","[""22""]",documented,paramiko-include-unsupported,,include;include-absolute,false
+paramiko,5.1.0,include-absolute-path,alpha,10.2p1,documented_gap,user,"[""absuser""]","[""main""]",documented,paramiko-include-unsupported,,include;include-absolute,false
+paramiko,5.1.0,include-multiple-patterns,alpha,9.6p1,documented_gap,port,"[""2277""]","[""22""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,include-multiple-patterns,alpha,9.6p1,documented_gap,user,"[""froma""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,include-multiple-patterns,alpha,9.9p2,documented_gap,port,"[""2277""]","[""22""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,include-multiple-patterns,alpha,9.9p2,documented_gap,user,"[""froma""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,include-multiple-patterns,alpha,10.2p1,documented_gap,port,"[""2277""]","[""22""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,include-multiple-patterns,alpha,10.2p1,documented_gap,user,"[""froma""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,include-inside-host-with-star,alpha,9.6p1,documented_gap,compression,"[""yes""]","[""no""]",documented,paramiko-include-unsupported,,include,false
+paramiko,5.1.0,include-inside-host-with-star,alpha,9.6p1,documented_gap,user,"[""alice""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include,false
+paramiko,5.1.0,include-inside-host-with-star,alpha,9.9p2,documented_gap,compression,"[""yes""]","[""no""]",documented,paramiko-include-unsupported,,include,false
+paramiko,5.1.0,include-inside-host-with-star,alpha,9.9p2,documented_gap,user,"[""alice""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include,false
+paramiko,5.1.0,include-inside-host-with-star,alpha,10.2p1,documented_gap,compression,"[""yes""]","[""no""]",documented,paramiko-include-unsupported,,include,false
+paramiko,5.1.0,include-inside-host-with-star,alpha,10.2p1,documented_gap,user,"[""alice""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include,false
+paramiko,5.1.0,include-inside-match-all,alpha,9.6p1,documented_gap,compression,"[""yes""]","[""no""]",documented,paramiko-include-unsupported,,include;include-match;match-all,false
+paramiko,5.1.0,include-inside-match-all,alpha,9.6p1,documented_gap,port,"[""2244""]","[""22""]",documented,paramiko-include-unsupported,,include;include-match;match-all,false
+paramiko,5.1.0,include-inside-match-all,alpha,9.6p1,documented_gap,serveraliveinterval,"[""44""]","[""0""]",documented,paramiko-include-unsupported,,include;include-match;match-all,false
+paramiko,5.1.0,include-inside-match-all,alpha,9.9p2,documented_gap,compression,"[""yes""]","[""no""]",documented,paramiko-include-unsupported,,include;include-match;match-all,false
+paramiko,5.1.0,include-inside-match-all,alpha,9.9p2,documented_gap,port,"[""2244""]","[""22""]",documented,paramiko-include-unsupported,,include;include-match;match-all,false
+paramiko,5.1.0,include-inside-match-all,alpha,9.9p2,documented_gap,serveraliveinterval,"[""44""]","[""0""]",documented,paramiko-include-unsupported,,include;include-match;match-all,false
+paramiko,5.1.0,include-inside-match-all,alpha,10.2p1,documented_gap,compression,"[""yes""]","[""no""]",documented,paramiko-include-unsupported,,include;include-match;match-all,false
+paramiko,5.1.0,include-inside-match-all,alpha,10.2p1,documented_gap,port,"[""2244""]","[""22""]",documented,paramiko-include-unsupported,,include;include-match;match-all,false
+paramiko,5.1.0,include-inside-match-all,alpha,10.2p1,documented_gap,serveraliveinterval,"[""44""]","[""0""]",documented,paramiko-include-unsupported,,include;include-match;match-all,false
+paramiko,5.1.0,include-nested,alpha,9.6p1,documented_gap,port,"[""2201""]","[""22""]",documented,paramiko-include-unsupported,,include,false
+paramiko,5.1.0,include-nested,alpha,9.6p1,documented_gap,user,"[""deep""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include,false
+paramiko,5.1.0,include-nested,alpha,9.9p2,documented_gap,port,"[""2201""]","[""22""]",documented,paramiko-include-unsupported,,include,false
+paramiko,5.1.0,include-nested,alpha,9.9p2,documented_gap,user,"[""deep""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include,false
+paramiko,5.1.0,include-nested,alpha,10.2p1,documented_gap,port,"[""2201""]","[""22""]",documented,paramiko-include-unsupported,,include,false
+paramiko,5.1.0,include-nested,alpha,10.2p1,documented_gap,user,"[""deep""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include,false
+paramiko,5.1.0,include-order-before-host,alpha,9.6p1,documented_gap,port,"[""2201""]","[""2222""]",documented,paramiko-include-unsupported,,include;first-value,false
+paramiko,5.1.0,include-order-before-host,alpha,9.9p2,documented_gap,port,"[""2201""]","[""2222""]",documented,paramiko-include-unsupported,,include;first-value,false
+paramiko,5.1.0,include-order-before-host,alpha,10.2p1,documented_gap,port,"[""2201""]","[""2222""]",documented,paramiko-include-unsupported,,include;first-value,false
+paramiko,5.1.0,include-main-before-include,alpha,9.6p1,documented_gap,serveraliveinterval,"[""12""]","[""0""]",documented,paramiko-include-unsupported,,include;first-value,false
+paramiko,5.1.0,include-main-before-include,alpha,9.9p2,documented_gap,serveraliveinterval,"[""12""]","[""0""]",documented,paramiko-include-unsupported,,include;first-value,false
+paramiko,5.1.0,include-main-before-include,alpha,10.2p1,documented_gap,serveraliveinterval,"[""12""]","[""0""]",documented,paramiko-include-unsupported,,include;first-value,false
+paramiko,5.1.0,include-match-final,alpha,9.6p1,documented_gap,port,"[""2299""]","[""22""]",documented,paramiko-include-unsupported,,include;match-final-all,false
+paramiko,5.1.0,include-match-final,alpha,9.9p2,documented_gap,port,"[""2299""]","[""22""]",documented,paramiko-include-unsupported,,include;match-final-all,false
+paramiko,5.1.0,include-match-final,alpha,10.2p1,documented_gap,port,"[""2299""]","[""22""]",documented,paramiko-include-unsupported,,include;match-final-all,false
+paramiko,5.1.0,include-keyword-case,alpha,9.6p1,documented_gap,port,"[""2201""]","[""2222""]",documented,paramiko-include-unsupported,,include;case,false
+paramiko,5.1.0,include-keyword-case,alpha,9.6p1,documented_gap,user,"[""included""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include;case,false
+paramiko,5.1.0,include-keyword-case,alpha,9.9p2,documented_gap,port,"[""2201""]","[""2222""]",documented,paramiko-include-unsupported,,include;case,false
+paramiko,5.1.0,include-keyword-case,alpha,9.9p2,documented_gap,user,"[""included""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include;case,false
+paramiko,5.1.0,include-keyword-case,alpha,10.2p1,documented_gap,port,"[""2201""]","[""2222""]",documented,paramiko-include-unsupported,,include;case,false
+paramiko,5.1.0,include-keyword-case,alpha,10.2p1,documented_gap,user,"[""included""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include;case,false
+paramiko,5.1.0,include-quoted-space-path,alpha,9.6p1,documented_gap,port,"[""2201""]","[""2299""]",documented,paramiko-include-unsupported,,include;quoting,false
+paramiko,5.1.0,include-quoted-space-path,alpha,9.6p1,documented_gap,user,"[""spaced""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include;quoting,false
+paramiko,5.1.0,include-quoted-space-path,alpha,9.9p2,documented_gap,port,"[""2201""]","[""2299""]",documented,paramiko-include-unsupported,,include;quoting,false
+paramiko,5.1.0,include-quoted-space-path,alpha,9.9p2,documented_gap,user,"[""spaced""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include;quoting,false
+paramiko,5.1.0,include-quoted-space-path,alpha,10.2p1,documented_gap,port,"[""2201""]","[""2299""]",documented,paramiko-include-unsupported,,include;quoting,false
+paramiko,5.1.0,include-quoted-space-path,alpha,10.2p1,documented_gap,user,"[""spaced""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include;quoting,false
+paramiko,5.1.0,include-excludes-included-host-other-query,beta,9.6p1,documented_gap,user,"[""betauser""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include,false
+paramiko,5.1.0,include-excludes-included-host-other-query,beta,9.9p2,documented_gap,user,"[""betauser""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include,false
+paramiko,5.1.0,include-excludes-included-host-other-query,beta,10.2p1,documented_gap,user,"[""betauser""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include,false
+paramiko,5.1.0,match-final-basic,alpha,9.6p1,clean_refusal,,,,refusal,paramiko-match-final-all,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',match;match-final;match-final-all,false
+paramiko,5.1.0,match-final-basic,alpha,9.9p2,clean_refusal,,,,refusal,paramiko-match-final-all,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',match;match-final;match-final-all,false
+paramiko,5.1.0,match-final-basic,alpha,10.2p1,clean_refusal,,,,refusal,paramiko-match-final-all,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',match;match-final;match-final-all,false
+paramiko,5.1.0,match-final-basic,other,9.6p1,clean_refusal,,,,refusal,paramiko-match-final-all,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',match;match-final;match-final-all,false
+paramiko,5.1.0,match-final-basic,other,9.9p2,clean_refusal,,,,refusal,paramiko-match-final-all,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',match;match-final;match-final-all,false
+paramiko,5.1.0,match-final-basic,other,10.2p1,clean_refusal,,,,refusal,paramiko-match-final-all,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',match;match-final;match-final-all,false
+paramiko,5.1.0,match-final-first-value,beta,9.6p1,clean_refusal,,,,refusal,paramiko-match-final-all,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',match;match-final;match-final-all;first-value,false
+paramiko,5.1.0,match-final-first-value,beta,9.9p2,clean_refusal,,,,refusal,paramiko-match-final-all,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',match;match-final;match-final-all;first-value,false
+paramiko,5.1.0,match-final-first-value,beta,10.2p1,clean_refusal,,,,refusal,paramiko-match-final-all,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',match;match-final;match-final-all;first-value,false
+paramiko,5.1.0,match-final-before-host,alpha,9.6p1,clean_refusal,,,,refusal,paramiko-match-final-all,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',match;match-final;match-final-all;first-value,false
+paramiko,5.1.0,match-final-before-host,alpha,9.9p2,clean_refusal,,,,refusal,paramiko-match-final-all,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',match;match-final;match-final-all;first-value,false
+paramiko,5.1.0,match-final-before-host,alpha,10.2p1,clean_refusal,,,,refusal,paramiko-match-final-all,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',match;match-final;match-final-all;first-value,false
+paramiko,5.1.0,match-final-alone,beta,9.6p1,clean_refusal,,,,refusal,paramiko-match-final-all,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',match;match-final;match-final-all,false
+paramiko,5.1.0,match-final-alone,beta,9.9p2,clean_refusal,,,,refusal,paramiko-match-final-all,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',match;match-final;match-final-all,false
+paramiko,5.1.0,match-final-alone,beta,10.2p1,clean_refusal,,,,refusal,paramiko-match-final-all,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',match;match-final;match-final-all,false
+paramiko,5.1.0,match-final-with-host-match,alpha,9.6p1,clean_refusal,,,,refusal,paramiko-match-final-all,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',match;match-final;match-final-all;match-host,false
+paramiko,5.1.0,match-final-with-host-match,alpha,9.9p2,clean_refusal,,,,refusal,paramiko-match-final-all,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',match;match-final;match-final-all;match-host,false
+paramiko,5.1.0,match-final-with-host-match,alpha,10.2p1,clean_refusal,,,,refusal,paramiko-match-final-all,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',match;match-final;match-final-all;match-host,false
+paramiko,5.1.0,match-exec-in-include,alpha,9.6p1,documented_gap,port,"[""2244""]","[""22""]",documented,paramiko-include-unsupported,,match;match-exec;include,false
+paramiko,5.1.0,match-exec-in-include,alpha,9.9p2,documented_gap,port,"[""2244""]","[""22""]",documented,paramiko-include-unsupported,,match;match-exec;include,false
+paramiko,5.1.0,match-exec-in-include,alpha,10.2p1,documented_gap,port,"[""2244""]","[""22""]",documented,paramiko-include-unsupported,,match;match-exec;include,false
+paramiko,5.1.0,syntax-inline-comments,alpha,9.6p1,documented_gap,port,"[""2222""]","[""2222 # port""]",documented,paramiko-trailing-comments,,quoting;comments,false
+paramiko,5.1.0,syntax-inline-comments,alpha,9.6p1,documented_gap,user,"[""alice""]","[""alice # trailing comment""]",documented,paramiko-trailing-comments,,quoting;comments,false
+paramiko,5.1.0,syntax-inline-comments,alpha,9.9p2,documented_gap,port,"[""2222""]","[""2222 # port""]",documented,paramiko-trailing-comments,,quoting;comments,false
+paramiko,5.1.0,syntax-inline-comments,alpha,9.9p2,documented_gap,user,"[""alice""]","[""alice # trailing comment""]",documented,paramiko-trailing-comments,,quoting;comments,false
+paramiko,5.1.0,syntax-inline-comments,alpha,10.2p1,documented_gap,port,"[""2222""]","[""2222 # port""]",documented,paramiko-trailing-comments,,quoting;comments,false
+paramiko,5.1.0,syntax-inline-comments,alpha,10.2p1,documented_gap,user,"[""alice""]","[""alice # trailing comment""]",documented,paramiko-trailing-comments,,quoting;comments,false
+paramiko,5.1.0,syntax-single-quotes-literal,alpha,9.6p1,silently_wrong,user,"[""alice""]","[""'alice'""]",value,,,quoting,false
+paramiko,5.1.0,syntax-single-quotes-literal,alpha,9.9p2,silently_wrong,user,"[""alice""]","[""'alice'""]",value,,,quoting,false
+paramiko,5.1.0,syntax-single-quotes-literal,alpha,10.2p1,silently_wrong,user,"[""alice""]","[""'alice'""]",value,,,quoting,false
+paramiko,5.1.0,version-proxyjump-space-after-comma,alpha,9.6p1,silently_wrong,,[],,error_parity,,,quoting;proxyjump;version-difference,true
+paramiko,5.1.0,version-proxyjump-space-after-comma,alpha,9.9p2,silently_wrong,,[],,error_parity,,,quoting;proxyjump;version-difference,true
+paramiko,5.1.0,unknown-option-rejected,alpha,9.6p1,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+paramiko,5.1.0,unknown-option-rejected,alpha,9.9p2,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+paramiko,5.1.0,unknown-option-rejected,alpha,10.2p1,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+paramiko,5.1.0,unknown-option-typo-known,alpha,9.6p1,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+paramiko,5.1.0,unknown-option-typo-known,alpha,9.9p2,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+paramiko,5.1.0,unknown-option-typo-known,alpha,10.2p1,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+paramiko,5.1.0,unknown-option-ignoreunknown-invalid-port,alpha,9.6p1,silently_wrong,,[],,error_parity,,,unknown;ignoreunknown;error-parity,true
+paramiko,5.1.0,unknown-option-ignoreunknown-invalid-port,alpha,9.9p2,silently_wrong,,[],,error_parity,,,unknown;ignoreunknown;error-parity,true
+paramiko,5.1.0,unknown-option-ignoreunknown-invalid-port,alpha,10.2p1,silently_wrong,,[],,error_parity,,,unknown;ignoreunknown;error-parity,true
+paramiko,5.1.0,tokens-hostname-percent-n-error,alpha,9.6p1,silently_wrong,,[],,error_parity,,,tokens;error-parity,true
+paramiko,5.1.0,tokens-hostname-percent-n-error,alpha,9.9p2,silently_wrong,,[],,error_parity,,,tokens;error-parity,true
+paramiko,5.1.0,tokens-hostname-percent-n-error,alpha,10.2p1,silently_wrong,,[],,error_parity,,,tokens;error-parity,true
+paramiko,5.1.0,realistic-work-config,prod-bastion,9.6p1,clean_refusal,,,,refusal,paramiko-match-final-all;paramiko-include-unsupported,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',realistic;include;match-final-all;wildcard,false
+paramiko,5.1.0,realistic-work-config,prod-bastion,9.9p2,clean_refusal,,,,refusal,paramiko-match-final-all;paramiko-include-unsupported,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',realistic;include;match-final-all;wildcard,false
+paramiko,5.1.0,realistic-work-config,prod-bastion,10.2p1,clean_refusal,,,,refusal,paramiko-match-final-all;paramiko-include-unsupported,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',realistic;include;match-final-all;wildcard,false
+paramiko,5.1.0,realistic-work-config,prod-web-01,9.6p1,clean_refusal,,,,refusal,paramiko-match-final-all;paramiko-include-unsupported,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',realistic;include;match-final-all;wildcard,false
+paramiko,5.1.0,realistic-work-config,prod-web-01,9.9p2,clean_refusal,,,,refusal,paramiko-match-final-all;paramiko-include-unsupported,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',realistic;include;match-final-all;wildcard,false
+paramiko,5.1.0,realistic-work-config,prod-web-01,10.2p1,clean_refusal,,,,refusal,paramiko-match-final-all;paramiko-include-unsupported,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',realistic;include;match-final-all;wildcard,false
+paramiko,5.1.0,realistic-work-config,other,9.6p1,clean_refusal,,,,refusal,paramiko-match-final-all;paramiko-include-unsupported,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',realistic;include;match-final-all;wildcard,false
+paramiko,5.1.0,realistic-work-config,other,9.9p2,clean_refusal,,,,refusal,paramiko-match-final-all;paramiko-include-unsupported,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',realistic;include;match-final-all;wildcard,false
+paramiko,5.1.0,realistic-work-config,other,10.2p1,clean_refusal,,,,refusal,paramiko-match-final-all;paramiko-include-unsupported,ConfigParseError: Match does not allow 'all' mixed with anything but 'canonical',realistic;include;match-final-all;wildcard,false
+paramiko,5.1.0,realistic-dropin-overrides,web,9.6p1,documented_gap,identityfile,"[""~/.ssh/id_work""]",[],documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,realistic-dropin-overrides,web,9.6p1,documented_gap,port,"[""2201""]","[""22""]",documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,realistic-dropin-overrides,web,9.6p1,documented_gap,serveraliveinterval,"[""20""]","[""0""]",documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,realistic-dropin-overrides,web,9.6p1,documented_gap,user,"[""defaultuser""]","[""ubuntu""]",documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,realistic-dropin-overrides,web,9.9p2,documented_gap,identityfile,"[""~/.ssh/id_work""]",[],documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,realistic-dropin-overrides,web,9.9p2,documented_gap,port,"[""2201""]","[""22""]",documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,realistic-dropin-overrides,web,9.9p2,documented_gap,serveraliveinterval,"[""20""]","[""0""]",documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,realistic-dropin-overrides,web,9.9p2,documented_gap,user,"[""defaultuser""]","[""ubuntu""]",documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,realistic-dropin-overrides,web,10.2p1,documented_gap,identityfile,"[""~/.ssh/id_work""]",[],documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,realistic-dropin-overrides,web,10.2p1,documented_gap,port,"[""2201""]","[""22""]",documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,realistic-dropin-overrides,web,10.2p1,documented_gap,serveraliveinterval,"[""20""]","[""0""]",documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,realistic-dropin-overrides,web,10.2p1,documented_gap,user,"[""defaultuser""]","[""ubuntu""]",documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,realistic-dropin-overrides,db,9.6p1,documented_gap,identityfile,"[""~/.ssh/id_work""]",[],documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,realistic-dropin-overrides,db,9.6p1,documented_gap,port,"[""5432""]","[""22""]",documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,realistic-dropin-overrides,db,9.6p1,documented_gap,serveraliveinterval,"[""20""]","[""0""]",documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,realistic-dropin-overrides,db,9.6p1,documented_gap,user,"[""defaultuser""]","[""ubuntu""]",documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,realistic-dropin-overrides,db,9.9p2,documented_gap,identityfile,"[""~/.ssh/id_work""]",[],documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,realistic-dropin-overrides,db,9.9p2,documented_gap,port,"[""5432""]","[""22""]",documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,realistic-dropin-overrides,db,9.9p2,documented_gap,serveraliveinterval,"[""20""]","[""0""]",documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,realistic-dropin-overrides,db,9.9p2,documented_gap,user,"[""defaultuser""]","[""ubuntu""]",documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,realistic-dropin-overrides,db,10.2p1,documented_gap,identityfile,"[""~/.ssh/id_work""]",[],documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,realistic-dropin-overrides,db,10.2p1,documented_gap,port,"[""5432""]","[""22""]",documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,realistic-dropin-overrides,db,10.2p1,documented_gap,serveraliveinterval,"[""20""]","[""0""]",documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,realistic-dropin-overrides,db,10.2p1,documented_gap,user,"[""defaultuser""]","[""ubuntu""]",documented,paramiko-include-unsupported,,realistic;include-relative;first-value,false
+paramiko,5.1.0,russh-inline-comment-in-host-block,alpha,9.6p1,documented_gap,user,"[""alice""]","[""alice # note""]",documented,paramiko-trailing-comments,,comments;quoting,false
+paramiko,5.1.0,russh-inline-comment-in-host-block,alpha,9.9p2,documented_gap,user,"[""alice""]","[""alice # note""]",documented,paramiko-trailing-comments,,comments;quoting,false
+paramiko,5.1.0,russh-inline-comment-in-host-block,alpha,10.2p1,documented_gap,user,"[""alice""]","[""alice # note""]",documented,paramiko-trailing-comments,,comments;quoting,false
+paramiko,5.1.0,russh-invalid-port-error,alpha,9.6p1,silently_wrong,,[],,error_parity,,,value;error-parity,true
+paramiko,5.1.0,russh-invalid-port-error,alpha,9.9p2,silently_wrong,,[],,error_parity,,,value;error-parity,true
+paramiko,5.1.0,russh-invalid-port-error,alpha,10.2p1,silently_wrong,,[],,error_parity,,,value;error-parity,true
+paramiko,5.1.0,node-include-relative,alpha,9.6p1,documented_gap,port,"[""2201""]","[""22""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,node-include-relative,alpha,9.6p1,documented_gap,user,"[""included""]","[""main""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,node-include-relative,alpha,9.9p2,documented_gap,port,"[""2201""]","[""22""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,node-include-relative,alpha,9.9p2,documented_gap,user,"[""included""]","[""main""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,node-include-relative,alpha,10.2p1,documented_gap,port,"[""2201""]","[""22""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,node-include-relative,alpha,10.2p1,documented_gap,user,"[""included""]","[""main""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,node-sendenv-two-lines,alpha,9.6p1,silently_wrong,sendenv,"[""FOO"", ""BAR""]","[""FOO""]",value,,,list;sendenv,false
+paramiko,5.1.0,node-sendenv-two-lines,alpha,9.9p2,silently_wrong,sendenv,"[""FOO"", ""BAR""]","[""FOO""]",value,,,list;sendenv,false
+paramiko,5.1.0,node-sendenv-two-lines,alpha,10.2p1,silently_wrong,sendenv,"[""FOO"", ""BAR""]","[""FOO""]",value,,,list;sendenv,false
+paramiko,5.1.0,node-certificatefile-two-lines,alpha,9.6p1,silently_wrong,certificatefile,"[""~/.ssh/c1.pub"", ""~/.ssh/c2.pub""]","[""~/.ssh/c1.pub""]",value,,,list;certificatefile,false
+paramiko,5.1.0,node-certificatefile-two-lines,alpha,9.9p2,silently_wrong,certificatefile,"[""~/.ssh/c1.pub"", ""~/.ssh/c2.pub""]","[""~/.ssh/c1.pub""]",value,,,list;certificatefile,false
+paramiko,5.1.0,node-certificatefile-two-lines,alpha,10.2p1,silently_wrong,certificatefile,"[""~/.ssh/c1.pub"", ""~/.ssh/c2.pub""]","[""~/.ssh/c1.pub""]",value,,,list;certificatefile,false
+paramiko,5.1.0,host-pattern-bracket-literal,host0,9.6p1,silently_wrong,user,"[""ubuntu""]","[""bracket""]",value,,,host;wildcard,false
+paramiko,5.1.0,host-pattern-bracket-literal,host0,9.9p2,silently_wrong,user,"[""ubuntu""]","[""bracket""]",value,,,host;wildcard,false
+paramiko,5.1.0,host-pattern-bracket-literal,host0,10.2p1,silently_wrong,user,"[""ubuntu""]","[""bracket""]",value,,,host;wildcard,false
+paramiko,5.1.0,include-relative-base-is-dot-ssh,alpha,9.6p1,documented_gap,user,"[""fromdotssh""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,include-relative-base-is-dot-ssh,alpha,9.9p2,documented_gap,user,"[""fromdotssh""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include;include-relative,false
+paramiko,5.1.0,include-relative-base-is-dot-ssh,alpha,10.2p1,documented_gap,user,"[""fromdotssh""]","[""ubuntu""]",documented,paramiko-include-unsupported,,include;include-relative,false
+asyncssh,2.25.0,host-case-sensitive-lower,GOOD.EXAMPLE.COM,9.6p1,silently_wrong,user,"[""ubuntu""]","[""lower""]",value,,,host;case,false
+asyncssh,2.25.0,host-case-sensitive-lower,GOOD.EXAMPLE.COM,9.9p2,silently_wrong,user,"[""ubuntu""]","[""lower""]",value,,,host;case,false
+asyncssh,2.25.0,host-case-sensitive-lower,GOOD.EXAMPLE.COM,10.2p1,silently_wrong,user,"[""ubuntu""]","[""lower""]",value,,,host;case,false
+asyncssh,2.25.0,host-case-pattern-upper,web1.example.com,9.6p1,silently_wrong,user,"[""ubuntu""]","[""upper""]",value,,,host;case,false
+asyncssh,2.25.0,host-case-pattern-upper,web1.example.com,9.9p2,silently_wrong,user,"[""ubuntu""]","[""upper""]",value,,,host;case,false
+asyncssh,2.25.0,host-case-pattern-upper,web1.example.com,10.2p1,silently_wrong,user,"[""ubuntu""]","[""upper""]",value,,,host;case,false
+asyncssh,2.25.0,host-comma-literal,alpha,9.6p1,silently_wrong,user,"[""ubuntu""]","[""comma""]",value,,,host,false
+asyncssh,2.25.0,host-comma-literal,alpha,9.9p2,silently_wrong,user,"[""ubuntu""]","[""comma""]",value,,,host,false
+asyncssh,2.25.0,host-comma-literal,alpha,10.2p1,silently_wrong,user,"[""ubuntu""]","[""comma""]",value,,,host,false
+asyncssh,2.25.0,list-localforward-accumulate,alpha,9.6p1,unsupported,localforward,"["":8080->localhost:80"", "":8081->localhost:81""]",[],unsupported,,,list;localforward,false
+asyncssh,2.25.0,list-localforward-accumulate,alpha,9.9p2,unsupported,localforward,"["":8080->localhost:80"", "":8081->localhost:81""]",[],unsupported,,,list;localforward,false
+asyncssh,2.25.0,list-localforward-accumulate,alpha,10.2p1,unsupported,localforward,"["":8080->localhost:80"", "":8081->localhost:81""]",[],unsupported,,,list;localforward,false
+asyncssh,2.25.0,list-localforward-binds,alpha,9.6p1,unsupported,localforward,"[""127.0.0.1:8080->localhost:80"", ""::1:9090->db.internal:5432""]",[],unsupported,,,list;localforward,false
+asyncssh,2.25.0,list-localforward-binds,alpha,9.9p2,unsupported,localforward,"[""127.0.0.1:8080->localhost:80"", ""::1:9090->db.internal:5432""]",[],unsupported,,,list;localforward,false
+asyncssh,2.25.0,list-localforward-binds,alpha,10.2p1,unsupported,localforward,"[""127.0.0.1:8080->localhost:80"", ""::1:9090->db.internal:5432""]",[],unsupported,,,list;localforward,false
+asyncssh,2.25.0,list-remoteforward-accumulate,alpha,9.6p1,unsupported,remoteforward,"["":9000->localhost:9001"", "":9002->localhost:9003""]",[],unsupported,,,list;remoteforward,false
+asyncssh,2.25.0,list-remoteforward-accumulate,alpha,9.9p2,unsupported,remoteforward,"["":9000->localhost:9001"", "":9002->localhost:9003""]",[],unsupported,,,list;remoteforward,false
+asyncssh,2.25.0,list-remoteforward-accumulate,alpha,10.2p1,unsupported,remoteforward,"["":9000->localhost:9001"", "":9002->localhost:9003""]",[],unsupported,,,list;remoteforward,false
+asyncssh,2.25.0,match-final-before-host,alpha,9.6p1,silently_wrong,user,"[""alice""]","[""globalfinal""]",value,,,match;match-final;match-final-all;first-value,false
+asyncssh,2.25.0,match-final-before-host,alpha,9.9p2,silently_wrong,user,"[""alice""]","[""globalfinal""]",value,,,match;match-final;match-final-all;first-value,false
+asyncssh,2.25.0,match-final-before-host,alpha,10.2p1,silently_wrong,user,"[""alice""]","[""globalfinal""]",value,,,match;match-final;match-final-all;first-value,false
+asyncssh,2.25.0,match-canonical-final-all-error,alpha,9.6p1,silently_wrong,,[],,error_parity,,,match;match-canonical;match-final-all;error-parity,true
+asyncssh,2.25.0,match-canonical-final-all-error,alpha,9.9p2,silently_wrong,,[],,error_parity,,,match;match-canonical;match-final-all;error-parity,true
+asyncssh,2.25.0,match-canonical-final-all-error,alpha,10.2p1,silently_wrong,,[],,error_parity,,,match;match-canonical;match-final-all;error-parity,true
+asyncssh,2.25.0,match-all-combined-error,alpha,9.6p1,silently_wrong,,[],,error_parity,,,match;match-all;error-parity,true
+asyncssh,2.25.0,match-all-combined-error,alpha,9.9p2,silently_wrong,,[],,error_parity,,,match;match-all;error-parity,true
+asyncssh,2.25.0,match-all-combined-error,alpha,10.2p1,silently_wrong,,[],,error_parity,,,match;match-all;error-parity,true
+asyncssh,2.25.0,match-all-final-order-error,alpha,9.6p1,silently_wrong,,[],,error_parity,,,match;match-final-all;error-parity,true
+asyncssh,2.25.0,match-all-final-order-error,alpha,9.9p2,silently_wrong,,[],,error_parity,,,match;match-final-all;error-parity,true
+asyncssh,2.25.0,match-all-final-order-error,alpha,10.2p1,silently_wrong,,[],,error_parity,,,match;match-final-all;error-parity,true
+asyncssh,2.25.0,match-all-before-final-error,alpha,9.6p1,silently_wrong,,[],,error_parity,,,match;match-all;error-parity,true
+asyncssh,2.25.0,match-all-before-final-error,alpha,9.9p2,silently_wrong,,[],,error_parity,,,match;match-all;error-parity,true
+asyncssh,2.25.0,match-all-before-final-error,alpha,10.2p1,silently_wrong,,[],,error_parity,,,match;match-all;error-parity,true
+asyncssh,2.25.0,version-proxyjump-space-after-comma,alpha,10.2p1,clean_refusal,,,,refusal,,ConfigParseError: $HOME/.ssh/config line 2: Extra data at end: jump2,quoting;proxyjump;version-difference,false
+asyncssh,2.25.0,unknown-option-rejected,alpha,9.6p1,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+asyncssh,2.25.0,unknown-option-rejected,alpha,9.9p2,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+asyncssh,2.25.0,unknown-option-rejected,alpha,10.2p1,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+asyncssh,2.25.0,unknown-option-typo-known,alpha,9.6p1,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+asyncssh,2.25.0,unknown-option-typo-known,alpha,9.9p2,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+asyncssh,2.25.0,unknown-option-typo-known,alpha,10.2p1,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+asyncssh,2.25.0,russh-stricthostkeychecking-accept-new,alpha,9.6p1,unsupported,stricthostkeychecking,"[""accept-new""]","[""ask""]",unsupported,,,value;match-none,false
+asyncssh,2.25.0,russh-stricthostkeychecking-accept-new,alpha,9.9p2,unsupported,stricthostkeychecking,"[""accept-new""]","[""ask""]",unsupported,,,value;match-none,false
+asyncssh,2.25.0,russh-stricthostkeychecking-accept-new,alpha,10.2p1,unsupported,stricthostkeychecking,"[""accept-new""]","[""ask""]",unsupported,,,value;match-none,false
+asyncssh,2.25.0,asyncssh-host-case-insensitive-pattern,WEB.Example.com,9.6p1,silently_wrong,user,"[""ubuntu""]","[""lower""]",value,,,host;case,false
+asyncssh,2.25.0,asyncssh-host-case-insensitive-pattern,WEB.Example.com,9.9p2,silently_wrong,user,"[""ubuntu""]","[""lower""]",value,,,host;case,false
+asyncssh,2.25.0,asyncssh-host-case-insensitive-pattern,WEB.Example.com,10.2p1,silently_wrong,user,"[""ubuntu""]","[""lower""]",value,,,host;case,false
+asyncssh,2.25.0,node-localforward-two-lines,alpha,9.6p1,unsupported,localforward,"["":8080->localhost:80"", "":8081->localhost:81""]",[],unsupported,,,list;localforward,false
+asyncssh,2.25.0,node-localforward-two-lines,alpha,9.9p2,unsupported,localforward,"["":8080->localhost:80"", "":8081->localhost:81""]",[],unsupported,,,list;localforward,false
+asyncssh,2.25.0,node-localforward-two-lines,alpha,10.2p1,unsupported,localforward,"["":8080->localhost:80"", "":8081->localhost:81""]",[],unsupported,,,list;localforward,false
+kevinburke-ssh_config,v1.6.0,host-wildcard-question,web,9.6p1,silently_wrong,user,"[""ubuntu""]","[""qmark""]",value,,,host;wildcard,false
+kevinburke-ssh_config,v1.6.0,host-wildcard-question,web,9.9p2,silently_wrong,user,"[""ubuntu""]","[""qmark""]",value,,,host;wildcard,false
+kevinburke-ssh_config,v1.6.0,host-wildcard-question,web,10.2p1,silently_wrong,user,"[""ubuntu""]","[""qmark""]",value,,,host;wildcard,false
+kevinburke-ssh_config,v1.6.0,host-tabs-and-spaces,alpha,9.6p1,silently_wrong,port,"[""2222""]","[""22""]",value,,,host;whitespace,false
+kevinburke-ssh_config,v1.6.0,host-tabs-and-spaces,alpha,9.6p1,silently_wrong,user,"[""alice""]","[""ubuntu""]",value,,,host;whitespace,false
+kevinburke-ssh_config,v1.6.0,host-tabs-and-spaces,alpha,9.9p2,silently_wrong,port,"[""2222""]","[""22""]",value,,,host;whitespace,false
+kevinburke-ssh_config,v1.6.0,host-tabs-and-spaces,alpha,9.9p2,silently_wrong,user,"[""alice""]","[""ubuntu""]",value,,,host;whitespace,false
+kevinburke-ssh_config,v1.6.0,host-tabs-and-spaces,alpha,10.2p1,silently_wrong,port,"[""2222""]","[""22""]",value,,,host;whitespace,false
+kevinburke-ssh_config,v1.6.0,host-tabs-and-spaces,alpha,10.2p1,silently_wrong,user,"[""alice""]","[""ubuntu""]",value,,,host;whitespace,false
+kevinburke-ssh_config,v1.6.0,host-tabs-and-spaces,beta,9.6p1,silently_wrong,port,"[""2222""]","[""22""]",value,,,host;whitespace,false
+kevinburke-ssh_config,v1.6.0,host-tabs-and-spaces,beta,9.6p1,silently_wrong,user,"[""alice""]","[""ubuntu""]",value,,,host;whitespace,false
+kevinburke-ssh_config,v1.6.0,host-tabs-and-spaces,beta,9.9p2,silently_wrong,port,"[""2222""]","[""22""]",value,,,host;whitespace,false
+kevinburke-ssh_config,v1.6.0,host-tabs-and-spaces,beta,9.9p2,silently_wrong,user,"[""alice""]","[""ubuntu""]",value,,,host;whitespace,false
+kevinburke-ssh_config,v1.6.0,host-tabs-and-spaces,beta,10.2p1,silently_wrong,port,"[""2222""]","[""22""]",value,,,host;whitespace,false
+kevinburke-ssh_config,v1.6.0,host-tabs-and-spaces,beta,10.2p1,silently_wrong,user,"[""alice""]","[""ubuntu""]",value,,,host;whitespace,false
+kevinburke-ssh_config,v1.6.0,include-match-final,alpha,9.6p1,clean_refusal,,,,refusal,,"(3, 9): Error parsing Include directive: (1, 7): ssh_config: unsupported Match criterion ""final""",include;match-final-all,false
+kevinburke-ssh_config,v1.6.0,include-match-final,alpha,9.9p2,clean_refusal,,,,refusal,,"(3, 9): Error parsing Include directive: (1, 7): ssh_config: unsupported Match criterion ""final""",include;match-final-all,false
+kevinburke-ssh_config,v1.6.0,include-match-final,alpha,10.2p1,clean_refusal,,,,refusal,,"(3, 9): Error parsing Include directive: (1, 7): ssh_config: unsupported Match criterion ""final""",include;match-final-all,false
+kevinburke-ssh_config,v1.6.0,include-quoted-space-path,alpha,9.6p1,silently_wrong,port,"[""2201""]","[""2299""]",value,,,include;quoting,false
+kevinburke-ssh_config,v1.6.0,include-quoted-space-path,alpha,9.6p1,silently_wrong,user,"[""spaced""]","[""ubuntu""]",value,,,include;quoting,false
+kevinburke-ssh_config,v1.6.0,include-quoted-space-path,alpha,9.9p2,silently_wrong,port,"[""2201""]","[""2299""]",value,,,include;quoting,false
+kevinburke-ssh_config,v1.6.0,include-quoted-space-path,alpha,9.9p2,silently_wrong,user,"[""spaced""]","[""ubuntu""]",value,,,include;quoting,false
+kevinburke-ssh_config,v1.6.0,include-quoted-space-path,alpha,10.2p1,silently_wrong,port,"[""2201""]","[""2299""]",value,,,include;quoting,false
+kevinburke-ssh_config,v1.6.0,include-quoted-space-path,alpha,10.2p1,silently_wrong,user,"[""spaced""]","[""ubuntu""]",value,,,include;quoting,false
+kevinburke-ssh_config,v1.6.0,match-host-comma-list,alpha,9.6p1,silently_wrong,user,"[""pair""]","[""ubuntu""]",value,,,match;match-host,false
+kevinburke-ssh_config,v1.6.0,match-host-comma-list,alpha,9.9p2,silently_wrong,user,"[""pair""]","[""ubuntu""]",value,,,match;match-host,false
+kevinburke-ssh_config,v1.6.0,match-host-comma-list,alpha,10.2p1,silently_wrong,user,"[""pair""]","[""ubuntu""]",value,,,match;match-host,false
+kevinburke-ssh_config,v1.6.0,match-host-comma-list,beta,9.6p1,silently_wrong,user,"[""pair""]","[""ubuntu""]",value,,,match;match-host,false
+kevinburke-ssh_config,v1.6.0,match-host-comma-list,beta,9.9p2,silently_wrong,user,"[""pair""]","[""ubuntu""]",value,,,match;match-host,false
+kevinburke-ssh_config,v1.6.0,match-host-comma-list,beta,10.2p1,silently_wrong,user,"[""pair""]","[""ubuntu""]",value,,,match;match-host,false
+kevinburke-ssh_config,v1.6.0,match-host-uses-hostname,alpha,9.6p1,clean_refusal,,,,refusal,,"(7, 7): ssh_config: unsupported Match criterion ""originalhost""",match;match-host;match-originalhost,false
+kevinburke-ssh_config,v1.6.0,match-host-uses-hostname,alpha,9.9p2,clean_refusal,,,,refusal,,"(7, 7): ssh_config: unsupported Match criterion ""originalhost""",match;match-host;match-originalhost,false
+kevinburke-ssh_config,v1.6.0,match-host-uses-hostname,alpha,10.2p1,clean_refusal,,,,refusal,,"(7, 7): ssh_config: unsupported Match criterion ""originalhost""",match;match-host;match-originalhost,false
+kevinburke-ssh_config,v1.6.0,match-host-uses-hostname,beta,9.6p1,clean_refusal,,,,refusal,,"(7, 7): ssh_config: unsupported Match criterion ""originalhost""",match;match-host;match-originalhost,false
+kevinburke-ssh_config,v1.6.0,match-host-uses-hostname,beta,9.9p2,clean_refusal,,,,refusal,,"(7, 7): ssh_config: unsupported Match criterion ""originalhost""",match;match-host;match-originalhost,false
+kevinburke-ssh_config,v1.6.0,match-host-uses-hostname,beta,10.2p1,clean_refusal,,,,refusal,,"(7, 7): ssh_config: unsupported Match criterion ""originalhost""",match;match-host;match-originalhost,false
+kevinburke-ssh_config,v1.6.0,match-originalhost,alpha,9.6p1,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""originalhost""",match;match-originalhost,false
+kevinburke-ssh_config,v1.6.0,match-originalhost,alpha,9.9p2,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""originalhost""",match;match-originalhost,false
+kevinburke-ssh_config,v1.6.0,match-originalhost,alpha,10.2p1,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""originalhost""",match;match-originalhost,false
+kevinburke-ssh_config,v1.6.0,match-originalhost,beta,9.6p1,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""originalhost""",match;match-originalhost,false
+kevinburke-ssh_config,v1.6.0,match-originalhost,beta,9.9p2,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""originalhost""",match;match-originalhost,false
+kevinburke-ssh_config,v1.6.0,match-originalhost,beta,10.2p1,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""originalhost""",match;match-originalhost,false
+kevinburke-ssh_config,v1.6.0,match-user-configured,alpha,9.6p1,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""user""",match;match-user,false
+kevinburke-ssh_config,v1.6.0,match-user-configured,alpha,9.9p2,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""user""",match;match-user,false
+kevinburke-ssh_config,v1.6.0,match-user-configured,alpha,10.2p1,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""user""",match;match-user,false
+kevinburke-ssh_config,v1.6.0,match-user-configured,beta,9.6p1,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""user""",match;match-user,false
+kevinburke-ssh_config,v1.6.0,match-user-configured,beta,9.9p2,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""user""",match;match-user,false
+kevinburke-ssh_config,v1.6.0,match-user-configured,beta,10.2p1,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""user""",match;match-user,false
+kevinburke-ssh_config,v1.6.0,match-user-default-local,alpha,9.6p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""user""",match;match-user,false
+kevinburke-ssh_config,v1.6.0,match-user-default-local,alpha,9.9p2,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""user""",match;match-user,false
+kevinburke-ssh_config,v1.6.0,match-user-default-local,alpha,10.2p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""user""",match;match-user,false
+kevinburke-ssh_config,v1.6.0,match-localuser,alpha,9.6p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""localuser""",match;match-localuser,false
+kevinburke-ssh_config,v1.6.0,match-localuser,alpha,9.9p2,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""localuser""",match;match-localuser,false
+kevinburke-ssh_config,v1.6.0,match-localuser,alpha,10.2p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""localuser""",match;match-localuser,false
+kevinburke-ssh_config,v1.6.0,match-localuser,beta,9.6p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""localuser""",match;match-localuser,false
+kevinburke-ssh_config,v1.6.0,match-localuser,beta,9.9p2,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""localuser""",match;match-localuser,false
+kevinburke-ssh_config,v1.6.0,match-localuser,beta,10.2p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""localuser""",match;match-localuser,false
+kevinburke-ssh_config,v1.6.0,match-final-basic,alpha,9.6p1,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""final""",match;match-final;match-final-all,false
+kevinburke-ssh_config,v1.6.0,match-final-basic,alpha,9.9p2,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""final""",match;match-final;match-final-all,false
+kevinburke-ssh_config,v1.6.0,match-final-basic,alpha,10.2p1,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""final""",match;match-final;match-final-all,false
+kevinburke-ssh_config,v1.6.0,match-final-basic,other,9.6p1,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""final""",match;match-final;match-final-all,false
+kevinburke-ssh_config,v1.6.0,match-final-basic,other,9.9p2,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""final""",match;match-final;match-final-all,false
+kevinburke-ssh_config,v1.6.0,match-final-basic,other,10.2p1,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""final""",match;match-final;match-final-all,false
+kevinburke-ssh_config,v1.6.0,match-final-first-value,beta,9.6p1,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""final""",match;match-final;match-final-all;first-value,false
+kevinburke-ssh_config,v1.6.0,match-final-first-value,beta,9.9p2,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""final""",match;match-final;match-final-all;first-value,false
+kevinburke-ssh_config,v1.6.0,match-final-first-value,beta,10.2p1,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""final""",match;match-final;match-final-all;first-value,false
+kevinburke-ssh_config,v1.6.0,match-final-before-host,alpha,9.6p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""final""",match;match-final;match-final-all;first-value,false
+kevinburke-ssh_config,v1.6.0,match-final-before-host,alpha,9.9p2,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""final""",match;match-final;match-final-all;first-value,false
+kevinburke-ssh_config,v1.6.0,match-final-before-host,alpha,10.2p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""final""",match;match-final;match-final-all;first-value,false
+kevinburke-ssh_config,v1.6.0,match-final-alone,beta,9.6p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""final""",match;match-final;match-final-all,false
+kevinburke-ssh_config,v1.6.0,match-final-alone,beta,9.9p2,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""final""",match;match-final;match-final-all,false
+kevinburke-ssh_config,v1.6.0,match-final-alone,beta,10.2p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""final""",match;match-final;match-final-all,false
+kevinburke-ssh_config,v1.6.0,match-final-with-host-match,alpha,9.6p1,clean_refusal,,,,refusal,,"(5, 7): ssh_config: unsupported Match criterion ""final""",match;match-final;match-final-all;match-host,false
+kevinburke-ssh_config,v1.6.0,match-final-with-host-match,alpha,9.9p2,clean_refusal,,,,refusal,,"(5, 7): ssh_config: unsupported Match criterion ""final""",match;match-final;match-final-all;match-host,false
+kevinburke-ssh_config,v1.6.0,match-final-with-host-match,alpha,10.2p1,clean_refusal,,,,refusal,,"(5, 7): ssh_config: unsupported Match criterion ""final""",match;match-final;match-final-all;match-host,false
+kevinburke-ssh_config,v1.6.0,match-canonical-skipped,alpha,9.6p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""canonical""",match;match-canonical,false
+kevinburke-ssh_config,v1.6.0,match-canonical-skipped,alpha,9.9p2,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""canonical""",match;match-canonical,false
+kevinburke-ssh_config,v1.6.0,match-canonical-skipped,alpha,10.2p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""canonical""",match;match-canonical,false
+kevinburke-ssh_config,v1.6.0,match-canonical-all-skipped,alpha,9.6p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""canonical""",match;match-canonical;match-all,false
+kevinburke-ssh_config,v1.6.0,match-canonical-all-skipped,alpha,9.9p2,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""canonical""",match;match-canonical;match-all,false
+kevinburke-ssh_config,v1.6.0,match-canonical-all-skipped,alpha,10.2p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""canonical""",match;match-canonical;match-all,false
+kevinburke-ssh_config,v1.6.0,match-canonical-final-all-error,alpha,9.6p1,silently_wrong,,[],,error_parity,,,match;match-canonical;match-final-all;error-parity,true
+kevinburke-ssh_config,v1.6.0,match-canonical-final-all-error,alpha,9.9p2,silently_wrong,,[],,error_parity,,,match;match-canonical;match-final-all;error-parity,true
+kevinburke-ssh_config,v1.6.0,match-canonical-final-all-error,alpha,10.2p1,silently_wrong,,[],,error_parity,,,match;match-canonical;match-final-all;error-parity,true
+kevinburke-ssh_config,v1.6.0,match-exec-true,alpha,9.6p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: Match Exec is not supported",match;match-exec,false
+kevinburke-ssh_config,v1.6.0,match-exec-true,alpha,9.9p2,clean_refusal,,,,refusal,,"(1, 7): ssh_config: Match Exec is not supported",match;match-exec,false
+kevinburke-ssh_config,v1.6.0,match-exec-true,alpha,10.2p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: Match Exec is not supported",match;match-exec,false
+kevinburke-ssh_config,v1.6.0,match-exec-false,alpha,9.6p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: Match Exec is not supported",match;match-exec,false
+kevinburke-ssh_config,v1.6.0,match-exec-false,alpha,9.9p2,clean_refusal,,,,refusal,,"(1, 7): ssh_config: Match Exec is not supported",match;match-exec,false
+kevinburke-ssh_config,v1.6.0,match-exec-false,alpha,10.2p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: Match Exec is not supported",match;match-exec,false
+kevinburke-ssh_config,v1.6.0,match-exec-quoted,alpha,9.6p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: Match Exec is not supported",match;match-exec;quoting,false
+kevinburke-ssh_config,v1.6.0,match-exec-quoted,alpha,9.9p2,clean_refusal,,,,refusal,,"(1, 7): ssh_config: Match Exec is not supported",match;match-exec;quoting,false
+kevinburke-ssh_config,v1.6.0,match-exec-quoted,alpha,10.2p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: Match Exec is not supported",match;match-exec;quoting,false
+kevinburke-ssh_config,v1.6.0,match-multiple-criteria,alpha,9.6p1,silently_wrong,serveraliveinterval,"[""0""]","[""99""]",value,,,match;match-host;match-user,false
+kevinburke-ssh_config,v1.6.0,match-multiple-criteria,alpha,9.9p2,silently_wrong,serveraliveinterval,"[""0""]","[""99""]",value,,,match;match-host;match-user,false
+kevinburke-ssh_config,v1.6.0,match-multiple-criteria,alpha,10.2p1,silently_wrong,serveraliveinterval,"[""0""]","[""99""]",value,,,match;match-host;match-user,false
+kevinburke-ssh_config,v1.6.0,match-all-combined-error,alpha,9.6p1,silently_wrong,,[],,error_parity,,,match;match-all;error-parity,true
+kevinburke-ssh_config,v1.6.0,match-all-combined-error,alpha,9.9p2,silently_wrong,,[],,error_parity,,,match;match-all;error-parity,true
+kevinburke-ssh_config,v1.6.0,match-all-combined-error,alpha,10.2p1,silently_wrong,,[],,error_parity,,,match;match-all;error-parity,true
+kevinburke-ssh_config,v1.6.0,match-all-final-order-error,alpha,9.6p1,silently_wrong,,[],,error_parity,,,match;match-final-all;error-parity,true
+kevinburke-ssh_config,v1.6.0,match-all-final-order-error,alpha,9.9p2,silently_wrong,,[],,error_parity,,,match;match-final-all;error-parity,true
+kevinburke-ssh_config,v1.6.0,match-all-final-order-error,alpha,10.2p1,silently_wrong,,[],,error_parity,,,match;match-final-all;error-parity,true
+kevinburke-ssh_config,v1.6.0,match-all-before-final-error,alpha,9.6p1,silently_wrong,,[],,error_parity,,,match;match-all;error-parity,true
+kevinburke-ssh_config,v1.6.0,match-all-before-final-error,alpha,9.9p2,silently_wrong,,[],,error_parity,,,match;match-all;error-parity,true
+kevinburke-ssh_config,v1.6.0,match-all-before-final-error,alpha,10.2p1,silently_wrong,,[],,error_parity,,,match;match-all;error-parity,true
+kevinburke-ssh_config,v1.6.0,match-missing-criterion-error,alpha,9.6p1,silently_wrong,,[],,error_parity,,,match;error-parity,true
+kevinburke-ssh_config,v1.6.0,match-missing-criterion-error,alpha,9.9p2,silently_wrong,,[],,error_parity,,,match;error-parity,true
+kevinburke-ssh_config,v1.6.0,match-missing-criterion-error,alpha,10.2p1,silently_wrong,,[],,error_parity,,,match;error-parity,true
+kevinburke-ssh_config,v1.6.0,match-exec-in-include,alpha,9.6p1,clean_refusal,,,,refusal,,"(3, 9): Error parsing Include directive: (1, 7): ssh_config: Match Exec is not supported",match;match-exec;include,false
+kevinburke-ssh_config,v1.6.0,match-exec-in-include,alpha,9.9p2,clean_refusal,,,,refusal,,"(3, 9): Error parsing Include directive: (1, 7): ssh_config: Match Exec is not supported",match;match-exec;include,false
+kevinburke-ssh_config,v1.6.0,match-exec-in-include,alpha,10.2p1,clean_refusal,,,,refusal,,"(3, 9): Error parsing Include directive: (1, 7): ssh_config: Match Exec is not supported",match;match-exec;include,false
+kevinburke-ssh_config,v1.6.0,match-host-expanded-hostname,alpha,9.6p1,silently_wrong,hostname,"[""alpha.internal""]","[""%h.internal""]",value,,,match;match-host;tokens,false
+kevinburke-ssh_config,v1.6.0,match-host-expanded-hostname,alpha,9.6p1,silently_wrong,user,"[""matched""]","[""ubuntu""]",value,,,match;match-host;tokens,false
+kevinburke-ssh_config,v1.6.0,match-host-expanded-hostname,alpha,9.9p2,silently_wrong,hostname,"[""alpha.internal""]","[""%h.internal""]",value,,,match;match-host;tokens,false
+kevinburke-ssh_config,v1.6.0,match-host-expanded-hostname,alpha,9.9p2,silently_wrong,user,"[""matched""]","[""ubuntu""]",value,,,match;match-host;tokens,false
+kevinburke-ssh_config,v1.6.0,match-host-expanded-hostname,alpha,10.2p1,silently_wrong,hostname,"[""alpha.internal""]","[""%h.internal""]",value,,,match;match-host;tokens,false
+kevinburke-ssh_config,v1.6.0,match-host-expanded-hostname,alpha,10.2p1,silently_wrong,user,"[""matched""]","[""ubuntu""]",value,,,match;match-host;tokens,false
+kevinburke-ssh_config,v1.6.0,syntax-single-quotes-literal,alpha,9.6p1,silently_wrong,user,"[""alice""]","[""'alice'""]",value,,,quoting,false
+kevinburke-ssh_config,v1.6.0,syntax-single-quotes-literal,alpha,9.9p2,silently_wrong,user,"[""alice""]","[""'alice'""]",value,,,quoting,false
+kevinburke-ssh_config,v1.6.0,syntax-single-quotes-literal,alpha,10.2p1,silently_wrong,user,"[""alice""]","[""'alice'""]",value,,,quoting,false
+kevinburke-ssh_config,v1.6.0,syntax-line-continuation-error,alpha,9.6p1,silently_wrong,,[],,error_parity,,,quoting;continuation;error-parity,true
+kevinburke-ssh_config,v1.6.0,syntax-line-continuation-error,alpha,9.9p2,silently_wrong,,[],,error_parity,,,quoting;continuation;error-parity,true
+kevinburke-ssh_config,v1.6.0,syntax-line-continuation-error,alpha,10.2p1,silently_wrong,,[],,error_parity,,,quoting;continuation;error-parity,true
+kevinburke-ssh_config,v1.6.0,version-proxyjump-space-after-comma,alpha,9.6p1,silently_wrong,,[],,error_parity,,,quoting;proxyjump;version-difference,true
+kevinburke-ssh_config,v1.6.0,version-proxyjump-space-after-comma,alpha,9.9p2,silently_wrong,,[],,error_parity,,,quoting;proxyjump;version-difference,true
+kevinburke-ssh_config,v1.6.0,unknown-option-rejected,alpha,9.6p1,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+kevinburke-ssh_config,v1.6.0,unknown-option-rejected,alpha,9.9p2,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+kevinburke-ssh_config,v1.6.0,unknown-option-rejected,alpha,10.2p1,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+kevinburke-ssh_config,v1.6.0,unknown-option-typo-known,alpha,9.6p1,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+kevinburke-ssh_config,v1.6.0,unknown-option-typo-known,alpha,9.9p2,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+kevinburke-ssh_config,v1.6.0,unknown-option-typo-known,alpha,10.2p1,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+kevinburke-ssh_config,v1.6.0,unknown-option-ignoreunknown-invalid-port,alpha,9.6p1,silently_wrong,,[],,error_parity,,,unknown;ignoreunknown;error-parity,true
+kevinburke-ssh_config,v1.6.0,unknown-option-ignoreunknown-invalid-port,alpha,9.9p2,silently_wrong,,[],,error_parity,,,unknown;ignoreunknown;error-parity,true
+kevinburke-ssh_config,v1.6.0,unknown-option-ignoreunknown-invalid-port,alpha,10.2p1,silently_wrong,,[],,error_parity,,,unknown;ignoreunknown;error-parity,true
+kevinburke-ssh_config,v1.6.0,tokens-hostname-percent-h,alpha,9.6p1,documented_gap,hostname,"[""alpha.internal""]","[""%h.internal""]",documented,kevinburke-percent-tokens,,tokens,false
+kevinburke-ssh_config,v1.6.0,tokens-hostname-percent-h,alpha,9.9p2,documented_gap,hostname,"[""alpha.internal""]","[""%h.internal""]",documented,kevinburke-percent-tokens,,tokens,false
+kevinburke-ssh_config,v1.6.0,tokens-hostname-percent-h,alpha,10.2p1,documented_gap,hostname,"[""alpha.internal""]","[""%h.internal""]",documented,kevinburke-percent-tokens,,tokens,false
+kevinburke-ssh_config,v1.6.0,tokens-hostname-percent-n-error,alpha,9.6p1,silently_wrong,,[],,error_parity,,,tokens;error-parity,true
+kevinburke-ssh_config,v1.6.0,tokens-hostname-percent-n-error,alpha,9.9p2,silently_wrong,,[],,error_parity,,,tokens;error-parity,true
+kevinburke-ssh_config,v1.6.0,tokens-hostname-percent-n-error,alpha,10.2p1,silently_wrong,,[],,error_parity,,,tokens;error-parity,true
+kevinburke-ssh_config,v1.6.0,realistic-work-config,prod-bastion,9.6p1,clean_refusal,,,,refusal,,"(11, 7): ssh_config: unsupported Match criterion ""final""",realistic;include;match-final-all;wildcard,false
+kevinburke-ssh_config,v1.6.0,realistic-work-config,prod-bastion,9.9p2,clean_refusal,,,,refusal,,"(11, 7): ssh_config: unsupported Match criterion ""final""",realistic;include;match-final-all;wildcard,false
+kevinburke-ssh_config,v1.6.0,realistic-work-config,prod-bastion,10.2p1,clean_refusal,,,,refusal,,"(11, 7): ssh_config: unsupported Match criterion ""final""",realistic;include;match-final-all;wildcard,false
+kevinburke-ssh_config,v1.6.0,realistic-work-config,prod-web-01,9.6p1,clean_refusal,,,,refusal,,"(11, 7): ssh_config: unsupported Match criterion ""final""",realistic;include;match-final-all;wildcard,false
+kevinburke-ssh_config,v1.6.0,realistic-work-config,prod-web-01,9.9p2,clean_refusal,,,,refusal,,"(11, 7): ssh_config: unsupported Match criterion ""final""",realistic;include;match-final-all;wildcard,false
+kevinburke-ssh_config,v1.6.0,realistic-work-config,prod-web-01,10.2p1,clean_refusal,,,,refusal,,"(11, 7): ssh_config: unsupported Match criterion ""final""",realistic;include;match-final-all;wildcard,false
+kevinburke-ssh_config,v1.6.0,realistic-work-config,other,9.6p1,clean_refusal,,,,refusal,,"(11, 7): ssh_config: unsupported Match criterion ""final""",realistic;include;match-final-all;wildcard,false
+kevinburke-ssh_config,v1.6.0,realistic-work-config,other,9.9p2,clean_refusal,,,,refusal,,"(11, 7): ssh_config: unsupported Match criterion ""final""",realistic;include;match-final-all;wildcard,false
+kevinburke-ssh_config,v1.6.0,realistic-work-config,other,10.2p1,clean_refusal,,,,refusal,,"(11, 7): ssh_config: unsupported Match criterion ""final""",realistic;include;match-final-all;wildcard,false
+kevinburke-ssh_config,v1.6.0,realistic-aliases,bastion,9.6p1,silently_wrong,identityfile,[],"[""~/.ssh/identity""]",value,,,realistic;first-value,false
+kevinburke-ssh_config,v1.6.0,realistic-aliases,bastion,9.9p2,silently_wrong,identityfile,[],"[""~/.ssh/identity""]",value,,,realistic;first-value,false
+kevinburke-ssh_config,v1.6.0,realistic-aliases,bastion,10.2p1,silently_wrong,identityfile,[],"[""~/.ssh/identity""]",value,,,realistic;first-value,false
+kevinburke-ssh_config,v1.6.0,realistic-aliases,other,9.6p1,silently_wrong,identityfile,[],"[""~/.ssh/identity""]",value,,,realistic;first-value,false
+kevinburke-ssh_config,v1.6.0,realistic-aliases,other,9.9p2,silently_wrong,identityfile,[],"[""~/.ssh/identity""]",value,,,realistic;first-value,false
+kevinburke-ssh_config,v1.6.0,realistic-aliases,other,10.2p1,silently_wrong,identityfile,[],"[""~/.ssh/identity""]",value,,,realistic;first-value,false
+kevinburke-ssh_config,v1.6.0,realistic-wildcards-and-exceptions,db.dev,9.6p1,silently_wrong,identityfile,[],"[""~/.ssh/identity""]",value,,,realistic;negation;wildcard,false
+kevinburke-ssh_config,v1.6.0,realistic-wildcards-and-exceptions,db.dev,9.9p2,silently_wrong,identityfile,[],"[""~/.ssh/identity""]",value,,,realistic;negation;wildcard,false
+kevinburke-ssh_config,v1.6.0,realistic-wildcards-and-exceptions,db.dev,10.2p1,silently_wrong,identityfile,[],"[""~/.ssh/identity""]",value,,,realistic;negation;wildcard,false
+kevinburke-ssh_config,v1.6.0,realistic-wildcards-and-exceptions,prod.example.com,9.6p1,silently_wrong,identityfile,[],"[""~/.ssh/identity""]",value,,,realistic;negation;wildcard,false
+kevinburke-ssh_config,v1.6.0,realistic-wildcards-and-exceptions,prod.example.com,9.9p2,silently_wrong,identityfile,[],"[""~/.ssh/identity""]",value,,,realistic;negation;wildcard,false
+kevinburke-ssh_config,v1.6.0,realistic-wildcards-and-exceptions,prod.example.com,10.2p1,silently_wrong,identityfile,[],"[""~/.ssh/identity""]",value,,,realistic;negation;wildcard,false
+kevinburke-ssh_config,v1.6.0,match-exec-negated-or-user,alpha,9.6p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""user""",match;match-user,false
+kevinburke-ssh_config,v1.6.0,match-exec-negated-or-user,alpha,9.9p2,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""user""",match;match-user,false
+kevinburke-ssh_config,v1.6.0,match-exec-negated-or-user,alpha,10.2p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""user""",match;match-user,false
+kevinburke-ssh_config,v1.6.0,match-exec-negated-or-user,beta,9.6p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""user""",match;match-user,false
+kevinburke-ssh_config,v1.6.0,match-exec-negated-or-user,beta,9.9p2,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""user""",match;match-user,false
+kevinburke-ssh_config,v1.6.0,match-exec-negated-or-user,beta,10.2p1,clean_refusal,,,,refusal,,"(1, 7): ssh_config: unsupported Match criterion ""user""",match;match-user,false
+kevinburke-ssh_config,v1.6.0,russh-invalid-port-error,alpha,9.6p1,silently_wrong,,[],,error_parity,,,value;error-parity,true
+kevinburke-ssh_config,v1.6.0,russh-invalid-port-error,alpha,9.9p2,silently_wrong,,[],,error_parity,,,value;error-parity,true
+kevinburke-ssh_config,v1.6.0,russh-invalid-port-error,alpha,10.2p1,silently_wrong,,[],,error_parity,,,value;error-parity,true
+kevinburke-ssh_config,v1.6.0,russh-host-quoted-pattern,alpha,9.6p1,silently_wrong,user,"[""quotedhost""]","[""ubuntu""]",value,,,quoting;host,false
+kevinburke-ssh_config,v1.6.0,russh-host-quoted-pattern,alpha,9.9p2,silently_wrong,user,"[""quotedhost""]","[""ubuntu""]",value,,,quoting;host,false
+kevinburke-ssh_config,v1.6.0,russh-host-quoted-pattern,alpha,10.2p1,silently_wrong,user,"[""quotedhost""]","[""ubuntu""]",value,,,quoting;host,false
+kevinburke-ssh_config,v1.6.0,russh-host-pattern-question-mid,app--web,9.6p1,silently_wrong,user,"[""ubuntu""]","[""qmid""]",value,,,wildcard;host,false
+kevinburke-ssh_config,v1.6.0,russh-host-pattern-question-mid,app--web,9.9p2,silently_wrong,user,"[""ubuntu""]","[""qmid""]",value,,,wildcard;host,false
+kevinburke-ssh_config,v1.6.0,russh-host-pattern-question-mid,app--web,10.2p1,silently_wrong,user,"[""ubuntu""]","[""qmid""]",value,,,wildcard;host,false
+kevinburke-ssh_config,v1.6.0,match-user-sees-earlier-user,alpha,9.6p1,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""user""",match;match-user,false
+kevinburke-ssh_config,v1.6.0,match-user-sees-earlier-user,alpha,9.9p2,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""user""",match;match-user,false
+kevinburke-ssh_config,v1.6.0,match-user-sees-earlier-user,alpha,10.2p1,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""user""",match;match-user,false
+kevinburke-ssh_config,v1.6.0,match-user-sees-earlier-user,beta,9.6p1,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""user""",match;match-user,false
+kevinburke-ssh_config,v1.6.0,match-user-sees-earlier-user,beta,9.9p2,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""user""",match;match-user,false
+kevinburke-ssh_config,v1.6.0,match-user-sees-earlier-user,beta,10.2p1,clean_refusal,,,,refusal,,"(3, 7): ssh_config: unsupported Match criterion ""user""",match;match-user,false
+kevinburke-ssh_config,v1.6.0,match-host-sees-earlier-hostname,alpha,9.6p1,silently_wrong,port,"[""2200""]","[""22""]",value,,,match;match-host;tokens,false
+kevinburke-ssh_config,v1.6.0,match-host-sees-earlier-hostname,alpha,9.9p2,silently_wrong,port,"[""2200""]","[""22""]",value,,,match;match-host;tokens,false
+kevinburke-ssh_config,v1.6.0,match-host-sees-earlier-hostname,alpha,10.2p1,silently_wrong,port,"[""2200""]","[""22""]",value,,,match;match-host;tokens,false
+kevinburke-ssh_config,v1.6.0,syntax-hash-inside-quoted,alpha,9.6p1,silently_wrong,identityfile,"[""/tmp/keys/a#b""]","[""\""/tmp/keys/a""]",value,,,quoting;comments,false
+kevinburke-ssh_config,v1.6.0,syntax-hash-inside-quoted,alpha,9.9p2,silently_wrong,identityfile,"[""/tmp/keys/a#b""]","[""\""/tmp/keys/a""]",value,,,quoting;comments,false
+kevinburke-ssh_config,v1.6.0,syntax-hash-inside-quoted,alpha,10.2p1,silently_wrong,identityfile,"[""/tmp/keys/a#b""]","[""\""/tmp/keys/a""]",value,,,quoting;comments,false
+kevinburke-ssh_config,v1.6.0,syntax-empty-value-error,alpha,9.6p1,silently_wrong,,[],,error_parity,,,error-parity,true
+kevinburke-ssh_config,v1.6.0,syntax-empty-value-error,alpha,9.9p2,silently_wrong,,[],,error_parity,,,error-parity,true
+kevinburke-ssh_config,v1.6.0,syntax-empty-value-error,alpha,10.2p1,silently_wrong,,[],,error_parity,,,error-parity,true
+ssh2-config,0.1.0,host-wildcard-star-prefix,web.example.com,9.6p1,silently_wrong,user,"[""web""]","[""ubuntu""]",value,,,host;wildcard,false
+ssh2-config,0.1.0,host-wildcard-star-prefix,web.example.com,9.9p2,silently_wrong,user,"[""web""]","[""ubuntu""]",value,,,host;wildcard,false
+ssh2-config,0.1.0,host-wildcard-star-prefix,web.example.com,10.2p1,silently_wrong,user,"[""web""]","[""ubuntu""]",value,,,host;wildcard,false
+ssh2-config,0.1.0,host-wildcard-star-middle,app--prod,9.6p1,silently_wrong,user,"[""mid""]","[""ubuntu""]",value,,,host;wildcard,false
+ssh2-config,0.1.0,host-wildcard-star-middle,app--prod,9.9p2,silently_wrong,user,"[""mid""]","[""ubuntu""]",value,,,host;wildcard,false
+ssh2-config,0.1.0,host-wildcard-star-middle,app--prod,10.2p1,silently_wrong,user,"[""mid""]","[""ubuntu""]",value,,,host;wildcard,false
+ssh2-config,0.1.0,list-identityfile-accumulate,alpha,9.6p1,silently_wrong,identityfile,"[""~/.ssh/a"", ""~/.ssh/b""]","[""~/.ssh/a""]",value,,,list;identityfile,false
+ssh2-config,0.1.0,list-identityfile-accumulate,alpha,9.9p2,silently_wrong,identityfile,"[""~/.ssh/a"", ""~/.ssh/b""]","[""~/.ssh/a""]",value,,,list;identityfile,false
+ssh2-config,0.1.0,list-identityfile-accumulate,alpha,10.2p1,silently_wrong,identityfile,"[""~/.ssh/a"", ""~/.ssh/b""]","[""~/.ssh/a""]",value,,,list;identityfile,false
+ssh2-config,0.1.0,list-identityfile-dedupe,alpha,9.6p1,silently_wrong,identityfile,"[""~/.ssh/a"", ""~/.ssh/b""]","[""~/.ssh/a""]",value,,,list;identityfile,false
+ssh2-config,0.1.0,list-identityfile-dedupe,alpha,9.9p2,silently_wrong,identityfile,"[""~/.ssh/a"", ""~/.ssh/b""]","[""~/.ssh/a""]",value,,,list;identityfile,false
+ssh2-config,0.1.0,list-identityfile-dedupe,alpha,10.2p1,silently_wrong,identityfile,"[""~/.ssh/a"", ""~/.ssh/b""]","[""~/.ssh/a""]",value,,,list;identityfile,false
+ssh2-config,0.1.0,list-identityfile-quoted-space,alpha,9.6p1,clean_refusal,,,,refusal,,Quoted string not terminated (file: $HOME/.ssh/config line: 2 column: 16),list;identityfile;quoting,false
+ssh2-config,0.1.0,list-identityfile-quoted-space,alpha,9.9p2,clean_refusal,,,,refusal,,Quoted string not terminated (file: $HOME/.ssh/config line: 2 column: 16),list;identityfile;quoting,false
+ssh2-config,0.1.0,list-identityfile-quoted-space,alpha,10.2p1,clean_refusal,,,,refusal,,Quoted string not terminated (file: $HOME/.ssh/config line: 2 column: 16),list;identityfile;quoting,false
+ssh2-config,0.1.0,list-identityfile-across-blocks,alpha,9.6p1,silently_wrong,identityfile,"[""~/.ssh/a"", ""~/.ssh/b""]","[""~/.ssh/a""]",value,,,list;identityfile,false
+ssh2-config,0.1.0,list-identityfile-across-blocks,alpha,9.9p2,silently_wrong,identityfile,"[""~/.ssh/a"", ""~/.ssh/b""]","[""~/.ssh/a""]",value,,,list;identityfile,false
+ssh2-config,0.1.0,list-identityfile-across-blocks,alpha,10.2p1,silently_wrong,identityfile,"[""~/.ssh/a"", ""~/.ssh/b""]","[""~/.ssh/a""]",value,,,list;identityfile,false
+ssh2-config,0.1.0,list-localforward-accumulate,alpha,9.6p1,silently_wrong,localforward,"["":8080->localhost:80"", "":8081->localhost:81""]","["":8080->localhost:80""]",value,,,list;localforward,false
+ssh2-config,0.1.0,list-localforward-accumulate,alpha,9.9p2,silently_wrong,localforward,"["":8080->localhost:80"", "":8081->localhost:81""]","["":8080->localhost:80""]",value,,,list;localforward,false
+ssh2-config,0.1.0,list-localforward-accumulate,alpha,10.2p1,silently_wrong,localforward,"["":8080->localhost:80"", "":8081->localhost:81""]","["":8080->localhost:80""]",value,,,list;localforward,false
+ssh2-config,0.1.0,list-localforward-binds,alpha,9.6p1,silently_wrong,localforward,"[""127.0.0.1:8080->localhost:80"", ""::1:9090->db.internal:5432""]","[""127.0.0.1:8080->localhost:80""]",value,,,list;localforward,false
+ssh2-config,0.1.0,list-localforward-binds,alpha,9.9p2,silently_wrong,localforward,"[""127.0.0.1:8080->localhost:80"", ""::1:9090->db.internal:5432""]","[""127.0.0.1:8080->localhost:80""]",value,,,list;localforward,false
+ssh2-config,0.1.0,list-localforward-binds,alpha,10.2p1,silently_wrong,localforward,"[""127.0.0.1:8080->localhost:80"", ""::1:9090->db.internal:5432""]","[""127.0.0.1:8080->localhost:80""]",value,,,list;localforward,false
+ssh2-config,0.1.0,list-remoteforward-accumulate,alpha,9.6p1,silently_wrong,remoteforward,"["":9000->localhost:9001"", "":9002->localhost:9003""]","["":9000->localhost:9001""]",value,,,list;remoteforward,false
+ssh2-config,0.1.0,list-remoteforward-accumulate,alpha,9.9p2,silently_wrong,remoteforward,"["":9000->localhost:9001"", "":9002->localhost:9003""]","["":9000->localhost:9001""]",value,,,list;remoteforward,false
+ssh2-config,0.1.0,list-remoteforward-accumulate,alpha,10.2p1,silently_wrong,remoteforward,"["":9000->localhost:9001"", "":9002->localhost:9003""]","["":9000->localhost:9001""]",value,,,list;remoteforward,false
+ssh2-config,0.1.0,list-sendenv-accumulate,alpha,9.6p1,silently_wrong,sendenv,"[""FOO"", ""BAR"", ""BAZ""]","[""FOO""]",value,,,list;sendenv,false
+ssh2-config,0.1.0,list-sendenv-accumulate,alpha,9.9p2,silently_wrong,sendenv,"[""FOO"", ""BAR"", ""BAZ""]","[""FOO""]",value,,,list;sendenv,false
+ssh2-config,0.1.0,list-sendenv-accumulate,alpha,10.2p1,silently_wrong,sendenv,"[""FOO"", ""BAR"", ""BAZ""]","[""FOO""]",value,,,list;sendenv,false
+ssh2-config,0.1.0,list-sendenv-across-blocks,alpha,9.6p1,silently_wrong,sendenv,"[""A"", ""B""]","[""A""]",value,,,list;sendenv,false
+ssh2-config,0.1.0,list-sendenv-across-blocks,alpha,9.9p2,silently_wrong,sendenv,"[""A"", ""B""]","[""A""]",value,,,list;sendenv,false
+ssh2-config,0.1.0,list-sendenv-across-blocks,alpha,10.2p1,silently_wrong,sendenv,"[""A"", ""B""]","[""A""]",value,,,list;sendenv,false
+ssh2-config,0.1.0,list-certificatefile-accumulate,alpha,9.6p1,silently_wrong,certificatefile,"[""~/.ssh/c1-cert.pub"", ""~/.ssh/c2-cert.pub""]","[""~/.ssh/c1-cert.pub""]",value,,,list;certificatefile,false
+ssh2-config,0.1.0,list-certificatefile-accumulate,alpha,9.9p2,silently_wrong,certificatefile,"[""~/.ssh/c1-cert.pub"", ""~/.ssh/c2-cert.pub""]","[""~/.ssh/c1-cert.pub""]",value,,,list;certificatefile,false
+ssh2-config,0.1.0,list-certificatefile-accumulate,alpha,10.2p1,silently_wrong,certificatefile,"[""~/.ssh/c1-cert.pub"", ""~/.ssh/c2-cert.pub""]","[""~/.ssh/c1-cert.pub""]",value,,,list;certificatefile,false
+ssh2-config,0.1.0,list-mixed-first-and-accumulated,alpha,9.6p1,silently_wrong,identityfile,"[""~/.ssh/k1"", ""~/.ssh/k2""]","[""~/.ssh/k1""]",value,,,list;first-value;identityfile,false
+ssh2-config,0.1.0,list-mixed-first-and-accumulated,alpha,9.9p2,silently_wrong,identityfile,"[""~/.ssh/k1"", ""~/.ssh/k2""]","[""~/.ssh/k1""]",value,,,list;first-value;identityfile,false
+ssh2-config,0.1.0,list-mixed-first-and-accumulated,alpha,10.2p1,silently_wrong,identityfile,"[""~/.ssh/k1"", ""~/.ssh/k2""]","[""~/.ssh/k1""]",value,,,list;first-value;identityfile,false
+ssh2-config,0.1.0,include-relative-glob-sorted,alpha,9.6p1,silently_wrong,port,"[""2201""]","[""22""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,include-relative-glob-sorted,alpha,9.6p1,silently_wrong,serveraliveinterval,"[""15""]","[""0""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,include-relative-glob-sorted,alpha,9.6p1,silently_wrong,user,"[""included""]","[""main""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,include-relative-glob-sorted,alpha,9.9p2,silently_wrong,port,"[""2201""]","[""22""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,include-relative-glob-sorted,alpha,9.9p2,silently_wrong,serveraliveinterval,"[""15""]","[""0""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,include-relative-glob-sorted,alpha,9.9p2,silently_wrong,user,"[""included""]","[""main""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,include-relative-glob-sorted,alpha,10.2p1,silently_wrong,port,"[""2201""]","[""22""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,include-relative-glob-sorted,alpha,10.2p1,silently_wrong,serveraliveinterval,"[""15""]","[""0""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,include-relative-glob-sorted,alpha,10.2p1,silently_wrong,user,"[""included""]","[""main""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,include-relative-single,alpha,9.6p1,silently_wrong,port,"[""2201""]","[""2299""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,include-relative-single,alpha,9.6p1,silently_wrong,user,"[""included""]","[""ubuntu""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,include-relative-single,alpha,9.9p2,silently_wrong,port,"[""2201""]","[""2299""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,include-relative-single,alpha,9.9p2,silently_wrong,user,"[""included""]","[""ubuntu""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,include-relative-single,alpha,10.2p1,silently_wrong,port,"[""2201""]","[""2299""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,include-relative-single,alpha,10.2p1,silently_wrong,user,"[""included""]","[""ubuntu""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,include-tilde-glob,alpha,9.6p1,silently_wrong,port,"[""2255""]","[""22""]",value,,,include;include-tilde,false
+ssh2-config,0.1.0,include-tilde-glob,alpha,9.6p1,silently_wrong,user,"[""tildeuser""]","[""main""]",value,,,include;include-tilde,false
+ssh2-config,0.1.0,include-tilde-glob,alpha,9.9p2,silently_wrong,port,"[""2255""]","[""22""]",value,,,include;include-tilde,false
+ssh2-config,0.1.0,include-tilde-glob,alpha,9.9p2,silently_wrong,user,"[""tildeuser""]","[""main""]",value,,,include;include-tilde,false
+ssh2-config,0.1.0,include-tilde-glob,alpha,10.2p1,silently_wrong,port,"[""2255""]","[""22""]",value,,,include;include-tilde,false
+ssh2-config,0.1.0,include-tilde-glob,alpha,10.2p1,silently_wrong,user,"[""tildeuser""]","[""main""]",value,,,include;include-tilde,false
+ssh2-config,0.1.0,include-absolute-path,alpha,9.6p1,silently_wrong,port,"[""2266""]","[""22""]",value,,,include;include-absolute,false
+ssh2-config,0.1.0,include-absolute-path,alpha,9.6p1,silently_wrong,user,"[""absuser""]","[""main""]",value,,,include;include-absolute,false
+ssh2-config,0.1.0,include-absolute-path,alpha,9.9p2,silently_wrong,port,"[""2266""]","[""22""]",value,,,include;include-absolute,false
+ssh2-config,0.1.0,include-absolute-path,alpha,9.9p2,silently_wrong,user,"[""absuser""]","[""main""]",value,,,include;include-absolute,false
+ssh2-config,0.1.0,include-absolute-path,alpha,10.2p1,silently_wrong,port,"[""2266""]","[""22""]",value,,,include;include-absolute,false
+ssh2-config,0.1.0,include-absolute-path,alpha,10.2p1,silently_wrong,user,"[""absuser""]","[""main""]",value,,,include;include-absolute,false
+ssh2-config,0.1.0,include-multiple-patterns,alpha,9.6p1,silently_wrong,port,"[""2277""]","[""22""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,include-multiple-patterns,alpha,9.6p1,silently_wrong,user,"[""froma""]","[""ubuntu""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,include-multiple-patterns,alpha,9.9p2,silently_wrong,port,"[""2277""]","[""22""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,include-multiple-patterns,alpha,9.9p2,silently_wrong,user,"[""froma""]","[""ubuntu""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,include-multiple-patterns,alpha,10.2p1,silently_wrong,port,"[""2277""]","[""22""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,include-multiple-patterns,alpha,10.2p1,silently_wrong,user,"[""froma""]","[""ubuntu""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,include-inside-host-with-star,alpha,9.6p1,silently_wrong,compression,"[""yes""]","[""no""]",value,,,include,false
+ssh2-config,0.1.0,include-inside-host-with-star,alpha,9.6p1,silently_wrong,user,"[""alice""]","[""ubuntu""]",value,,,include,false
+ssh2-config,0.1.0,include-inside-host-with-star,alpha,9.9p2,silently_wrong,compression,"[""yes""]","[""no""]",value,,,include,false
+ssh2-config,0.1.0,include-inside-host-with-star,alpha,9.9p2,silently_wrong,user,"[""alice""]","[""ubuntu""]",value,,,include,false
+ssh2-config,0.1.0,include-inside-host-with-star,alpha,10.2p1,silently_wrong,compression,"[""yes""]","[""no""]",value,,,include,false
+ssh2-config,0.1.0,include-inside-host-with-star,alpha,10.2p1,silently_wrong,user,"[""alice""]","[""ubuntu""]",value,,,include,false
+ssh2-config,0.1.0,include-inside-match-all,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),include;include-match;match-all,false
+ssh2-config,0.1.0,include-inside-match-all,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),include;include-match;match-all,false
+ssh2-config,0.1.0,include-inside-match-all,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),include;include-match;match-all,false
+ssh2-config,0.1.0,include-nested,alpha,9.6p1,silently_wrong,port,"[""2201""]","[""22""]",value,,,include,false
+ssh2-config,0.1.0,include-nested,alpha,9.6p1,silently_wrong,user,"[""deep""]","[""ubuntu""]",value,,,include,false
+ssh2-config,0.1.0,include-nested,alpha,9.9p2,silently_wrong,port,"[""2201""]","[""22""]",value,,,include,false
+ssh2-config,0.1.0,include-nested,alpha,9.9p2,silently_wrong,user,"[""deep""]","[""ubuntu""]",value,,,include,false
+ssh2-config,0.1.0,include-nested,alpha,10.2p1,silently_wrong,port,"[""2201""]","[""22""]",value,,,include,false
+ssh2-config,0.1.0,include-nested,alpha,10.2p1,silently_wrong,user,"[""deep""]","[""ubuntu""]",value,,,include,false
+ssh2-config,0.1.0,include-order-before-host,alpha,9.6p1,silently_wrong,port,"[""2201""]","[""2222""]",value,,,include;first-value,false
+ssh2-config,0.1.0,include-order-before-host,alpha,9.9p2,silently_wrong,port,"[""2201""]","[""2222""]",value,,,include;first-value,false
+ssh2-config,0.1.0,include-order-before-host,alpha,10.2p1,silently_wrong,port,"[""2201""]","[""2222""]",value,,,include;first-value,false
+ssh2-config,0.1.0,include-main-before-include,alpha,9.6p1,silently_wrong,serveraliveinterval,"[""12""]","[""0""]",value,,,include;first-value,false
+ssh2-config,0.1.0,include-main-before-include,alpha,9.9p2,silently_wrong,serveraliveinterval,"[""12""]","[""0""]",value,,,include;first-value,false
+ssh2-config,0.1.0,include-main-before-include,alpha,10.2p1,silently_wrong,serveraliveinterval,"[""12""]","[""0""]",value,,,include;first-value,false
+ssh2-config,0.1.0,include-match-final,alpha,9.6p1,silently_wrong,port,"[""2299""]","[""22""]",value,,,include;match-final-all,false
+ssh2-config,0.1.0,include-match-final,alpha,9.9p2,silently_wrong,port,"[""2299""]","[""22""]",value,,,include;match-final-all,false
+ssh2-config,0.1.0,include-match-final,alpha,10.2p1,silently_wrong,port,"[""2299""]","[""22""]",value,,,include;match-final-all,false
+ssh2-config,0.1.0,include-in-false-match,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),include;include-match;match-host,false
+ssh2-config,0.1.0,include-in-false-match,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),include;include-match;match-host,false
+ssh2-config,0.1.0,include-in-false-match,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),include;include-match;match-host,false
+ssh2-config,0.1.0,include-keyword-case,alpha,9.6p1,silently_wrong,port,"[""2201""]","[""2222""]",value,,,include;case,false
+ssh2-config,0.1.0,include-keyword-case,alpha,9.6p1,silently_wrong,user,"[""included""]","[""ubuntu""]",value,,,include;case,false
+ssh2-config,0.1.0,include-keyword-case,alpha,9.9p2,silently_wrong,port,"[""2201""]","[""2222""]",value,,,include;case,false
+ssh2-config,0.1.0,include-keyword-case,alpha,9.9p2,silently_wrong,user,"[""included""]","[""ubuntu""]",value,,,include;case,false
+ssh2-config,0.1.0,include-keyword-case,alpha,10.2p1,silently_wrong,port,"[""2201""]","[""2222""]",value,,,include;case,false
+ssh2-config,0.1.0,include-keyword-case,alpha,10.2p1,silently_wrong,user,"[""included""]","[""ubuntu""]",value,,,include;case,false
+ssh2-config,0.1.0,include-quoted-space-path,alpha,9.6p1,clean_refusal,,,,refusal,,Extra arguments exist (file: $HOME/.ssh/config line: 1 column: 9),include;quoting,false
+ssh2-config,0.1.0,include-quoted-space-path,alpha,9.9p2,clean_refusal,,,,refusal,,Extra arguments exist (file: $HOME/.ssh/config line: 1 column: 9),include;quoting,false
+ssh2-config,0.1.0,include-quoted-space-path,alpha,10.2p1,clean_refusal,,,,refusal,,Extra arguments exist (file: $HOME/.ssh/config line: 1 column: 9),include;quoting,false
+ssh2-config,0.1.0,include-excludes-included-host-other-query,beta,9.6p1,silently_wrong,user,"[""betauser""]","[""ubuntu""]",value,,,include,false
+ssh2-config,0.1.0,include-excludes-included-host-other-query,beta,9.9p2,silently_wrong,user,"[""betauser""]","[""ubuntu""]",value,,,include,false
+ssh2-config,0.1.0,include-excludes-included-host-other-query,beta,10.2p1,silently_wrong,user,"[""betauser""]","[""ubuntu""]",value,,,include,false
+ssh2-config,0.1.0,match-all-basic,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-all,false
+ssh2-config,0.1.0,match-all-basic,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-all,false
+ssh2-config,0.1.0,match-all-basic,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-all,false
+ssh2-config,0.1.0,match-all-first,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-all;first-value,false
+ssh2-config,0.1.0,match-all-first,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-all;first-value,false
+ssh2-config,0.1.0,match-all-first,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-all;first-value,false
+ssh2-config,0.1.0,match-host-basic,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host,false
+ssh2-config,0.1.0,match-host-basic,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host,false
+ssh2-config,0.1.0,match-host-basic,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host,false
+ssh2-config,0.1.0,match-host-basic,beta,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host,false
+ssh2-config,0.1.0,match-host-basic,beta,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host,false
+ssh2-config,0.1.0,match-host-basic,beta,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host,false
+ssh2-config,0.1.0,match-host-wildcard,web.example.com,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host;wildcard,false
+ssh2-config,0.1.0,match-host-wildcard,web.example.com,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host;wildcard,false
+ssh2-config,0.1.0,match-host-wildcard,web.example.com,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host;wildcard,false
+ssh2-config,0.1.0,match-host-wildcard,web.test,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host;wildcard,false
+ssh2-config,0.1.0,match-host-wildcard,web.test,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host;wildcard,false
+ssh2-config,0.1.0,match-host-wildcard,web.test,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host;wildcard,false
+ssh2-config,0.1.0,match-host-negation,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host;negation,false
+ssh2-config,0.1.0,match-host-negation,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host;negation,false
+ssh2-config,0.1.0,match-host-negation,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host;negation,false
+ssh2-config,0.1.0,match-host-negation,beta,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host;negation,false
+ssh2-config,0.1.0,match-host-negation,beta,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host;negation,false
+ssh2-config,0.1.0,match-host-negation,beta,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host;negation,false
+ssh2-config,0.1.0,match-host-comma-list,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host,false
+ssh2-config,0.1.0,match-host-comma-list,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host,false
+ssh2-config,0.1.0,match-host-comma-list,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host,false
+ssh2-config,0.1.0,match-host-comma-list,beta,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host,false
+ssh2-config,0.1.0,match-host-comma-list,beta,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host,false
+ssh2-config,0.1.0,match-host-comma-list,beta,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host,false
+ssh2-config,0.1.0,match-host-comma-list,gamma,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host,false
+ssh2-config,0.1.0,match-host-comma-list,gamma,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host,false
+ssh2-config,0.1.0,match-host-comma-list,gamma,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host,false
+ssh2-config,0.1.0,match-host-uses-hostname,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-host;match-originalhost,false
+ssh2-config,0.1.0,match-host-uses-hostname,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-host;match-originalhost,false
+ssh2-config,0.1.0,match-host-uses-hostname,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-host;match-originalhost,false
+ssh2-config,0.1.0,match-host-uses-hostname,beta,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-host;match-originalhost,false
+ssh2-config,0.1.0,match-host-uses-hostname,beta,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-host;match-originalhost,false
+ssh2-config,0.1.0,match-host-uses-hostname,beta,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-host;match-originalhost,false
+ssh2-config,0.1.0,match-originalhost,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-originalhost,false
+ssh2-config,0.1.0,match-originalhost,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-originalhost,false
+ssh2-config,0.1.0,match-originalhost,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-originalhost,false
+ssh2-config,0.1.0,match-originalhost,beta,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-originalhost,false
+ssh2-config,0.1.0,match-originalhost,beta,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-originalhost,false
+ssh2-config,0.1.0,match-originalhost,beta,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-originalhost,false
+ssh2-config,0.1.0,match-user-configured,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-user,false
+ssh2-config,0.1.0,match-user-configured,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-user,false
+ssh2-config,0.1.0,match-user-configured,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-user,false
+ssh2-config,0.1.0,match-user-configured,beta,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-user,false
+ssh2-config,0.1.0,match-user-configured,beta,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-user,false
+ssh2-config,0.1.0,match-user-configured,beta,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-user,false
+ssh2-config,0.1.0,match-user-default-local,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-user,false
+ssh2-config,0.1.0,match-user-default-local,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-user,false
+ssh2-config,0.1.0,match-user-default-local,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-user,false
+ssh2-config,0.1.0,match-localuser,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-localuser,false
+ssh2-config,0.1.0,match-localuser,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-localuser,false
+ssh2-config,0.1.0,match-localuser,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-localuser,false
+ssh2-config,0.1.0,match-localuser,beta,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-localuser,false
+ssh2-config,0.1.0,match-localuser,beta,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-localuser,false
+ssh2-config,0.1.0,match-localuser,beta,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-localuser,false
+ssh2-config,0.1.0,match-final-basic,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-final;match-final-all,false
+ssh2-config,0.1.0,match-final-basic,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-final;match-final-all,false
+ssh2-config,0.1.0,match-final-basic,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-final;match-final-all,false
+ssh2-config,0.1.0,match-final-basic,other,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-final;match-final-all,false
+ssh2-config,0.1.0,match-final-basic,other,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-final;match-final-all,false
+ssh2-config,0.1.0,match-final-basic,other,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-final;match-final-all,false
+ssh2-config,0.1.0,match-final-first-value,beta,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-final;match-final-all;first-value,false
+ssh2-config,0.1.0,match-final-first-value,beta,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-final;match-final-all;first-value,false
+ssh2-config,0.1.0,match-final-first-value,beta,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-final;match-final-all;first-value,false
+ssh2-config,0.1.0,match-final-before-host,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-final;match-final-all;first-value,false
+ssh2-config,0.1.0,match-final-before-host,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-final;match-final-all;first-value,false
+ssh2-config,0.1.0,match-final-before-host,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-final;match-final-all;first-value,false
+ssh2-config,0.1.0,match-final-alone,beta,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-final;match-final-all,false
+ssh2-config,0.1.0,match-final-alone,beta,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-final;match-final-all,false
+ssh2-config,0.1.0,match-final-alone,beta,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-final;match-final-all,false
+ssh2-config,0.1.0,match-final-with-host-match,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-final;match-final-all;match-host,false
+ssh2-config,0.1.0,match-final-with-host-match,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-final;match-final-all;match-host,false
+ssh2-config,0.1.0,match-final-with-host-match,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-final;match-final-all;match-host,false
+ssh2-config,0.1.0,match-canonical-skipped,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-canonical,false
+ssh2-config,0.1.0,match-canonical-skipped,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-canonical,false
+ssh2-config,0.1.0,match-canonical-skipped,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-canonical,false
+ssh2-config,0.1.0,match-canonical-all-skipped,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-canonical;match-all,false
+ssh2-config,0.1.0,match-canonical-all-skipped,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-canonical;match-all,false
+ssh2-config,0.1.0,match-canonical-all-skipped,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-canonical;match-all,false
+ssh2-config,0.1.0,match-exec-true,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-exec,false
+ssh2-config,0.1.0,match-exec-true,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-exec,false
+ssh2-config,0.1.0,match-exec-true,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-exec,false
+ssh2-config,0.1.0,match-exec-false,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-exec,false
+ssh2-config,0.1.0,match-exec-false,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-exec,false
+ssh2-config,0.1.0,match-exec-false,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-exec,false
+ssh2-config,0.1.0,match-exec-quoted,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-exec;quoting,false
+ssh2-config,0.1.0,match-exec-quoted,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-exec;quoting,false
+ssh2-config,0.1.0,match-exec-quoted,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-exec;quoting,false
+ssh2-config,0.1.0,match-exec-combined,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-exec;match-host,false
+ssh2-config,0.1.0,match-exec-combined,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-exec;match-host,false
+ssh2-config,0.1.0,match-exec-combined,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-exec;match-host,false
+ssh2-config,0.1.0,match-exec-combined,beta,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-exec;match-host,false
+ssh2-config,0.1.0,match-exec-combined,beta,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-exec;match-host,false
+ssh2-config,0.1.0,match-exec-combined,beta,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-exec;match-host,false
+ssh2-config,0.1.0,match-multiple-criteria,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-host;match-user,false
+ssh2-config,0.1.0,match-multiple-criteria,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-host;match-user,false
+ssh2-config,0.1.0,match-multiple-criteria,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-host;match-user,false
+ssh2-config,0.1.0,match-negated-criterion,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host;negation,false
+ssh2-config,0.1.0,match-negated-criterion,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host;negation,false
+ssh2-config,0.1.0,match-negated-criterion,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host;negation,false
+ssh2-config,0.1.0,match-negated-criterion,other,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host;negation,false
+ssh2-config,0.1.0,match-negated-criterion,other,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host;negation,false
+ssh2-config,0.1.0,match-negated-criterion,other,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host;negation,false
+ssh2-config,0.1.0,match-keyword-case,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'mAtCh' (file: $HOME/.ssh/config line: 1 column: 1),match;case;match-host,false
+ssh2-config,0.1.0,match-keyword-case,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'mAtCh' (file: $HOME/.ssh/config line: 1 column: 1),match;case;match-host,false
+ssh2-config,0.1.0,match-keyword-case,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'mAtCh' (file: $HOME/.ssh/config line: 1 column: 1),match;case;match-host,false
+ssh2-config,0.1.0,match-two-blocks,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-host,false
+ssh2-config,0.1.0,match-two-blocks,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-host,false
+ssh2-config,0.1.0,match-two-blocks,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-host,false
+ssh2-config,0.1.0,match-exec-in-include,alpha,9.6p1,silently_wrong,port,"[""2244""]","[""22""]",value,,,match;match-exec;include,false
+ssh2-config,0.1.0,match-exec-in-include,alpha,9.9p2,silently_wrong,port,"[""2244""]","[""22""]",value,,,match;match-exec;include,false
+ssh2-config,0.1.0,match-exec-in-include,alpha,10.2p1,silently_wrong,port,"[""2244""]","[""22""]",value,,,match;match-exec;include,false
+ssh2-config,0.1.0,match-host-expanded-hostname,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-host;tokens,false
+ssh2-config,0.1.0,match-host-expanded-hostname,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-host;tokens,false
+ssh2-config,0.1.0,match-host-expanded-hostname,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 3 column: 1),match;match-host;tokens,false
+ssh2-config,0.1.0,syntax-inline-comments,alpha,9.6p1,clean_refusal,,,,refusal,,Extra arguments exist (file: $HOME/.ssh/config line: 2 column: 14),quoting;comments,false
+ssh2-config,0.1.0,syntax-inline-comments,alpha,9.9p2,clean_refusal,,,,refusal,,Extra arguments exist (file: $HOME/.ssh/config line: 2 column: 14),quoting;comments,false
+ssh2-config,0.1.0,syntax-inline-comments,alpha,10.2p1,clean_refusal,,,,refusal,,Extra arguments exist (file: $HOME/.ssh/config line: 2 column: 14),quoting;comments,false
+ssh2-config,0.1.0,syntax-quoted-value-space,alpha,9.6p1,clean_refusal,,,,refusal,,Quoted string not terminated (file: $HOME/.ssh/config line: 2 column: 16),quoting,false
+ssh2-config,0.1.0,syntax-quoted-value-space,alpha,9.9p2,clean_refusal,,,,refusal,,Quoted string not terminated (file: $HOME/.ssh/config line: 2 column: 16),quoting,false
+ssh2-config,0.1.0,syntax-quoted-value-space,alpha,10.2p1,clean_refusal,,,,refusal,,Quoted string not terminated (file: $HOME/.ssh/config line: 2 column: 16),quoting,false
+ssh2-config,0.1.0,syntax-equals-no-spaces,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'User=alice' (file: $HOME/.ssh/config line: 2 column: 3),quoting;whitespace,false
+ssh2-config,0.1.0,syntax-equals-no-spaces,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'User=alice' (file: $HOME/.ssh/config line: 2 column: 3),quoting;whitespace,false
+ssh2-config,0.1.0,syntax-equals-no-spaces,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'User=alice' (file: $HOME/.ssh/config line: 2 column: 3),quoting;whitespace,false
+ssh2-config,0.1.0,syntax-single-quotes-literal,alpha,9.6p1,silently_wrong,user,"[""alice""]","[""'alice'""]",value,,,quoting,false
+ssh2-config,0.1.0,syntax-single-quotes-literal,alpha,9.9p2,silently_wrong,user,"[""alice""]","[""'alice'""]",value,,,quoting,false
+ssh2-config,0.1.0,syntax-single-quotes-literal,alpha,10.2p1,silently_wrong,user,"[""alice""]","[""'alice'""]",value,,,quoting,false
+ssh2-config,0.1.0,version-proxyjump-space-after-comma,alpha,10.2p1,clean_refusal,,,,refusal,,Extra arguments exist (file: $HOME/.ssh/config line: 2 column: 20),quoting;proxyjump;version-difference,false
+ssh2-config,0.1.0,unknown-option-ignoreunknown,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'UnknownOption' (file: $HOME/.ssh/config line: 3 column: 3),unknown;ignoreunknown,false
+ssh2-config,0.1.0,unknown-option-ignoreunknown,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'UnknownOption' (file: $HOME/.ssh/config line: 3 column: 3),unknown;ignoreunknown,false
+ssh2-config,0.1.0,unknown-option-ignoreunknown,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'UnknownOption' (file: $HOME/.ssh/config line: 3 column: 3),unknown;ignoreunknown,false
+ssh2-config,0.1.0,unknown-option-ignoreunknown-multiple,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Foo' (file: $HOME/.ssh/config line: 3 column: 3),unknown;ignoreunknown,false
+ssh2-config,0.1.0,unknown-option-ignoreunknown-multiple,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Foo' (file: $HOME/.ssh/config line: 3 column: 3),unknown;ignoreunknown,false
+ssh2-config,0.1.0,unknown-option-ignoreunknown-multiple,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Foo' (file: $HOME/.ssh/config line: 3 column: 3),unknown;ignoreunknown,false
+ssh2-config,0.1.0,unknown-option-ignoreunknown-global,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Foo' (file: $HOME/.ssh/config line: 2 column: 1),unknown;ignoreunknown;global,false
+ssh2-config,0.1.0,unknown-option-ignoreunknown-global,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Foo' (file: $HOME/.ssh/config line: 2 column: 1),unknown;ignoreunknown;global,false
+ssh2-config,0.1.0,unknown-option-ignoreunknown-global,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Foo' (file: $HOME/.ssh/config line: 2 column: 1),unknown;ignoreunknown;global,false
+ssh2-config,0.1.0,tokens-hostname-percent-h,alpha,9.6p1,silently_wrong,hostname,"[""alpha.internal""]","[""%h.internal""]",value,,,tokens,false
+ssh2-config,0.1.0,tokens-hostname-percent-h,alpha,9.9p2,silently_wrong,hostname,"[""alpha.internal""]","[""%h.internal""]",value,,,tokens,false
+ssh2-config,0.1.0,tokens-hostname-percent-h,alpha,10.2p1,silently_wrong,hostname,"[""alpha.internal""]","[""%h.internal""]",value,,,tokens,false
+ssh2-config,0.1.0,tokens-hostname-percent-n-error,alpha,9.6p1,silently_wrong,,[],,error_parity,,,tokens;error-parity,true
+ssh2-config,0.1.0,tokens-hostname-percent-n-error,alpha,9.9p2,silently_wrong,,[],,error_parity,,,tokens;error-parity,true
+ssh2-config,0.1.0,tokens-hostname-percent-n-error,alpha,10.2p1,silently_wrong,,[],,error_parity,,,tokens;error-parity,true
+ssh2-config,0.1.0,realistic-work-config,prod-bastion,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 11 column: 1),realistic;include;match-final-all;wildcard,false
+ssh2-config,0.1.0,realistic-work-config,prod-bastion,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 11 column: 1),realistic;include;match-final-all;wildcard,false
+ssh2-config,0.1.0,realistic-work-config,prod-bastion,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 11 column: 1),realistic;include;match-final-all;wildcard,false
+ssh2-config,0.1.0,realistic-work-config,prod-web-01,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 11 column: 1),realistic;include;match-final-all;wildcard,false
+ssh2-config,0.1.0,realistic-work-config,prod-web-01,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 11 column: 1),realistic;include;match-final-all;wildcard,false
+ssh2-config,0.1.0,realistic-work-config,prod-web-01,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 11 column: 1),realistic;include;match-final-all;wildcard,false
+ssh2-config,0.1.0,realistic-work-config,other,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 11 column: 1),realistic;include;match-final-all;wildcard,false
+ssh2-config,0.1.0,realistic-work-config,other,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 11 column: 1),realistic;include;match-final-all;wildcard,false
+ssh2-config,0.1.0,realistic-work-config,other,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 11 column: 1),realistic;include;match-final-all;wildcard,false
+ssh2-config,0.1.0,realistic-dropin-overrides,web,9.6p1,silently_wrong,identityfile,"[""~/.ssh/id_work""]",[],value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,realistic-dropin-overrides,web,9.6p1,silently_wrong,port,"[""2201""]","[""22""]",value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,realistic-dropin-overrides,web,9.6p1,silently_wrong,serveraliveinterval,"[""20""]","[""0""]",value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,realistic-dropin-overrides,web,9.6p1,silently_wrong,user,"[""defaultuser""]","[""ubuntu""]",value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,realistic-dropin-overrides,web,9.9p2,silently_wrong,identityfile,"[""~/.ssh/id_work""]",[],value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,realistic-dropin-overrides,web,9.9p2,silently_wrong,port,"[""2201""]","[""22""]",value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,realistic-dropin-overrides,web,9.9p2,silently_wrong,serveraliveinterval,"[""20""]","[""0""]",value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,realistic-dropin-overrides,web,9.9p2,silently_wrong,user,"[""defaultuser""]","[""ubuntu""]",value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,realistic-dropin-overrides,web,10.2p1,silently_wrong,identityfile,"[""~/.ssh/id_work""]",[],value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,realistic-dropin-overrides,web,10.2p1,silently_wrong,port,"[""2201""]","[""22""]",value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,realistic-dropin-overrides,web,10.2p1,silently_wrong,serveraliveinterval,"[""20""]","[""0""]",value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,realistic-dropin-overrides,web,10.2p1,silently_wrong,user,"[""defaultuser""]","[""ubuntu""]",value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,realistic-dropin-overrides,db,9.6p1,silently_wrong,identityfile,"[""~/.ssh/id_work""]",[],value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,realistic-dropin-overrides,db,9.6p1,silently_wrong,port,"[""5432""]","[""22""]",value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,realistic-dropin-overrides,db,9.6p1,silently_wrong,serveraliveinterval,"[""20""]","[""0""]",value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,realistic-dropin-overrides,db,9.6p1,silently_wrong,user,"[""defaultuser""]","[""ubuntu""]",value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,realistic-dropin-overrides,db,9.9p2,silently_wrong,identityfile,"[""~/.ssh/id_work""]",[],value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,realistic-dropin-overrides,db,9.9p2,silently_wrong,port,"[""5432""]","[""22""]",value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,realistic-dropin-overrides,db,9.9p2,silently_wrong,serveraliveinterval,"[""20""]","[""0""]",value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,realistic-dropin-overrides,db,9.9p2,silently_wrong,user,"[""defaultuser""]","[""ubuntu""]",value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,realistic-dropin-overrides,db,10.2p1,silently_wrong,identityfile,"[""~/.ssh/id_work""]",[],value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,realistic-dropin-overrides,db,10.2p1,silently_wrong,port,"[""5432""]","[""22""]",value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,realistic-dropin-overrides,db,10.2p1,silently_wrong,serveraliveinterval,"[""20""]","[""0""]",value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,realistic-dropin-overrides,db,10.2p1,silently_wrong,user,"[""defaultuser""]","[""ubuntu""]",value,,,realistic;include-relative;first-value,false
+ssh2-config,0.1.0,match-exec-negated-or-user,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-user,false
+ssh2-config,0.1.0,match-exec-negated-or-user,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-user,false
+ssh2-config,0.1.0,match-exec-negated-or-user,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-user,false
+ssh2-config,0.1.0,match-exec-negated-or-user,beta,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-user,false
+ssh2-config,0.1.0,match-exec-negated-or-user,beta,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-user,false
+ssh2-config,0.1.0,match-exec-negated-or-user,beta,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-user,false
+ssh2-config,0.1.0,russh-stricthostkeychecking-accept-new,alpha,9.6p1,clean_refusal,,,,refusal,,"'yes', 'no', or 'ask' must be specified (file: $HOME/.ssh/config line: 2 column: 25)",value;match-none,false
+ssh2-config,0.1.0,russh-stricthostkeychecking-accept-new,alpha,9.9p2,clean_refusal,,,,refusal,,"'yes', 'no', or 'ask' must be specified (file: $HOME/.ssh/config line: 2 column: 25)",value;match-none,false
+ssh2-config,0.1.0,russh-stricthostkeychecking-accept-new,alpha,10.2p1,clean_refusal,,,,refusal,,"'yes', 'no', or 'ask' must be specified (file: $HOME/.ssh/config line: 2 column: 25)",value;match-none,false
+ssh2-config,0.1.0,russh-inline-comment-in-host-block,alpha,9.6p1,clean_refusal,,,,refusal,,Extra arguments exist (file: $HOME/.ssh/config line: 2 column: 14),comments;quoting,false
+ssh2-config,0.1.0,russh-inline-comment-in-host-block,alpha,9.9p2,clean_refusal,,,,refusal,,Extra arguments exist (file: $HOME/.ssh/config line: 2 column: 14),comments;quoting,false
+ssh2-config,0.1.0,russh-inline-comment-in-host-block,alpha,10.2p1,clean_refusal,,,,refusal,,Extra arguments exist (file: $HOME/.ssh/config line: 2 column: 14),comments;quoting,false
+ssh2-config,0.1.0,russh-equals-value,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'User=alice' (file: $HOME/.ssh/config line: 2 column: 3),quoting;whitespace;value,false
+ssh2-config,0.1.0,russh-equals-value,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'User=alice' (file: $HOME/.ssh/config line: 2 column: 3),quoting;whitespace;value,false
+ssh2-config,0.1.0,russh-equals-value,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'User=alice' (file: $HOME/.ssh/config line: 2 column: 3),quoting;whitespace;value,false
+ssh2-config,0.1.0,russh-two-identityfiles-quoted,alpha,9.6p1,silently_wrong,identityfile,"[""~/.ssh/plain"", ""~/.ssh/quoted""]","[""~/.ssh/plain""]",value,,,identityfile;list;quoting,false
+ssh2-config,0.1.0,russh-two-identityfiles-quoted,alpha,9.9p2,silently_wrong,identityfile,"[""~/.ssh/plain"", ""~/.ssh/quoted""]","[""~/.ssh/plain""]",value,,,identityfile;list;quoting,false
+ssh2-config,0.1.0,russh-two-identityfiles-quoted,alpha,10.2p1,silently_wrong,identityfile,"[""~/.ssh/plain"", ""~/.ssh/quoted""]","[""~/.ssh/plain""]",value,,,identityfile;list;quoting,false
+ssh2-config,0.1.0,node-include-relative,alpha,9.6p1,silently_wrong,port,"[""2201""]","[""22""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,node-include-relative,alpha,9.6p1,silently_wrong,user,"[""included""]","[""main""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,node-include-relative,alpha,9.9p2,silently_wrong,port,"[""2201""]","[""22""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,node-include-relative,alpha,9.9p2,silently_wrong,user,"[""included""]","[""main""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,node-include-relative,alpha,10.2p1,silently_wrong,port,"[""2201""]","[""22""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,node-include-relative,alpha,10.2p1,silently_wrong,user,"[""included""]","[""main""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,node-sendenv-two-lines,alpha,9.6p1,silently_wrong,sendenv,"[""FOO"", ""BAR""]","[""FOO""]",value,,,list;sendenv,false
+ssh2-config,0.1.0,node-sendenv-two-lines,alpha,9.9p2,silently_wrong,sendenv,"[""FOO"", ""BAR""]","[""FOO""]",value,,,list;sendenv,false
+ssh2-config,0.1.0,node-sendenv-two-lines,alpha,10.2p1,silently_wrong,sendenv,"[""FOO"", ""BAR""]","[""FOO""]",value,,,list;sendenv,false
+ssh2-config,0.1.0,node-localforward-two-lines,alpha,9.6p1,silently_wrong,localforward,"["":8080->localhost:80"", "":8081->localhost:81""]","["":8080->localhost:80""]",value,,,list;localforward,false
+ssh2-config,0.1.0,node-localforward-two-lines,alpha,9.9p2,silently_wrong,localforward,"["":8080->localhost:80"", "":8081->localhost:81""]","["":8080->localhost:80""]",value,,,list;localforward,false
+ssh2-config,0.1.0,node-localforward-two-lines,alpha,10.2p1,silently_wrong,localforward,"["":8080->localhost:80"", "":8081->localhost:81""]","["":8080->localhost:80""]",value,,,list;localforward,false
+ssh2-config,0.1.0,node-certificatefile-two-lines,alpha,9.6p1,silently_wrong,certificatefile,"[""~/.ssh/c1.pub"", ""~/.ssh/c2.pub""]","[""~/.ssh/c1.pub""]",value,,,list;certificatefile,false
+ssh2-config,0.1.0,node-certificatefile-two-lines,alpha,9.9p2,silently_wrong,certificatefile,"[""~/.ssh/c1.pub"", ""~/.ssh/c2.pub""]","[""~/.ssh/c1.pub""]",value,,,list;certificatefile,false
+ssh2-config,0.1.0,node-certificatefile-two-lines,alpha,10.2p1,silently_wrong,certificatefile,"[""~/.ssh/c1.pub"", ""~/.ssh/c2.pub""]","[""~/.ssh/c1.pub""]",value,,,list;certificatefile,false
+ssh2-config,0.1.0,match-user-sees-earlier-user,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-user,false
+ssh2-config,0.1.0,match-user-sees-earlier-user,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-user,false
+ssh2-config,0.1.0,match-user-sees-earlier-user,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-user,false
+ssh2-config,0.1.0,match-user-sees-earlier-user,beta,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-user,false
+ssh2-config,0.1.0,match-user-sees-earlier-user,beta,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-user,false
+ssh2-config,0.1.0,match-user-sees-earlier-user,beta,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-user,false
+ssh2-config,0.1.0,match-host-sees-earlier-hostname,alpha,9.6p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host;tokens,false
+ssh2-config,0.1.0,match-host-sees-earlier-hostname,alpha,9.9p2,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host;tokens,false
+ssh2-config,0.1.0,match-host-sees-earlier-hostname,alpha,10.2p1,clean_refusal,,,,refusal,,Unknown keyword 'Match' (file: $HOME/.ssh/config line: 1 column: 1),match;match-host;tokens,false
+ssh2-config,0.1.0,include-relative-base-is-dot-ssh,alpha,9.6p1,silently_wrong,user,"[""fromdotssh""]","[""ubuntu""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,include-relative-base-is-dot-ssh,alpha,9.9p2,silently_wrong,user,"[""fromdotssh""]","[""ubuntu""]",value,,,include;include-relative,false
+ssh2-config,0.1.0,include-relative-base-is-dot-ssh,alpha,10.2p1,silently_wrong,user,"[""fromdotssh""]","[""ubuntu""]",value,,,include;include-relative,false
+russh-config,0.67.0,host-global-options,alpha,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,host;global,false
+russh-config,0.67.0,host-global-options,alpha,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,host;global,false
+russh-config,0.67.0,host-global-options,alpha,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,host;global,false
+russh-config,0.67.0,host-global-options,other,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,host;global,false
+russh-config,0.67.0,host-global-options,other,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,host;global,false
+russh-config,0.67.0,host-global-options,other,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,host;global,false
+russh-config,0.67.0,host-star-catchall-last,alpha,9.6p1,unsupported,serveraliveinterval,"[""5""]","[""0""]",unsupported,,,host;first-value,false
+russh-config,0.67.0,host-star-catchall-last,alpha,9.9p2,unsupported,serveraliveinterval,"[""5""]","[""0""]",unsupported,,,host;first-value,false
+russh-config,0.67.0,host-star-catchall-last,alpha,10.2p1,unsupported,serveraliveinterval,"[""5""]","[""0""]",unsupported,,,host;first-value,false
+russh-config,0.67.0,host-star-catchall-last,other,9.6p1,unsupported,serveraliveinterval,"[""5""]","[""0""]",unsupported,,,host;first-value,false
+russh-config,0.67.0,host-star-catchall-last,other,9.9p2,unsupported,serveraliveinterval,"[""5""]","[""0""]",unsupported,,,host;first-value,false
+russh-config,0.67.0,host-star-catchall-last,other,10.2p1,unsupported,serveraliveinterval,"[""5""]","[""0""]",unsupported,,,host;first-value,false
+russh-config,0.67.0,host-same-block-duplicate,alpha,9.6p1,silently_wrong,port,"[""2201""]","[""2202""]",value,,,host;first-value,false
+russh-config,0.67.0,host-same-block-duplicate,alpha,9.6p1,silently_wrong,user,"[""one""]","[""two""]",value,,,host;first-value,false
+russh-config,0.67.0,host-same-block-duplicate,alpha,9.9p2,silently_wrong,port,"[""2201""]","[""2202""]",value,,,host;first-value,false
+russh-config,0.67.0,host-same-block-duplicate,alpha,9.9p2,silently_wrong,user,"[""one""]","[""two""]",value,,,host;first-value,false
+russh-config,0.67.0,host-same-block-duplicate,alpha,10.2p1,silently_wrong,port,"[""2201""]","[""2202""]",value,,,host;first-value,false
+russh-config,0.67.0,host-same-block-duplicate,alpha,10.2p1,silently_wrong,user,"[""one""]","[""two""]",value,,,host;first-value,false
+russh-config,0.67.0,host-tabs-and-spaces,alpha,9.6p1,documented_gap,port,"[""2222""]","[""22""]",documented,russh-skiff-76-separators,,host;whitespace,false
+russh-config,0.67.0,host-tabs-and-spaces,alpha,9.6p1,documented_gap,user,"[""alice""]","[""ubuntu""]",documented,russh-skiff-76-separators,,host;whitespace,false
+russh-config,0.67.0,host-tabs-and-spaces,alpha,9.9p2,documented_gap,port,"[""2222""]","[""22""]",documented,russh-skiff-76-separators,,host;whitespace,false
+russh-config,0.67.0,host-tabs-and-spaces,alpha,9.9p2,documented_gap,user,"[""alice""]","[""ubuntu""]",documented,russh-skiff-76-separators,,host;whitespace,false
+russh-config,0.67.0,host-tabs-and-spaces,alpha,10.2p1,documented_gap,port,"[""2222""]","[""22""]",documented,russh-skiff-76-separators,,host;whitespace,false
+russh-config,0.67.0,host-tabs-and-spaces,alpha,10.2p1,documented_gap,user,"[""alice""]","[""ubuntu""]",documented,russh-skiff-76-separators,,host;whitespace,false
+russh-config,0.67.0,host-tabs-and-spaces,beta,9.6p1,documented_gap,port,"[""2222""]","[""22""]",documented,russh-skiff-76-separators,,host;whitespace,false
+russh-config,0.67.0,host-tabs-and-spaces,beta,9.6p1,documented_gap,user,"[""alice""]","[""ubuntu""]",documented,russh-skiff-76-separators,,host;whitespace,false
+russh-config,0.67.0,host-tabs-and-spaces,beta,9.9p2,documented_gap,port,"[""2222""]","[""22""]",documented,russh-skiff-76-separators,,host;whitespace,false
+russh-config,0.67.0,host-tabs-and-spaces,beta,9.9p2,documented_gap,user,"[""alice""]","[""ubuntu""]",documented,russh-skiff-76-separators,,host;whitespace,false
+russh-config,0.67.0,host-tabs-and-spaces,beta,10.2p1,documented_gap,port,"[""2222""]","[""22""]",documented,russh-skiff-76-separators,,host;whitespace,false
+russh-config,0.67.0,host-tabs-and-spaces,beta,10.2p1,documented_gap,user,"[""alice""]","[""ubuntu""]",documented,russh-skiff-76-separators,,host;whitespace,false
+russh-config,0.67.0,list-localforward-accumulate,alpha,9.6p1,unsupported,localforward,"["":8080->localhost:80"", "":8081->localhost:81""]",[],unsupported,,,list;localforward,false
+russh-config,0.67.0,list-localforward-accumulate,alpha,9.9p2,unsupported,localforward,"["":8080->localhost:80"", "":8081->localhost:81""]",[],unsupported,,,list;localforward,false
+russh-config,0.67.0,list-localforward-accumulate,alpha,10.2p1,unsupported,localforward,"["":8080->localhost:80"", "":8081->localhost:81""]",[],unsupported,,,list;localforward,false
+russh-config,0.67.0,list-localforward-binds,alpha,9.6p1,unsupported,localforward,"[""127.0.0.1:8080->localhost:80"", ""::1:9090->db.internal:5432""]",[],unsupported,,,list;localforward,false
+russh-config,0.67.0,list-localforward-binds,alpha,9.9p2,unsupported,localforward,"[""127.0.0.1:8080->localhost:80"", ""::1:9090->db.internal:5432""]",[],unsupported,,,list;localforward,false
+russh-config,0.67.0,list-localforward-binds,alpha,10.2p1,unsupported,localforward,"[""127.0.0.1:8080->localhost:80"", ""::1:9090->db.internal:5432""]",[],unsupported,,,list;localforward,false
+russh-config,0.67.0,list-remoteforward-accumulate,alpha,9.6p1,unsupported,remoteforward,"["":9000->localhost:9001"", "":9002->localhost:9003""]",[],unsupported,,,list;remoteforward,false
+russh-config,0.67.0,list-remoteforward-accumulate,alpha,9.9p2,unsupported,remoteforward,"["":9000->localhost:9001"", "":9002->localhost:9003""]",[],unsupported,,,list;remoteforward,false
+russh-config,0.67.0,list-remoteforward-accumulate,alpha,10.2p1,unsupported,remoteforward,"["":9000->localhost:9001"", "":9002->localhost:9003""]",[],unsupported,,,list;remoteforward,false
+russh-config,0.67.0,list-sendenv-accumulate,alpha,9.6p1,unsupported,sendenv,"[""FOO"", ""BAR"", ""BAZ""]",[],unsupported,,,list;sendenv,false
+russh-config,0.67.0,list-sendenv-accumulate,alpha,9.9p2,unsupported,sendenv,"[""FOO"", ""BAR"", ""BAZ""]",[],unsupported,,,list;sendenv,false
+russh-config,0.67.0,list-sendenv-accumulate,alpha,10.2p1,unsupported,sendenv,"[""FOO"", ""BAR"", ""BAZ""]",[],unsupported,,,list;sendenv,false
+russh-config,0.67.0,list-sendenv-across-blocks,alpha,9.6p1,unsupported,sendenv,"[""A"", ""B""]",[],unsupported,,,list;sendenv,false
+russh-config,0.67.0,list-sendenv-across-blocks,alpha,9.9p2,unsupported,sendenv,"[""A"", ""B""]",[],unsupported,,,list;sendenv,false
+russh-config,0.67.0,list-sendenv-across-blocks,alpha,10.2p1,unsupported,sendenv,"[""A"", ""B""]",[],unsupported,,,list;sendenv,false
+russh-config,0.67.0,list-proxyjump-first-wins,alpha,9.6p1,silently_wrong,proxyjump,"[""j1""]","[""j2""]",value,,,list;proxyjump;first-value,false
+russh-config,0.67.0,list-proxyjump-first-wins,alpha,9.9p2,silently_wrong,proxyjump,"[""j1""]","[""j2""]",value,,,list;proxyjump;first-value,false
+russh-config,0.67.0,list-proxyjump-first-wins,alpha,10.2p1,silently_wrong,proxyjump,"[""j1""]","[""j2""]",value,,,list;proxyjump;first-value,false
+russh-config,0.67.0,list-certificatefile-accumulate,alpha,9.6p1,unsupported,certificatefile,"[""~/.ssh/c1-cert.pub"", ""~/.ssh/c2-cert.pub""]",[],unsupported,,,list;certificatefile,false
+russh-config,0.67.0,list-certificatefile-accumulate,alpha,9.9p2,unsupported,certificatefile,"[""~/.ssh/c1-cert.pub"", ""~/.ssh/c2-cert.pub""]",[],unsupported,,,list;certificatefile,false
+russh-config,0.67.0,list-certificatefile-accumulate,alpha,10.2p1,unsupported,certificatefile,"[""~/.ssh/c1-cert.pub"", ""~/.ssh/c2-cert.pub""]",[],unsupported,,,list;certificatefile,false
+russh-config,0.67.0,list-serveralive-first-wins,alpha,9.6p1,unsupported,serveraliveinterval,"[""10""]","[""0""]",unsupported,,,list;first-value,false
+russh-config,0.67.0,list-serveralive-first-wins,alpha,9.9p2,unsupported,serveraliveinterval,"[""10""]","[""0""]",unsupported,,,list;first-value,false
+russh-config,0.67.0,list-serveralive-first-wins,alpha,10.2p1,unsupported,serveraliveinterval,"[""10""]","[""0""]",unsupported,,,list;first-value,false
+russh-config,0.67.0,include-relative-glob-sorted,alpha,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-relative,false
+russh-config,0.67.0,include-relative-glob-sorted,alpha,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-relative,false
+russh-config,0.67.0,include-relative-glob-sorted,alpha,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-relative,false
+russh-config,0.67.0,include-relative-single,alpha,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-relative,false
+russh-config,0.67.0,include-relative-single,alpha,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-relative,false
+russh-config,0.67.0,include-relative-single,alpha,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-relative,false
+russh-config,0.67.0,include-tilde-glob,alpha,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-tilde,false
+russh-config,0.67.0,include-tilde-glob,alpha,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-tilde,false
+russh-config,0.67.0,include-tilde-glob,alpha,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-tilde,false
+russh-config,0.67.0,include-absolute-path,alpha,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-absolute,false
+russh-config,0.67.0,include-absolute-path,alpha,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-absolute,false
+russh-config,0.67.0,include-absolute-path,alpha,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-absolute,false
+russh-config,0.67.0,include-multiple-patterns,alpha,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-relative,false
+russh-config,0.67.0,include-multiple-patterns,alpha,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-relative,false
+russh-config,0.67.0,include-multiple-patterns,alpha,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-relative,false
+russh-config,0.67.0,include-missing-glob,alpha,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-relative,false
+russh-config,0.67.0,include-missing-glob,alpha,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-relative,false
+russh-config,0.67.0,include-missing-glob,alpha,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-relative,false
+russh-config,0.67.0,include-missing-explicit,alpha,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-relative,false
+russh-config,0.67.0,include-missing-explicit,alpha,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-relative,false
+russh-config,0.67.0,include-missing-explicit,alpha,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-relative,false
+russh-config,0.67.0,include-inside-host-with-star,alpha,9.6p1,documented_gap,compression,"[""yes""]","[""no""]",unsupported,russh-skiff-76-include,,include,false
+russh-config,0.67.0,include-inside-host-with-star,alpha,9.6p1,documented_gap,serveraliveinterval,"[""33""]","[""0""]",unsupported,russh-skiff-76-include,,include,false
+russh-config,0.67.0,include-inside-host-with-star,alpha,9.6p1,documented_gap,user,"[""alice""]","[""ubuntu""]",documented,russh-skiff-76-include,,include,false
+russh-config,0.67.0,include-inside-host-with-star,alpha,9.9p2,documented_gap,compression,"[""yes""]","[""no""]",unsupported,russh-skiff-76-include,,include,false
+russh-config,0.67.0,include-inside-host-with-star,alpha,9.9p2,documented_gap,serveraliveinterval,"[""33""]","[""0""]",unsupported,russh-skiff-76-include,,include,false
+russh-config,0.67.0,include-inside-host-with-star,alpha,9.9p2,documented_gap,user,"[""alice""]","[""ubuntu""]",documented,russh-skiff-76-include,,include,false
+russh-config,0.67.0,include-inside-host-with-star,alpha,10.2p1,documented_gap,compression,"[""yes""]","[""no""]",unsupported,russh-skiff-76-include,,include,false
+russh-config,0.67.0,include-inside-host-with-star,alpha,10.2p1,documented_gap,serveraliveinterval,"[""33""]","[""0""]",unsupported,russh-skiff-76-include,,include,false
+russh-config,0.67.0,include-inside-host-with-star,alpha,10.2p1,documented_gap,user,"[""alice""]","[""ubuntu""]",documented,russh-skiff-76-include,,include,false
+russh-config,0.67.0,include-inside-match-all,alpha,9.6p1,documented_gap,compression,"[""yes""]","[""no""]",unsupported,russh-skiff-76-include,,include;include-match;match-all,false
+russh-config,0.67.0,include-inside-match-all,alpha,9.6p1,documented_gap,port,"[""2244""]","[""22""]",documented,russh-skiff-76-include,,include;include-match;match-all,false
+russh-config,0.67.0,include-inside-match-all,alpha,9.6p1,documented_gap,serveraliveinterval,"[""44""]","[""0""]",unsupported,russh-skiff-76-include,,include;include-match;match-all,false
+russh-config,0.67.0,include-inside-match-all,alpha,9.9p2,documented_gap,compression,"[""yes""]","[""no""]",unsupported,russh-skiff-76-include,,include;include-match;match-all,false
+russh-config,0.67.0,include-inside-match-all,alpha,9.9p2,documented_gap,port,"[""2244""]","[""22""]",documented,russh-skiff-76-include,,include;include-match;match-all,false
+russh-config,0.67.0,include-inside-match-all,alpha,9.9p2,documented_gap,serveraliveinterval,"[""44""]","[""0""]",unsupported,russh-skiff-76-include,,include;include-match;match-all,false
+russh-config,0.67.0,include-inside-match-all,alpha,10.2p1,documented_gap,compression,"[""yes""]","[""no""]",unsupported,russh-skiff-76-include,,include;include-match;match-all,false
+russh-config,0.67.0,include-inside-match-all,alpha,10.2p1,documented_gap,port,"[""2244""]","[""22""]",documented,russh-skiff-76-include,,include;include-match;match-all,false
+russh-config,0.67.0,include-inside-match-all,alpha,10.2p1,documented_gap,serveraliveinterval,"[""44""]","[""0""]",unsupported,russh-skiff-76-include,,include;include-match;match-all,false
+russh-config,0.67.0,include-nested,alpha,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include,false
+russh-config,0.67.0,include-nested,alpha,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include,false
+russh-config,0.67.0,include-nested,alpha,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include,false
+russh-config,0.67.0,include-order-before-host,alpha,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;first-value,false
+russh-config,0.67.0,include-order-before-host,alpha,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;first-value,false
+russh-config,0.67.0,include-order-before-host,alpha,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;first-value,false
+russh-config,0.67.0,include-main-before-include,alpha,9.6p1,unsupported,serveraliveinterval,"[""12""]","[""0""]",unsupported,russh-skiff-76-include,,include;first-value,false
+russh-config,0.67.0,include-main-before-include,alpha,9.9p2,unsupported,serveraliveinterval,"[""12""]","[""0""]",unsupported,russh-skiff-76-include,,include;first-value,false
+russh-config,0.67.0,include-main-before-include,alpha,10.2p1,unsupported,serveraliveinterval,"[""12""]","[""0""]",unsupported,russh-skiff-76-include,,include;first-value,false
+russh-config,0.67.0,include-match-final,alpha,9.6p1,documented_gap,port,"[""2299""]","[""22""]",documented,russh-skiff-76-include,,include;match-final-all,false
+russh-config,0.67.0,include-match-final,alpha,9.9p2,documented_gap,port,"[""2299""]","[""22""]",documented,russh-skiff-76-include,,include;match-final-all,false
+russh-config,0.67.0,include-match-final,alpha,10.2p1,documented_gap,port,"[""2299""]","[""22""]",documented,russh-skiff-76-include,,include;match-final-all,false
+russh-config,0.67.0,include-keyword-case,alpha,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;case,false
+russh-config,0.67.0,include-keyword-case,alpha,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;case,false
+russh-config,0.67.0,include-keyword-case,alpha,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;case,false
+russh-config,0.67.0,include-quoted-space-path,alpha,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;quoting,false
+russh-config,0.67.0,include-quoted-space-path,alpha,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;quoting,false
+russh-config,0.67.0,include-quoted-space-path,alpha,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;quoting,false
+russh-config,0.67.0,include-excludes-included-host-other-query,alpha,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include,false
+russh-config,0.67.0,include-excludes-included-host-other-query,alpha,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include,false
+russh-config,0.67.0,include-excludes-included-host-other-query,alpha,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include,false
+russh-config,0.67.0,include-excludes-included-host-other-query,beta,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include,false
+russh-config,0.67.0,include-excludes-included-host-other-query,beta,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include,false
+russh-config,0.67.0,include-excludes-included-host-other-query,beta,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include,false
+russh-config,0.67.0,match-all-first,alpha,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,match;match-all;first-value,false
+russh-config,0.67.0,match-all-first,alpha,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,match;match-all;first-value,false
+russh-config,0.67.0,match-all-first,alpha,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,match;match-all;first-value,false
+russh-config,0.67.0,match-host-basic,alpha,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-host,false
+russh-config,0.67.0,match-host-basic,alpha,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-host,false
+russh-config,0.67.0,match-host-basic,alpha,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-host,false
+russh-config,0.67.0,match-host-basic,beta,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-host,false
+russh-config,0.67.0,match-host-basic,beta,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-host,false
+russh-config,0.67.0,match-host-basic,beta,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-host,false
+russh-config,0.67.0,match-host-wildcard,web.example.com,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-host;wildcard,false
+russh-config,0.67.0,match-host-wildcard,web.example.com,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-host;wildcard,false
+russh-config,0.67.0,match-host-wildcard,web.example.com,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-host;wildcard,false
+russh-config,0.67.0,match-host-wildcard,web.test,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-host;wildcard,false
+russh-config,0.67.0,match-host-wildcard,web.test,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-host;wildcard,false
+russh-config,0.67.0,match-host-wildcard,web.test,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-host;wildcard,false
+russh-config,0.67.0,match-host-negation,alpha,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-host;negation,false
+russh-config,0.67.0,match-host-negation,alpha,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-host;negation,false
+russh-config,0.67.0,match-host-negation,alpha,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-host;negation,false
+russh-config,0.67.0,match-host-negation,beta,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-host;negation,false
+russh-config,0.67.0,match-host-negation,beta,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-host;negation,false
+russh-config,0.67.0,match-host-negation,beta,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-host;negation,false
+russh-config,0.67.0,match-host-comma-list,alpha,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-host,false
+russh-config,0.67.0,match-host-comma-list,alpha,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-host,false
+russh-config,0.67.0,match-host-comma-list,alpha,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-host,false
+russh-config,0.67.0,match-host-comma-list,beta,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-host,false
+russh-config,0.67.0,match-host-comma-list,beta,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-host,false
+russh-config,0.67.0,match-host-comma-list,beta,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-host,false
+russh-config,0.67.0,match-host-comma-list,gamma,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-host,false
+russh-config,0.67.0,match-host-comma-list,gamma,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-host,false
+russh-config,0.67.0,match-host-comma-list,gamma,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-host,false
+russh-config,0.67.0,match-host-uses-hostname,alpha,9.6p1,unsupported,serveraliveinterval,"[""55""]","[""0""]",unsupported,,,match;match-host;match-originalhost,false
+russh-config,0.67.0,match-host-uses-hostname,alpha,9.9p2,unsupported,serveraliveinterval,"[""55""]","[""0""]",unsupported,,,match;match-host;match-originalhost,false
+russh-config,0.67.0,match-host-uses-hostname,alpha,10.2p1,unsupported,serveraliveinterval,"[""55""]","[""0""]",unsupported,,,match;match-host;match-originalhost,false
+russh-config,0.67.0,match-user-default-local,alpha,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-user,false
+russh-config,0.67.0,match-user-default-local,alpha,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-user,false
+russh-config,0.67.0,match-user-default-local,alpha,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-user,false
+russh-config,0.67.0,match-localuser,alpha,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-localuser,false
+russh-config,0.67.0,match-localuser,alpha,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-localuser,false
+russh-config,0.67.0,match-localuser,alpha,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-localuser,false
+russh-config,0.67.0,match-localuser,beta,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-localuser,false
+russh-config,0.67.0,match-localuser,beta,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-localuser,false
+russh-config,0.67.0,match-localuser,beta,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-localuser,false
+russh-config,0.67.0,match-final-basic,other,9.6p1,documented_gap,port,"[""2299""]","[""22""]",documented,russh-skiff-76-match-attribution,,match;match-final;match-final-all,false
+russh-config,0.67.0,match-final-basic,other,9.9p2,documented_gap,port,"[""2299""]","[""22""]",documented,russh-skiff-76-match-attribution,,match;match-final;match-final-all,false
+russh-config,0.67.0,match-final-basic,other,10.2p1,documented_gap,port,"[""2299""]","[""22""]",documented,russh-skiff-76-match-attribution,,match;match-final;match-final-all,false
+russh-config,0.67.0,match-final-first-value,beta,9.6p1,documented_gap,user,"[""bob""]","[""finaluser""]",documented,russh-skiff-76-match-attribution,,match;match-final;match-final-all;first-value,false
+russh-config,0.67.0,match-final-first-value,beta,9.9p2,documented_gap,user,"[""bob""]","[""finaluser""]",documented,russh-skiff-76-match-attribution,,match;match-final;match-final-all;first-value,false
+russh-config,0.67.0,match-final-first-value,beta,10.2p1,documented_gap,user,"[""bob""]","[""finaluser""]",documented,russh-skiff-76-match-attribution,,match;match-final;match-final-all;first-value,false
+russh-config,0.67.0,match-final-before-host,alpha,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,match;match-final;match-final-all;first-value,false
+russh-config,0.67.0,match-final-before-host,alpha,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,match;match-final;match-final-all;first-value,false
+russh-config,0.67.0,match-final-before-host,alpha,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,match;match-final;match-final-all;first-value,false
+russh-config,0.67.0,match-final-alone,beta,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,match;match-final;match-final-all,false
+russh-config,0.67.0,match-final-alone,beta,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,match;match-final;match-final-all,false
+russh-config,0.67.0,match-final-alone,beta,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,match;match-final;match-final-all,false
+russh-config,0.67.0,match-final-with-host-match,alpha,9.6p1,unsupported,serveraliveinterval,"[""44""]","[""0""]",unsupported,,,match;match-final;match-final-all;match-host,false
+russh-config,0.67.0,match-final-with-host-match,alpha,9.9p2,unsupported,serveraliveinterval,"[""44""]","[""0""]",unsupported,,,match;match-final;match-final-all;match-host,false
+russh-config,0.67.0,match-final-with-host-match,alpha,10.2p1,unsupported,serveraliveinterval,"[""44""]","[""0""]",unsupported,,,match;match-final;match-final-all;match-host,false
+russh-config,0.67.0,match-canonical-skipped,alpha,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-canonical,false
+russh-config,0.67.0,match-canonical-skipped,alpha,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-canonical,false
+russh-config,0.67.0,match-canonical-skipped,alpha,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-canonical,false
+russh-config,0.67.0,match-canonical-all-skipped,alpha,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-canonical;match-all,false
+russh-config,0.67.0,match-canonical-all-skipped,alpha,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-canonical;match-all,false
+russh-config,0.67.0,match-canonical-all-skipped,alpha,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-canonical;match-all,false
+russh-config,0.67.0,match-exec-true,alpha,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-exec,false
+russh-config,0.67.0,match-exec-true,alpha,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-exec,false
+russh-config,0.67.0,match-exec-true,alpha,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-exec,false
+russh-config,0.67.0,match-exec-false,alpha,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-exec,false
+russh-config,0.67.0,match-exec-false,alpha,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-exec,false
+russh-config,0.67.0,match-exec-false,alpha,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-exec,false
+russh-config,0.67.0,match-exec-quoted,alpha,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-exec;quoting,false
+russh-config,0.67.0,match-exec-quoted,alpha,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-exec;quoting,false
+russh-config,0.67.0,match-exec-quoted,alpha,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-exec;quoting,false
+russh-config,0.67.0,match-exec-combined,alpha,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-exec;match-host,false
+russh-config,0.67.0,match-exec-combined,alpha,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-exec;match-host,false
+russh-config,0.67.0,match-exec-combined,alpha,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-exec;match-host,false
+russh-config,0.67.0,match-exec-combined,beta,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-exec;match-host,false
+russh-config,0.67.0,match-exec-combined,beta,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-exec;match-host,false
+russh-config,0.67.0,match-exec-combined,beta,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-exec;match-host,false
+russh-config,0.67.0,match-negated-criterion,alpha,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-host;negation,false
+russh-config,0.67.0,match-negated-criterion,alpha,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-host;negation,false
+russh-config,0.67.0,match-negated-criterion,alpha,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-host;negation,false
+russh-config,0.67.0,match-negated-criterion,other,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-host;negation,false
+russh-config,0.67.0,match-negated-criterion,other,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-host;negation,false
+russh-config,0.67.0,match-negated-criterion,other,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-host;negation,false
+russh-config,0.67.0,match-keyword-case,alpha,9.6p1,clean_refusal,,,,refusal,,Host not found,match;case;match-host,false
+russh-config,0.67.0,match-keyword-case,alpha,9.9p2,clean_refusal,,,,refusal,,Host not found,match;case;match-host,false
+russh-config,0.67.0,match-keyword-case,alpha,10.2p1,clean_refusal,,,,refusal,,Host not found,match;case;match-host,false
+russh-config,0.67.0,match-two-blocks,alpha,9.6p1,unsupported,serveraliveinterval,"[""33""]","[""0""]",unsupported,,,match;match-host,false
+russh-config,0.67.0,match-two-blocks,alpha,9.9p2,unsupported,serveraliveinterval,"[""33""]","[""0""]",unsupported,,,match;match-host,false
+russh-config,0.67.0,match-two-blocks,alpha,10.2p1,unsupported,serveraliveinterval,"[""33""]","[""0""]",unsupported,,,match;match-host,false
+russh-config,0.67.0,match-exec-in-include,alpha,9.6p1,documented_gap,port,"[""2244""]","[""22""]",documented,russh-skiff-76-include,,match;match-exec;include,false
+russh-config,0.67.0,match-exec-in-include,alpha,9.9p2,documented_gap,port,"[""2244""]","[""22""]",documented,russh-skiff-76-include,,match;match-exec;include,false
+russh-config,0.67.0,match-exec-in-include,alpha,10.2p1,documented_gap,port,"[""2244""]","[""22""]",documented,russh-skiff-76-include,,match;match-exec;include,false
+russh-config,0.67.0,match-host-expanded-hostname,alpha,9.6p1,silently_wrong,hostname,"[""alpha.internal""]","[""%h.internal""]",value,,,match;match-host;tokens,false
+russh-config,0.67.0,match-host-expanded-hostname,alpha,9.9p2,silently_wrong,hostname,"[""alpha.internal""]","[""%h.internal""]",value,,,match;match-host;tokens,false
+russh-config,0.67.0,match-host-expanded-hostname,alpha,10.2p1,silently_wrong,hostname,"[""alpha.internal""]","[""%h.internal""]",value,,,match;match-host;tokens,false
+russh-config,0.67.0,syntax-inline-comments,alpha,9.6p1,silently_wrong,port,"[""2222""]","[""22""]",value,,,quoting;comments,false
+russh-config,0.67.0,syntax-inline-comments,alpha,9.6p1,silently_wrong,user,"[""alice""]","[""alice # trailing comment""]",value,,,quoting;comments,false
+russh-config,0.67.0,syntax-inline-comments,alpha,9.9p2,silently_wrong,port,"[""2222""]","[""22""]",value,,,quoting;comments,false
+russh-config,0.67.0,syntax-inline-comments,alpha,9.9p2,silently_wrong,user,"[""alice""]","[""alice # trailing comment""]",value,,,quoting;comments,false
+russh-config,0.67.0,syntax-inline-comments,alpha,10.2p1,silently_wrong,port,"[""2222""]","[""22""]",value,,,quoting;comments,false
+russh-config,0.67.0,syntax-inline-comments,alpha,10.2p1,silently_wrong,user,"[""alice""]","[""alice # trailing comment""]",value,,,quoting;comments,false
+russh-config,0.67.0,syntax-quoted-value-space,alpha,9.6p1,silently_wrong,user,"[""alice smith""]","[""\""alice smith\""""]",value,,,quoting,false
+russh-config,0.67.0,syntax-quoted-value-space,alpha,9.9p2,silently_wrong,user,"[""alice smith""]","[""\""alice smith\""""]",value,,,quoting,false
+russh-config,0.67.0,syntax-quoted-value-space,alpha,10.2p1,silently_wrong,user,"[""alice smith""]","[""\""alice smith\""""]",value,,,quoting,false
+russh-config,0.67.0,syntax-equals-no-spaces,alpha,9.6p1,documented_gap,hostname,"[""host.example""]","[""alpha""]",documented,russh-skiff-76-separators,,quoting;whitespace,false
+russh-config,0.67.0,syntax-equals-no-spaces,alpha,9.6p1,documented_gap,port,"[""2222""]","[""22""]",documented,russh-skiff-76-separators,,quoting;whitespace,false
+russh-config,0.67.0,syntax-equals-no-spaces,alpha,9.6p1,documented_gap,user,"[""alice""]","[""ubuntu""]",documented,russh-skiff-76-separators,,quoting;whitespace,false
+russh-config,0.67.0,syntax-equals-no-spaces,alpha,9.9p2,documented_gap,hostname,"[""host.example""]","[""alpha""]",documented,russh-skiff-76-separators,,quoting;whitespace,false
+russh-config,0.67.0,syntax-equals-no-spaces,alpha,9.9p2,documented_gap,port,"[""2222""]","[""22""]",documented,russh-skiff-76-separators,,quoting;whitespace,false
+russh-config,0.67.0,syntax-equals-no-spaces,alpha,9.9p2,documented_gap,user,"[""alice""]","[""ubuntu""]",documented,russh-skiff-76-separators,,quoting;whitespace,false
+russh-config,0.67.0,syntax-equals-no-spaces,alpha,10.2p1,documented_gap,hostname,"[""host.example""]","[""alpha""]",documented,russh-skiff-76-separators,,quoting;whitespace,false
+russh-config,0.67.0,syntax-equals-no-spaces,alpha,10.2p1,documented_gap,port,"[""2222""]","[""22""]",documented,russh-skiff-76-separators,,quoting;whitespace,false
+russh-config,0.67.0,syntax-equals-no-spaces,alpha,10.2p1,documented_gap,user,"[""alice""]","[""ubuntu""]",documented,russh-skiff-76-separators,,quoting;whitespace,false
+russh-config,0.67.0,syntax-equals-with-spaces,alpha,9.6p1,documented_gap,port,"[""2222""]","[""22""]",documented,russh-skiff-76-separators,,quoting;whitespace,false
+russh-config,0.67.0,syntax-equals-with-spaces,alpha,9.6p1,documented_gap,user,"[""alice""]","[""= alice""]",documented,russh-skiff-76-separators,,quoting;whitespace,false
+russh-config,0.67.0,syntax-equals-with-spaces,alpha,9.9p2,documented_gap,port,"[""2222""]","[""22""]",documented,russh-skiff-76-separators,,quoting;whitespace,false
+russh-config,0.67.0,syntax-equals-with-spaces,alpha,9.9p2,documented_gap,user,"[""alice""]","[""= alice""]",documented,russh-skiff-76-separators,,quoting;whitespace,false
+russh-config,0.67.0,syntax-equals-with-spaces,alpha,10.2p1,documented_gap,port,"[""2222""]","[""22""]",documented,russh-skiff-76-separators,,quoting;whitespace,false
+russh-config,0.67.0,syntax-equals-with-spaces,alpha,10.2p1,documented_gap,user,"[""alice""]","[""= alice""]",documented,russh-skiff-76-separators,,quoting;whitespace,false
+russh-config,0.67.0,syntax-extra-whitespace,alpha,9.6p1,documented_gap,user,"[""alice""]","[""ubuntu""]",documented,russh-skiff-76-separators,,whitespace,false
+russh-config,0.67.0,syntax-extra-whitespace,alpha,9.9p2,documented_gap,user,"[""alice""]","[""ubuntu""]",documented,russh-skiff-76-separators,,whitespace,false
+russh-config,0.67.0,syntax-extra-whitespace,alpha,10.2p1,documented_gap,user,"[""alice""]","[""ubuntu""]",documented,russh-skiff-76-separators,,whitespace,false
+russh-config,0.67.0,syntax-single-quotes-literal,alpha,9.6p1,silently_wrong,user,"[""alice""]","[""'alice'""]",value,,,quoting,false
+russh-config,0.67.0,syntax-single-quotes-literal,alpha,9.9p2,silently_wrong,user,"[""alice""]","[""'alice'""]",value,,,quoting,false
+russh-config,0.67.0,syntax-single-quotes-literal,alpha,10.2p1,silently_wrong,user,"[""alice""]","[""'alice'""]",value,,,quoting,false
+russh-config,0.67.0,syntax-line-continuation-error,alpha,9.6p1,silently_wrong,,[],,error_parity,,,quoting;continuation;error-parity,true
+russh-config,0.67.0,syntax-line-continuation-error,alpha,9.9p2,silently_wrong,,[],,error_parity,,,quoting;continuation;error-parity,true
+russh-config,0.67.0,syntax-line-continuation-error,alpha,10.2p1,silently_wrong,,[],,error_parity,,,quoting;continuation;error-parity,true
+russh-config,0.67.0,version-proxyjump-space-after-comma,alpha,9.6p1,silently_wrong,,[],,error_parity,,,quoting;proxyjump;version-difference,true
+russh-config,0.67.0,version-proxyjump-space-after-comma,alpha,9.9p2,silently_wrong,,[],,error_parity,,,quoting;proxyjump;version-difference,true
+russh-config,0.67.0,unknown-option-rejected,alpha,9.6p1,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+russh-config,0.67.0,unknown-option-rejected,alpha,9.9p2,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+russh-config,0.67.0,unknown-option-rejected,alpha,10.2p1,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+russh-config,0.67.0,unknown-option-ignoreunknown-global,alpha,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,unknown;ignoreunknown;global,false
+russh-config,0.67.0,unknown-option-ignoreunknown-global,alpha,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,unknown;ignoreunknown;global,false
+russh-config,0.67.0,unknown-option-ignoreunknown-global,alpha,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,unknown;ignoreunknown;global,false
+russh-config,0.67.0,unknown-option-typo-known,alpha,9.6p1,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+russh-config,0.67.0,unknown-option-typo-known,alpha,9.9p2,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+russh-config,0.67.0,unknown-option-typo-known,alpha,10.2p1,silently_wrong,,[],,error_parity,,,unknown;error-parity,true
+russh-config,0.67.0,unknown-option-ignoreunknown-invalid-port,alpha,9.6p1,silently_wrong,,[],,error_parity,,,unknown;ignoreunknown;error-parity,true
+russh-config,0.67.0,unknown-option-ignoreunknown-invalid-port,alpha,9.9p2,silently_wrong,,[],,error_parity,,,unknown;ignoreunknown;error-parity,true
+russh-config,0.67.0,unknown-option-ignoreunknown-invalid-port,alpha,10.2p1,silently_wrong,,[],,error_parity,,,unknown;ignoreunknown;error-parity,true
+russh-config,0.67.0,tokens-hostname-percent-h,alpha,9.6p1,silently_wrong,hostname,"[""alpha.internal""]","[""%h.internal""]",value,,,tokens,false
+russh-config,0.67.0,tokens-hostname-percent-h,alpha,9.9p2,silently_wrong,hostname,"[""alpha.internal""]","[""%h.internal""]",value,,,tokens,false
+russh-config,0.67.0,tokens-hostname-percent-h,alpha,10.2p1,silently_wrong,hostname,"[""alpha.internal""]","[""%h.internal""]",value,,,tokens,false
+russh-config,0.67.0,tokens-hostname-percent-n-error,alpha,9.6p1,silently_wrong,,[],,error_parity,,,tokens;error-parity,true
+russh-config,0.67.0,tokens-hostname-percent-n-error,alpha,9.9p2,silently_wrong,,[],,error_parity,,,tokens;error-parity,true
+russh-config,0.67.0,tokens-hostname-percent-n-error,alpha,10.2p1,silently_wrong,,[],,error_parity,,,tokens;error-parity,true
+russh-config,0.67.0,value-hostkeyalgorithms-explicit,alpha,9.6p1,unsupported,hostkeyalgorithms,"[""ssh-ed25519""]",[],unsupported,,,algorithms,false
+russh-config,0.67.0,value-hostkeyalgorithms-explicit,alpha,9.9p2,unsupported,hostkeyalgorithms,"[""ssh-ed25519""]",[],unsupported,,,algorithms,false
+russh-config,0.67.0,value-hostkeyalgorithms-explicit,alpha,10.2p1,unsupported,hostkeyalgorithms,"[""ssh-ed25519""]",[],unsupported,,,algorithms,false
+russh-config,0.67.0,value-compression-yes,alpha,9.6p1,unsupported,compression,"[""yes""]","[""no""]",unsupported,,,value,false
+russh-config,0.67.0,value-compression-yes,alpha,9.6p1,unsupported,forwardagent,"[""yes""]","[""no""]",unsupported,,,value,false
+russh-config,0.67.0,value-compression-yes,alpha,9.6p1,unsupported,identitiesonly,"[""yes""]","[""no""]",unsupported,,,value,false
+russh-config,0.67.0,value-compression-yes,alpha,9.9p2,unsupported,compression,"[""yes""]","[""no""]",unsupported,,,value,false
+russh-config,0.67.0,value-compression-yes,alpha,9.9p2,unsupported,forwardagent,"[""yes""]","[""no""]",unsupported,,,value,false
+russh-config,0.67.0,value-compression-yes,alpha,9.9p2,unsupported,identitiesonly,"[""yes""]","[""no""]",unsupported,,,value,false
+russh-config,0.67.0,value-compression-yes,alpha,10.2p1,unsupported,compression,"[""yes""]","[""no""]",unsupported,,,value,false
+russh-config,0.67.0,value-compression-yes,alpha,10.2p1,unsupported,forwardagent,"[""yes""]","[""no""]",unsupported,,,value,false
+russh-config,0.67.0,value-compression-yes,alpha,10.2p1,unsupported,identitiesonly,"[""yes""]","[""no""]",unsupported,,,value,false
+russh-config,0.67.0,value-requesttty-force,alpha,9.6p1,unsupported,requesttty,"[""force""]",[],unsupported,,,value,false
+russh-config,0.67.0,value-requesttty-force,alpha,9.9p2,unsupported,requesttty,"[""force""]",[],unsupported,,,value,false
+russh-config,0.67.0,value-requesttty-force,alpha,10.2p1,unsupported,requesttty,"[""force""]",[],unsupported,,,value,false
+russh-config,0.67.0,realistic-work-config,prod-bastion,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-include;russh-skiff-76-leading-options,Host not found,realistic;include;match-final-all;wildcard,false
+russh-config,0.67.0,realistic-work-config,prod-bastion,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-include;russh-skiff-76-leading-options,Host not found,realistic;include;match-final-all;wildcard,false
+russh-config,0.67.0,realistic-work-config,prod-bastion,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-include;russh-skiff-76-leading-options,Host not found,realistic;include;match-final-all;wildcard,false
+russh-config,0.67.0,realistic-work-config,prod-web-01,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-include;russh-skiff-76-leading-options,Host not found,realistic;include;match-final-all;wildcard,false
+russh-config,0.67.0,realistic-work-config,prod-web-01,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-include;russh-skiff-76-leading-options,Host not found,realistic;include;match-final-all;wildcard,false
+russh-config,0.67.0,realistic-work-config,prod-web-01,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-include;russh-skiff-76-leading-options,Host not found,realistic;include;match-final-all;wildcard,false
+russh-config,0.67.0,realistic-work-config,other,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-include;russh-skiff-76-leading-options,Host not found,realistic;include;match-final-all;wildcard,false
+russh-config,0.67.0,realistic-work-config,other,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-include;russh-skiff-76-leading-options,Host not found,realistic;include;match-final-all;wildcard,false
+russh-config,0.67.0,realistic-work-config,other,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-include;russh-skiff-76-leading-options,Host not found,realistic;include;match-final-all;wildcard,false
+russh-config,0.67.0,realistic-aliases,prod,9.6p1,unsupported,serveraliveinterval,"[""30""]","[""0""]",unsupported,,,realistic;first-value,false
+russh-config,0.67.0,realistic-aliases,prod,9.9p2,unsupported,serveraliveinterval,"[""30""]","[""0""]",unsupported,,,realistic;first-value,false
+russh-config,0.67.0,realistic-aliases,prod,10.2p1,unsupported,serveraliveinterval,"[""30""]","[""0""]",unsupported,,,realistic;first-value,false
+russh-config,0.67.0,realistic-aliases,prod.example.com,9.6p1,unsupported,serveraliveinterval,"[""30""]","[""0""]",unsupported,,,realistic;first-value,false
+russh-config,0.67.0,realistic-aliases,prod.example.com,9.9p2,unsupported,serveraliveinterval,"[""30""]","[""0""]",unsupported,,,realistic;first-value,false
+russh-config,0.67.0,realistic-aliases,prod.example.com,10.2p1,unsupported,serveraliveinterval,"[""30""]","[""0""]",unsupported,,,realistic;first-value,false
+russh-config,0.67.0,realistic-aliases,bastion,9.6p1,unsupported,serveraliveinterval,"[""30""]","[""0""]",unsupported,,,realistic;first-value,false
+russh-config,0.67.0,realistic-aliases,bastion,9.9p2,unsupported,serveraliveinterval,"[""30""]","[""0""]",unsupported,,,realistic;first-value,false
+russh-config,0.67.0,realistic-aliases,bastion,10.2p1,unsupported,serveraliveinterval,"[""30""]","[""0""]",unsupported,,,realistic;first-value,false
+russh-config,0.67.0,realistic-aliases,other,9.6p1,unsupported,serveraliveinterval,"[""30""]","[""0""]",unsupported,,,realistic;first-value,false
+russh-config,0.67.0,realistic-aliases,other,9.9p2,unsupported,serveraliveinterval,"[""30""]","[""0""]",unsupported,,,realistic;first-value,false
+russh-config,0.67.0,realistic-aliases,other,10.2p1,unsupported,serveraliveinterval,"[""30""]","[""0""]",unsupported,,,realistic;first-value,false
+russh-config,0.67.0,realistic-wildcards-and-exceptions,prod.example.com,9.6p1,unsupported,serveraliveinterval,"[""15""]","[""0""]",unsupported,,,realistic;negation;wildcard,false
+russh-config,0.67.0,realistic-wildcards-and-exceptions,prod.example.com,9.9p2,unsupported,serveraliveinterval,"[""15""]","[""0""]",unsupported,,,realistic;negation;wildcard,false
+russh-config,0.67.0,realistic-wildcards-and-exceptions,prod.example.com,10.2p1,unsupported,serveraliveinterval,"[""15""]","[""0""]",unsupported,,,realistic;negation;wildcard,false
+russh-config,0.67.0,realistic-dropin-overrides,web,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,realistic;include-relative;first-value,false
+russh-config,0.67.0,realistic-dropin-overrides,web,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,realistic;include-relative;first-value,false
+russh-config,0.67.0,realistic-dropin-overrides,web,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,realistic;include-relative;first-value,false
+russh-config,0.67.0,realistic-dropin-overrides,db,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,realistic;include-relative;first-value,false
+russh-config,0.67.0,realistic-dropin-overrides,db,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,realistic;include-relative;first-value,false
+russh-config,0.67.0,realistic-dropin-overrides,db,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,realistic;include-relative;first-value,false
+russh-config,0.67.0,match-exec-negated-or-user,alpha,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-user,false
+russh-config,0.67.0,match-exec-negated-or-user,alpha,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-user,false
+russh-config,0.67.0,match-exec-negated-or-user,alpha,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-user,false
+russh-config,0.67.0,match-exec-negated-or-user,beta,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-user,false
+russh-config,0.67.0,match-exec-negated-or-user,beta,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-user,false
+russh-config,0.67.0,match-exec-negated-or-user,beta,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-user,false
+russh-config,0.67.0,russh-stricthostkeychecking-accept-new,alpha,9.6p1,silently_wrong,stricthostkeychecking,"[""accept-new""]","[""yes""]",value,,,value;match-none,false
+russh-config,0.67.0,russh-stricthostkeychecking-accept-new,alpha,9.9p2,silently_wrong,stricthostkeychecking,"[""accept-new""]","[""yes""]",value,,,value;match-none,false
+russh-config,0.67.0,russh-stricthostkeychecking-accept-new,alpha,10.2p1,silently_wrong,stricthostkeychecking,"[""accept-new""]","[""yes""]",value,,,value;match-none,false
+russh-config,0.67.0,russh-inline-comment-in-host-block,alpha,9.6p1,silently_wrong,user,"[""alice""]","[""alice # note""]",value,,,comments;quoting,false
+russh-config,0.67.0,russh-inline-comment-in-host-block,alpha,9.9p2,silently_wrong,user,"[""alice""]","[""alice # note""]",value,,,comments;quoting,false
+russh-config,0.67.0,russh-inline-comment-in-host-block,alpha,10.2p1,silently_wrong,user,"[""alice""]","[""alice # note""]",value,,,comments;quoting,false
+russh-config,0.67.0,russh-quoted-value,alpha,9.6p1,silently_wrong,user,"[""alice""]","[""\""alice\""""]",value,,,quoting;value,false
+russh-config,0.67.0,russh-quoted-value,alpha,9.9p2,silently_wrong,user,"[""alice""]","[""\""alice\""""]",value,,,quoting;value,false
+russh-config,0.67.0,russh-quoted-value,alpha,10.2p1,silently_wrong,user,"[""alice""]","[""\""alice\""""]",value,,,quoting;value,false
+russh-config,0.67.0,russh-invalid-port-error,alpha,9.6p1,silently_wrong,,[],,error_parity,,,value;error-parity,true
+russh-config,0.67.0,russh-invalid-port-error,alpha,9.9p2,silently_wrong,,[],,error_parity,,,value;error-parity,true
+russh-config,0.67.0,russh-invalid-port-error,alpha,10.2p1,silently_wrong,,[],,error_parity,,,value;error-parity,true
+russh-config,0.67.0,russh-equals-value,alpha,9.6p1,documented_gap,port,"[""2222""]","[""22""]",documented,russh-skiff-76-separators,,quoting;whitespace;value,false
+russh-config,0.67.0,russh-equals-value,alpha,9.6p1,documented_gap,user,"[""alice""]","[""ubuntu""]",documented,russh-skiff-76-separators,,quoting;whitespace;value,false
+russh-config,0.67.0,russh-equals-value,alpha,9.9p2,documented_gap,port,"[""2222""]","[""22""]",documented,russh-skiff-76-separators,,quoting;whitespace;value,false
+russh-config,0.67.0,russh-equals-value,alpha,9.9p2,documented_gap,user,"[""alice""]","[""ubuntu""]",documented,russh-skiff-76-separators,,quoting;whitespace;value,false
+russh-config,0.67.0,russh-equals-value,alpha,10.2p1,documented_gap,port,"[""2222""]","[""22""]",documented,russh-skiff-76-separators,,quoting;whitespace;value,false
+russh-config,0.67.0,russh-equals-value,alpha,10.2p1,documented_gap,user,"[""alice""]","[""ubuntu""]",documented,russh-skiff-76-separators,,quoting;whitespace;value,false
+russh-config,0.67.0,russh-top-level-tab-option,alpha,9.6p1,unsupported,serveraliveinterval,"[""30""]","[""0""]",unsupported,russh-skiff-76-leading-options,,whitespace;global,false
+russh-config,0.67.0,russh-top-level-tab-option,alpha,9.9p2,unsupported,serveraliveinterval,"[""30""]","[""0""]",unsupported,russh-skiff-76-leading-options,,whitespace;global,false
+russh-config,0.67.0,russh-top-level-tab-option,alpha,10.2p1,unsupported,serveraliveinterval,"[""30""]","[""0""]",unsupported,russh-skiff-76-leading-options,,whitespace;global,false
+russh-config,0.67.0,russh-host-quoted-pattern,alpha,9.6p1,silently_wrong,user,"[""quotedhost""]","[""ubuntu""]",value,,,quoting;host,false
+russh-config,0.67.0,russh-host-quoted-pattern,alpha,9.9p2,silently_wrong,user,"[""quotedhost""]","[""ubuntu""]",value,,,quoting;host,false
+russh-config,0.67.0,russh-host-quoted-pattern,alpha,10.2p1,silently_wrong,user,"[""quotedhost""]","[""ubuntu""]",value,,,quoting;host,false
+russh-config,0.67.0,node-include-relative,alpha,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-relative,false
+russh-config,0.67.0,node-include-relative,alpha,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-relative,false
+russh-config,0.67.0,node-include-relative,alpha,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-relative,false
+russh-config,0.67.0,node-sendenv-two-lines,alpha,9.6p1,unsupported,sendenv,"[""FOO"", ""BAR""]",[],unsupported,,,list;sendenv,false
+russh-config,0.67.0,node-sendenv-two-lines,alpha,9.9p2,unsupported,sendenv,"[""FOO"", ""BAR""]",[],unsupported,,,list;sendenv,false
+russh-config,0.67.0,node-sendenv-two-lines,alpha,10.2p1,unsupported,sendenv,"[""FOO"", ""BAR""]",[],unsupported,,,list;sendenv,false
+russh-config,0.67.0,node-localforward-two-lines,alpha,9.6p1,unsupported,localforward,"["":8080->localhost:80"", "":8081->localhost:81""]",[],unsupported,,,list;localforward,false
+russh-config,0.67.0,node-localforward-two-lines,alpha,9.9p2,unsupported,localforward,"["":8080->localhost:80"", "":8081->localhost:81""]",[],unsupported,,,list;localforward,false
+russh-config,0.67.0,node-localforward-two-lines,alpha,10.2p1,unsupported,localforward,"["":8080->localhost:80"", "":8081->localhost:81""]",[],unsupported,,,list;localforward,false
+russh-config,0.67.0,node-certificatefile-two-lines,alpha,9.6p1,unsupported,certificatefile,"[""~/.ssh/c1.pub"", ""~/.ssh/c2.pub""]",[],unsupported,,,list;certificatefile,false
+russh-config,0.67.0,node-certificatefile-two-lines,alpha,9.9p2,unsupported,certificatefile,"[""~/.ssh/c1.pub"", ""~/.ssh/c2.pub""]",[],unsupported,,,list;certificatefile,false
+russh-config,0.67.0,node-certificatefile-two-lines,alpha,10.2p1,unsupported,certificatefile,"[""~/.ssh/c1.pub"", ""~/.ssh/c2.pub""]",[],unsupported,,,list;certificatefile,false
+russh-config,0.67.0,match-user-sees-earlier-user,alpha,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-user,false
+russh-config,0.67.0,match-user-sees-earlier-user,alpha,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-user,false
+russh-config,0.67.0,match-user-sees-earlier-user,alpha,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-user,false
+russh-config,0.67.0,match-user-sees-earlier-user,beta,9.6p1,clean_refusal,,,,refusal,,Host not found,match;match-user,false
+russh-config,0.67.0,match-user-sees-earlier-user,beta,9.9p2,clean_refusal,,,,refusal,,Host not found,match;match-user,false
+russh-config,0.67.0,match-user-sees-earlier-user,beta,10.2p1,clean_refusal,,,,refusal,,Host not found,match;match-user,false
+russh-config,0.67.0,match-host-sees-earlier-hostname,alpha,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,match;match-host;tokens,false
+russh-config,0.67.0,match-host-sees-earlier-hostname,alpha,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,match;match-host;tokens,false
+russh-config,0.67.0,match-host-sees-earlier-hostname,alpha,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-leading-options,Host not found,match;match-host;tokens,false
+russh-config,0.67.0,host-pattern-bracket-literal,host0,9.6p1,silently_wrong,user,"[""ubuntu""]","[""bracket""]",value,,,host;wildcard,false
+russh-config,0.67.0,host-pattern-bracket-literal,host0,9.9p2,silently_wrong,user,"[""ubuntu""]","[""bracket""]",value,,,host;wildcard,false
+russh-config,0.67.0,host-pattern-bracket-literal,host0,10.2p1,silently_wrong,user,"[""ubuntu""]","[""bracket""]",value,,,host;wildcard,false
+russh-config,0.67.0,include-relative-base-is-dot-ssh,alpha,9.6p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-relative,false
+russh-config,0.67.0,include-relative-base-is-dot-ssh,alpha,9.9p2,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-relative,false
+russh-config,0.67.0,include-relative-base-is-dot-ssh,alpha,10.2p1,clean_refusal,,,,refusal,russh-skiff-76-include,Host not found,include;include-relative,false
+russh-config,0.67.0,syntax-empty-value-error,alpha,9.6p1,silently_wrong,,[],,error_parity,,,error-parity,true
+russh-config,0.67.0,syntax-empty-value-error,alpha,9.9p2,silently_wrong,,[],,error_parity,,,error-parity,true
+russh-config,0.67.0,syntax-empty-value-error,alpha,10.2p1,silently_wrong,,[],,error_parity,,,error-parity,true

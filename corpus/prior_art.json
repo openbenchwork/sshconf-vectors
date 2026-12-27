@@ -1,0 +1,141 @@
+{
+  "schema": "sshconf-vectors/prior-art/v1",
+  "verified": "2026-12-27",
+  "notes": "Verified on 2026-12-27 via GitHub API. applies_to entries select cases whose divergence from OpenSSH is acknowledged by the cited source. Entries only convert matching value diffs to documented_gap; unaffected cases are untouched.",
+  "entries": [
+    {
+      "id": "paramiko-match-final-all",
+      "library": "paramiko",
+      "url": "https://github.com/paramiko/paramiko/issues/2361",
+      "title": "[BUG] - Match does not allow 'all' mixed with anything but 'canonical'",
+      "state": "open",
+      "verified": "2026-12-27",
+      "summary": "paramiko 5.1.0 raises ConfigParseError(\"Match does not allow 'all' mixed with anything but 'canonical'\") for `Match final all`, which OpenSSH accepts.",
+      "applies_to": {
+        "case_ids": [
+          "match-final-basic",
+          "match-final-first-value",
+          "match-final-before-host",
+          "match-final-alone",
+          "match-final-with-host-match",
+          "realistic-work-config"
+        ]
+      }
+    },
+    {
+      "id": "paramiko-include-unsupported",
+      "library": "paramiko",
+      "url": "https://github.com/paramiko/paramiko/issues/1609",
+      "title": "Do you have any intention to ever support ssh_config Include files?",
+      "state": "open",
+      "verified": "2026-12-27",
+      "summary": "paramiko's SSHConfig.parse() does not process Include directives; older PRs (#1194, #872) were never merged. Include lines are stored as ordinary options and included files are never read.",
+      "applies_to": {
+        "tags_any": [
+          "include"
+        ],
+        "case_ids": [
+          "realistic-dropin-overrides"
+        ]
+      }
+    },
+    {
+      "id": "paramiko-trailing-comments",
+      "library": "paramiko",
+      "url": "https://github.com/paramiko/paramiko/issues/2726",
+      "title": "SSHConfig keeps trailing comments in values, unlike OpenSSH",
+      "state": "open",
+      "verified": "2026-12-27",
+      "summary": "SSHConfig.lookup() returns inline comments as part of option values (for example `User admin # backup` -> 'admin # backup'), unlike OpenSSH. An open fix PR (#2749) exists.",
+      "applies_to": {
+        "case_ids": [
+          "syntax-inline-comments",
+          "russh-inline-comment-in-host-block"
+        ]
+      }
+    },
+    {
+      "id": "kevinburke-percent-tokens",
+      "library": "kevinburke-ssh_config",
+      "url": "https://github.com/kevinburke/ssh_config/issues/2",
+      "title": "Substitute %u, %h, other shortcut commands",
+      "state": "open",
+      "verified": "2026-12-27",
+      "summary": "The Go parser returns %-tokens literally instead of expanding them (`HostName %h.internal` stays '%h.internal'); a draft PR (#49) is open.",
+      "applies_to": {
+        "case_ids": [
+          "tokens-hostname-percent-h"
+        ]
+      }
+    },
+    {
+      "id": "russh-skiff-76-include",
+      "library": "russh-config",
+      "url": "https://github.com/cloudishBenne/skiff/issues/76",
+      "title": "[CORE] Native transport rejects ssh_config Include and top-level options",
+      "state": "closed",
+      "verified": "2026-12-27",
+      "summary": "skiff issue #76 documents that russh-config (0.67.0) does not implement Include at all, so hosts/options defined in included files are invisible; skiff added a preprocessing workaround, not russh-config.",
+      "applies_to": {
+        "tags_any": [
+          "include"
+        ]
+      }
+    },
+    {
+      "id": "russh-skiff-76-leading-options",
+      "library": "russh-config",
+      "url": "https://github.com/cloudishBenne/skiff/issues/76",
+      "title": "[CORE] Native transport rejects ssh_config Include and top-level options",
+      "state": "closed",
+      "verified": "2026-12-27",
+      "summary": "skiff issue #76 documents that russh-config fails with `Host not found` as soon as any option (including Include) appears before the first Host block.",
+      "applies_to": {
+        "case_ids": [
+          "host-global-options",
+          "match-final-alone",
+          "match-final-before-host",
+          "match-host-sees-earlier-hostname",
+          "match-all-first",
+          "unknown-option-ignoreunknown-global",
+          "russh-top-level-tab-option",
+          "realistic-work-config",
+          "realistic-dropin-overrides"
+        ]
+      }
+    },
+    {
+      "id": "russh-skiff-76-separators",
+      "library": "russh-config",
+      "url": "https://github.com/cloudishBenne/skiff/issues/76",
+      "title": "[CORE] Native transport rejects ssh_config Include and top-level options",
+      "state": "closed",
+      "verified": "2026-12-27",
+      "summary": "skiff issue #76 documents that russh-config only splits `Key Value` on a single space: tabs and `Key=Value` separators are not handled.",
+      "applies_to": {
+        "case_ids": [
+          "host-tabs-and-spaces",
+          "syntax-extra-whitespace",
+          "syntax-equals-no-spaces",
+          "russh-equals-value",
+          "syntax-equals-with-spaces"
+        ]
+      }
+    },
+    {
+      "id": "russh-skiff-76-match-attribution",
+      "library": "russh-config",
+      "url": "https://github.com/cloudishBenne/skiff/issues/76",
+      "title": "[CORE] Native transport rejects ssh_config Include and top-level options",
+      "state": "closed",
+      "verified": "2026-12-27",
+      "summary": "skiff issue #76 documents that russh-config silently attributes options under Match blocks to the preceding Host block instead of evaluating the Match condition.",
+      "applies_to": {
+        "case_ids": [
+          "match-final-basic",
+          "match-final-first-value"
+        ]
+      }
+    }
+  ]
+}

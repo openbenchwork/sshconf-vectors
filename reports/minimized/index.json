@@ -1,0 +1,2782 @@
+{
+  "schema": "sshconf-vectors/minimized/v1",
+  "method": "line-based ddmin; each candidate must preserve OpenSSH 10.2p1 asserted values exactly and still diverge in the adapter",
+  "oracle_version": "10.2p1",
+  "count": 76,
+  "entries": [
+    {
+      "id": "paramiko--host-pattern-bracket-literal",
+      "adapter": "paramiko",
+      "adapter_version": "5.1.0",
+      "case": "host-pattern-bracket-literal",
+      "host": "host0",
+      "version": "10.2p1",
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host host[0-9]\n  User bracket\n"
+      },
+      "dir": "minimized/paramiko--host-pattern-bracket-literal",
+      "expected": {
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "actual": {
+        "user": [
+          "bracket"
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 2,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "paramiko--list-certificatefile-accumulate",
+      "adapter": "paramiko",
+      "adapter_version": "5.1.0",
+      "case": "list-certificatefile-accumulate",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "certificatefile"
+      ],
+      "files": {
+        "home/.ssh/config": "  CertificateFile ~/.ssh/c1-cert.pub\n  CertificateFile ~/.ssh/c2-cert.pub\n"
+      },
+      "dir": "minimized/paramiko--list-certificatefile-accumulate",
+      "expected": {
+        "certificatefile": [
+          "~/.ssh/c1-cert.pub",
+          "~/.ssh/c2-cert.pub"
+        ]
+      },
+      "actual": {
+        "certificatefile": [
+          "~/.ssh/c1-cert.pub"
+        ]
+      },
+      "mismatched_keys": [
+        "certificatefile"
+      ],
+      "original_lines": 3,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "paramiko--list-sendenv-accumulate",
+      "adapter": "paramiko",
+      "adapter_version": "5.1.0",
+      "case": "list-sendenv-accumulate",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "sendenv"
+      ],
+      "files": {
+        "home/.ssh/config": "  SendEnv FOO\n  SendEnv BAR BAZ\n"
+      },
+      "dir": "minimized/paramiko--list-sendenv-accumulate",
+      "expected": {
+        "sendenv": [
+          "FOO",
+          "BAR",
+          "BAZ"
+        ]
+      },
+      "actual": {
+        "sendenv": [
+          "FOO"
+        ]
+      },
+      "mismatched_keys": [
+        "sendenv"
+      ],
+      "original_lines": 3,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "paramiko--list-sendenv-across-blocks",
+      "adapter": "paramiko",
+      "adapter_version": "5.1.0",
+      "case": "list-sendenv-across-blocks",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "sendenv"
+      ],
+      "files": {
+        "home/.ssh/config": "  SendEnv A\n  SendEnv B\n"
+      },
+      "dir": "minimized/paramiko--list-sendenv-across-blocks",
+      "expected": {
+        "sendenv": [
+          "A",
+          "B"
+        ]
+      },
+      "actual": {
+        "sendenv": [
+          "A"
+        ]
+      },
+      "mismatched_keys": [
+        "sendenv"
+      ],
+      "original_lines": 4,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "paramiko--node-certificatefile-two-lines",
+      "adapter": "paramiko",
+      "adapter_version": "5.1.0",
+      "case": "node-certificatefile-two-lines",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "certificatefile"
+      ],
+      "files": {
+        "home/.ssh/config": "  CertificateFile ~/.ssh/c1.pub\n  CertificateFile ~/.ssh/c2.pub\n"
+      },
+      "dir": "minimized/paramiko--node-certificatefile-two-lines",
+      "expected": {
+        "certificatefile": [
+          "~/.ssh/c1.pub",
+          "~/.ssh/c2.pub"
+        ]
+      },
+      "actual": {
+        "certificatefile": [
+          "~/.ssh/c1.pub"
+        ]
+      },
+      "mismatched_keys": [
+        "certificatefile"
+      ],
+      "original_lines": 3,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "paramiko--node-sendenv-two-lines",
+      "adapter": "paramiko",
+      "adapter_version": "5.1.0",
+      "case": "node-sendenv-two-lines",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "sendenv"
+      ],
+      "files": {
+        "home/.ssh/config": "  SendEnv FOO\n  SendEnv BAR\n"
+      },
+      "dir": "minimized/paramiko--node-sendenv-two-lines",
+      "expected": {
+        "sendenv": [
+          "FOO",
+          "BAR"
+        ]
+      },
+      "actual": {
+        "sendenv": [
+          "FOO"
+        ]
+      },
+      "mismatched_keys": [
+        "sendenv"
+      ],
+      "original_lines": 3,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "paramiko--syntax-single-quotes-literal",
+      "adapter": "paramiko",
+      "adapter_version": "5.1.0",
+      "case": "syntax-single-quotes-literal",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "  User 'alice'\n"
+      },
+      "dir": "minimized/paramiko--syntax-single-quotes-literal",
+      "expected": {
+        "user": [
+          "alice"
+        ]
+      },
+      "actual": {
+        "user": [
+          "'alice'"
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 2,
+      "minimized_lines": 1,
+      "verified": true
+    },
+    {
+      "id": "asyncssh--asyncssh-host-case-insensitive-pattern",
+      "adapter": "asyncssh",
+      "adapter_version": "2.25.0",
+      "case": "asyncssh-host-case-insensitive-pattern",
+      "host": "WEB.Example.com",
+      "version": "10.2p1",
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host *.example.com\n  User lower\n"
+      },
+      "dir": "minimized/asyncssh--asyncssh-host-case-insensitive-pattern",
+      "expected": {
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "actual": {
+        "user": [
+          "lower"
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 2,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "asyncssh--host-case-pattern-upper",
+      "adapter": "asyncssh",
+      "adapter_version": "2.25.0",
+      "case": "host-case-pattern-upper",
+      "host": "web1.example.com",
+      "version": "10.2p1",
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host WEB*.EXAMPLE.COM\n  User upper\n"
+      },
+      "dir": "minimized/asyncssh--host-case-pattern-upper",
+      "expected": {
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "actual": {
+        "user": [
+          "upper"
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 2,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "asyncssh--host-case-sensitive-lower",
+      "adapter": "asyncssh",
+      "adapter_version": "2.25.0",
+      "case": "host-case-sensitive-lower",
+      "host": "GOOD.EXAMPLE.COM",
+      "version": "10.2p1",
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host *.example.com\n  User lower\n"
+      },
+      "dir": "minimized/asyncssh--host-case-sensitive-lower",
+      "expected": {
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "actual": {
+        "user": [
+          "lower"
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 2,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "asyncssh--host-comma-literal",
+      "adapter": "asyncssh",
+      "adapter_version": "2.25.0",
+      "case": "host-comma-literal",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha,beta\n  User comma\n"
+      },
+      "dir": "minimized/asyncssh--host-comma-literal",
+      "expected": {
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "actual": {
+        "user": [
+          "comma"
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 2,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "asyncssh--match-final-before-host",
+      "adapter": "asyncssh",
+      "adapter_version": "2.25.0",
+      "case": "match-final-before-host",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Match final all\n  User globalfinal\n  Port 2299\nHost alpha\n  User alice\n"
+      },
+      "dir": "minimized/asyncssh--match-final-before-host",
+      "expected": {
+        "port": [
+          "2299"
+        ],
+        "user": [
+          "alice"
+        ]
+      },
+      "actual": {
+        "port": [
+          "2299"
+        ],
+        "user": [
+          "globalfinal"
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 5,
+      "minimized_lines": 5,
+      "verified": true
+    },
+    {
+      "id": "kevinburke-ssh_config--host-tabs-and-spaces",
+      "adapter": "kevinburke-ssh_config",
+      "adapter_version": "v1.6.0",
+      "case": "host-tabs-and-spaces",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host\talpha\tbeta\n\tUser\talice\n  Port\t\t2222\n"
+      },
+      "dir": "minimized/kevinburke-ssh_config--host-tabs-and-spaces",
+      "expected": {
+        "port": [
+          "2222"
+        ],
+        "user": [
+          "alice"
+        ]
+      },
+      "actual": {
+        "port": [
+          "22"
+        ],
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "port",
+        "user"
+      ],
+      "original_lines": 3,
+      "minimized_lines": 3,
+      "verified": true
+    },
+    {
+      "id": "kevinburke-ssh_config--host-tabs-and-spaces--beta",
+      "adapter": "kevinburke-ssh_config",
+      "adapter_version": "v1.6.0",
+      "case": "host-tabs-and-spaces",
+      "host": "beta",
+      "version": "10.2p1",
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host\talpha\tbeta\n\tUser\talice\n  Port\t\t2222\n"
+      },
+      "dir": "minimized/kevinburke-ssh_config--host-tabs-and-spaces--beta",
+      "expected": {
+        "port": [
+          "2222"
+        ],
+        "user": [
+          "alice"
+        ]
+      },
+      "actual": {
+        "port": [
+          "22"
+        ],
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "port",
+        "user"
+      ],
+      "original_lines": 3,
+      "minimized_lines": 3,
+      "verified": true
+    },
+    {
+      "id": "kevinburke-ssh_config--host-wildcard-question",
+      "adapter": "kevinburke-ssh_config",
+      "adapter_version": "v1.6.0",
+      "case": "host-wildcard-question",
+      "host": "web",
+      "version": "10.2p1",
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host web?\n  User qmark\n"
+      },
+      "dir": "minimized/kevinburke-ssh_config--host-wildcard-question",
+      "expected": {
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "actual": {
+        "user": [
+          "qmark"
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 2,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "kevinburke-ssh_config--include-quoted-space-path",
+      "adapter": "kevinburke-ssh_config",
+      "adapter_version": "v1.6.0",
+      "case": "include-quoted-space-path",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/conf.d/with space.conf": "  User spaced\n  Port 2201\n",
+        "home/.ssh/config": "Include \"conf.d/with space.conf\"\n"
+      },
+      "dir": "minimized/kevinburke-ssh_config--include-quoted-space-path",
+      "expected": {
+        "port": [
+          "2201"
+        ],
+        "user": [
+          "spaced"
+        ]
+      },
+      "actual": {
+        "port": [
+          "22"
+        ],
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "port",
+        "user"
+      ],
+      "original_lines": 6,
+      "minimized_lines": 3,
+      "verified": true
+    },
+    {
+      "id": "kevinburke-ssh_config--match-host-comma-list",
+      "adapter": "kevinburke-ssh_config",
+      "adapter_version": "v1.6.0",
+      "case": "match-host-comma-list",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Match host alpha,beta\n  User pair\n"
+      },
+      "dir": "minimized/kevinburke-ssh_config--match-host-comma-list",
+      "expected": {
+        "user": [
+          "pair"
+        ]
+      },
+      "actual": {
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 2,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "kevinburke-ssh_config--match-host-comma-list--beta",
+      "adapter": "kevinburke-ssh_config",
+      "adapter_version": "v1.6.0",
+      "case": "match-host-comma-list",
+      "host": "beta",
+      "version": "10.2p1",
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Match host alpha,beta\n  User pair\n"
+      },
+      "dir": "minimized/kevinburke-ssh_config--match-host-comma-list--beta",
+      "expected": {
+        "user": [
+          "pair"
+        ]
+      },
+      "actual": {
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 2,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "kevinburke-ssh_config--match-host-expanded-hostname",
+      "adapter": "kevinburke-ssh_config",
+      "adapter_version": "v1.6.0",
+      "case": "match-host-expanded-hostname",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "hostname",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "  HostName %h.internal\n  User matched\n"
+      },
+      "dir": "minimized/kevinburke-ssh_config--match-host-expanded-hostname",
+      "expected": {
+        "hostname": [
+          "alpha.internal"
+        ],
+        "user": [
+          "matched"
+        ]
+      },
+      "actual": {
+        "hostname": [
+          "%h.internal"
+        ],
+        "user": [
+          "matched"
+        ]
+      },
+      "mismatched_keys": [
+        "hostname"
+      ],
+      "original_lines": 4,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "kevinburke-ssh_config--match-host-sees-earlier-hostname",
+      "adapter": "kevinburke-ssh_config",
+      "adapter_version": "v1.6.0",
+      "case": "match-host-sees-earlier-hostname",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "hostname",
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "  User original\n  HostName real.example.net\nMatch host real.example.net\n  Port 2200\n"
+      },
+      "dir": "minimized/kevinburke-ssh_config--match-host-sees-earlier-hostname",
+      "expected": {
+        "hostname": [
+          "real.example.net"
+        ],
+        "port": [
+          "2200"
+        ],
+        "user": [
+          "original"
+        ]
+      },
+      "actual": {
+        "hostname": [
+          "real.example.net"
+        ],
+        "port": [
+          "22"
+        ],
+        "user": [
+          "original"
+        ]
+      },
+      "mismatched_keys": [
+        "port"
+      ],
+      "original_lines": 6,
+      "minimized_lines": 4,
+      "verified": true
+    },
+    {
+      "id": "kevinburke-ssh_config--match-multiple-criteria",
+      "adapter": "kevinburke-ssh_config",
+      "adapter_version": "v1.6.0",
+      "case": "match-multiple-criteria",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "port",
+        "serveraliveinterval"
+      ],
+      "files": {
+        "home/.ssh/config": "  Port 2260\nMatch host alpha user bob\n  ServerAliveInterval 99\n"
+      },
+      "dir": "minimized/kevinburke-ssh_config--match-multiple-criteria",
+      "expected": {
+        "port": [
+          "2260"
+        ],
+        "serveraliveinterval": [
+          "0"
+        ]
+      },
+      "actual": {
+        "port": [
+          "2260"
+        ],
+        "serveraliveinterval": [
+          "99"
+        ]
+      },
+      "mismatched_keys": [
+        "serveraliveinterval"
+      ],
+      "original_lines": 6,
+      "minimized_lines": 3,
+      "verified": true
+    },
+    {
+      "id": "kevinburke-ssh_config--realistic-aliases",
+      "adapter": "kevinburke-ssh_config",
+      "adapter_version": "v1.6.0",
+      "case": "realistic-aliases",
+      "host": "bastion",
+      "version": "10.2p1",
+      "asserts": [
+        "hostname",
+        "identityfile",
+        "port",
+        "proxyjump",
+        "serveraliveinterval",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "  HostName bastion.example.com\n  User ops\n  ServerAliveInterval 30\n"
+      },
+      "dir": "minimized/kevinburke-ssh_config--realistic-aliases",
+      "expected": {
+        "hostname": [
+          "bastion.example.com"
+        ],
+        "identityfile": [],
+        "port": [
+          "22"
+        ],
+        "proxyjump": [],
+        "serveraliveinterval": [
+          "30"
+        ],
+        "user": [
+          "ops"
+        ]
+      },
+      "actual": {
+        "hostname": [
+          "bastion.example.com"
+        ],
+        "identityfile": [
+          "~/.ssh/identity"
+        ],
+        "port": [
+          "22"
+        ],
+        "proxyjump": [],
+        "serveraliveinterval": [
+          "30"
+        ],
+        "user": [
+          "ops"
+        ]
+      },
+      "mismatched_keys": [
+        "identityfile"
+      ],
+      "original_lines": 11,
+      "minimized_lines": 3,
+      "verified": true
+    },
+    {
+      "id": "kevinburke-ssh_config--realistic-aliases--other",
+      "adapter": "kevinburke-ssh_config",
+      "adapter_version": "v1.6.0",
+      "case": "realistic-aliases",
+      "host": "other",
+      "version": "10.2p1",
+      "asserts": [
+        "hostname",
+        "identityfile",
+        "port",
+        "proxyjump",
+        "serveraliveinterval",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "  ServerAliveInterval 30\n"
+      },
+      "dir": "minimized/kevinburke-ssh_config--realistic-aliases--other",
+      "expected": {
+        "hostname": [
+          "other"
+        ],
+        "identityfile": [],
+        "port": [
+          "22"
+        ],
+        "proxyjump": [],
+        "serveraliveinterval": [
+          "30"
+        ],
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "actual": {
+        "hostname": [
+          "other"
+        ],
+        "identityfile": [
+          "~/.ssh/identity"
+        ],
+        "port": [
+          "22"
+        ],
+        "proxyjump": [],
+        "serveraliveinterval": [
+          "30"
+        ],
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "identityfile"
+      ],
+      "original_lines": 11,
+      "minimized_lines": 1,
+      "verified": true
+    },
+    {
+      "id": "kevinburke-ssh_config--realistic-wildcards-and-exceptions",
+      "adapter": "kevinburke-ssh_config",
+      "adapter_version": "v1.6.0",
+      "case": "realistic-wildcards-and-exceptions",
+      "host": "db.dev",
+      "version": "10.2p1",
+      "asserts": [
+        "identityfile",
+        "port",
+        "serveraliveinterval",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "  User dbuser\n  Port 5432\n"
+      },
+      "dir": "minimized/kevinburke-ssh_config--realistic-wildcards-and-exceptions",
+      "expected": {
+        "identityfile": [],
+        "port": [
+          "5432"
+        ],
+        "serveraliveinterval": [
+          "0"
+        ],
+        "user": [
+          "dbuser"
+        ]
+      },
+      "actual": {
+        "identityfile": [
+          "~/.ssh/identity"
+        ],
+        "port": [
+          "5432"
+        ],
+        "serveraliveinterval": [
+          "0"
+        ],
+        "user": [
+          "dbuser"
+        ]
+      },
+      "mismatched_keys": [
+        "identityfile"
+      ],
+      "original_lines": 8,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "kevinburke-ssh_config--realistic-wildcards-and-exceptions--prod.example.com",
+      "adapter": "kevinburke-ssh_config",
+      "adapter_version": "v1.6.0",
+      "case": "realistic-wildcards-and-exceptions",
+      "host": "prod.example.com",
+      "version": "10.2p1",
+      "asserts": [
+        "identityfile",
+        "port",
+        "serveraliveinterval",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "  ServerAliveInterval 15\n"
+      },
+      "dir": "minimized/kevinburke-ssh_config--realistic-wildcards-and-exceptions--prod.example.com",
+      "expected": {
+        "identityfile": [],
+        "port": [
+          "22"
+        ],
+        "serveraliveinterval": [
+          "15"
+        ],
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "actual": {
+        "identityfile": [
+          "~/.ssh/identity"
+        ],
+        "port": [
+          "22"
+        ],
+        "serveraliveinterval": [
+          "15"
+        ],
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "identityfile"
+      ],
+      "original_lines": 8,
+      "minimized_lines": 1,
+      "verified": true
+    },
+    {
+      "id": "kevinburke-ssh_config--russh-host-pattern-question-mid",
+      "adapter": "kevinburke-ssh_config",
+      "adapter_version": "v1.6.0",
+      "case": "russh-host-pattern-question-mid",
+      "host": "app--web",
+      "version": "10.2p1",
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host app-?-web\n  User qmid\n"
+      },
+      "dir": "minimized/kevinburke-ssh_config--russh-host-pattern-question-mid",
+      "expected": {
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "actual": {
+        "user": [
+          "qmid"
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 2,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "kevinburke-ssh_config--russh-host-quoted-pattern",
+      "adapter": "kevinburke-ssh_config",
+      "adapter_version": "v1.6.0",
+      "case": "russh-host-quoted-pattern",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host \"alpha\"\n  User quotedhost\n"
+      },
+      "dir": "minimized/kevinburke-ssh_config--russh-host-quoted-pattern",
+      "expected": {
+        "user": [
+          "quotedhost"
+        ]
+      },
+      "actual": {
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 2,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "kevinburke-ssh_config--syntax-hash-inside-quoted",
+      "adapter": "kevinburke-ssh_config",
+      "adapter_version": "v1.6.0",
+      "case": "syntax-hash-inside-quoted",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "identityfile"
+      ],
+      "files": {
+        "home/.ssh/config": "  IdentityFile \"/tmp/keys/a#b\"\n"
+      },
+      "dir": "minimized/kevinburke-ssh_config--syntax-hash-inside-quoted",
+      "expected": {
+        "identityfile": [
+          "/tmp/keys/a#b"
+        ]
+      },
+      "actual": {
+        "identityfile": [
+          "\"/tmp/keys/a"
+        ]
+      },
+      "mismatched_keys": [
+        "identityfile"
+      ],
+      "original_lines": 2,
+      "minimized_lines": 1,
+      "verified": true
+    },
+    {
+      "id": "kevinburke-ssh_config--syntax-single-quotes-literal",
+      "adapter": "kevinburke-ssh_config",
+      "adapter_version": "v1.6.0",
+      "case": "syntax-single-quotes-literal",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "  User 'alice'\n"
+      },
+      "dir": "minimized/kevinburke-ssh_config--syntax-single-quotes-literal",
+      "expected": {
+        "user": [
+          "alice"
+        ]
+      },
+      "actual": {
+        "user": [
+          "'alice'"
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 2,
+      "minimized_lines": 1,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--host-wildcard-star-middle",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "host-wildcard-star-middle",
+      "host": "app--prod",
+      "version": "10.2p1",
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host app-*-prod\n  User mid\n"
+      },
+      "dir": "minimized/ssh2-config--host-wildcard-star-middle",
+      "expected": {
+        "user": [
+          "mid"
+        ]
+      },
+      "actual": {
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 2,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--host-wildcard-star-prefix",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "host-wildcard-star-prefix",
+      "host": "web.example.com",
+      "version": "10.2p1",
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host web*.example.com\n  User web\n"
+      },
+      "dir": "minimized/ssh2-config--host-wildcard-star-prefix",
+      "expected": {
+        "user": [
+          "web"
+        ]
+      },
+      "actual": {
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 2,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--include-absolute-path",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "include-absolute-path",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "abs/extra.conf": "  User absuser\n  Port 2266\n",
+        "home/.ssh/config": "Include {root}/abs/extra.conf\n"
+      },
+      "dir": "minimized/ssh2-config--include-absolute-path",
+      "expected": {
+        "port": [
+          "2266"
+        ],
+        "user": [
+          "absuser"
+        ]
+      },
+      "actual": {
+        "port": [
+          "22"
+        ],
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "port",
+        "user"
+      ],
+      "original_lines": 6,
+      "minimized_lines": 3,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--include-excludes-included-host-other-query",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "include-excludes-included-host-other-query",
+      "host": "beta",
+      "version": "10.2p1",
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Include inc.conf\n",
+        "home/.ssh/inc.conf": "  User betauser\n"
+      },
+      "dir": "minimized/ssh2-config--include-excludes-included-host-other-query",
+      "expected": {
+        "user": [
+          "betauser"
+        ]
+      },
+      "actual": {
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 5,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--include-inside-host-with-star",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "include-inside-host-with-star",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "compression",
+        "serveraliveinterval",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "  Include inc.conf\n  ServerAliveInterval 33\n",
+        "home/.ssh/inc.conf": "  User alice\n  Compression yes\n"
+      },
+      "dir": "minimized/ssh2-config--include-inside-host-with-star",
+      "expected": {
+        "compression": [
+          "yes"
+        ],
+        "serveraliveinterval": [
+          "33"
+        ],
+        "user": [
+          "alice"
+        ]
+      },
+      "actual": {
+        "compression": [
+          "no"
+        ],
+        "serveraliveinterval": [
+          "33"
+        ],
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "compression",
+        "user"
+      ],
+      "original_lines": 7,
+      "minimized_lines": 4,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--include-keyword-case",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "include-keyword-case",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/conf.d/extra.conf": "  User included\n  Port 2201\n",
+        "home/.ssh/config": "iNcLuDe conf.d/extra.conf\n"
+      },
+      "dir": "minimized/ssh2-config--include-keyword-case",
+      "expected": {
+        "port": [
+          "2201"
+        ],
+        "user": [
+          "included"
+        ]
+      },
+      "actual": {
+        "port": [
+          "22"
+        ],
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "port",
+        "user"
+      ],
+      "original_lines": 6,
+      "minimized_lines": 3,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--include-main-before-include",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "include-main-before-include",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "port",
+        "serveraliveinterval"
+      ],
+      "files": {
+        "home/.ssh/config": "  Port 2222\n  Include inc.conf\n",
+        "home/.ssh/inc.conf": "  ServerAliveInterval 12\n"
+      },
+      "dir": "minimized/ssh2-config--include-main-before-include",
+      "expected": {
+        "port": [
+          "2222"
+        ],
+        "serveraliveinterval": [
+          "12"
+        ]
+      },
+      "actual": {
+        "port": [
+          "2222"
+        ],
+        "serveraliveinterval": [
+          "0"
+        ]
+      },
+      "mismatched_keys": [
+        "serveraliveinterval"
+      ],
+      "original_lines": 6,
+      "minimized_lines": 3,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--include-match-final",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "include-match-final",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "  User alice\nInclude inc.conf\n",
+        "home/.ssh/inc.conf": "  Port 2299\n"
+      },
+      "dir": "minimized/ssh2-config--include-match-final",
+      "expected": {
+        "port": [
+          "2299"
+        ],
+        "user": [
+          "alice"
+        ]
+      },
+      "actual": {
+        "port": [
+          "22"
+        ],
+        "user": [
+          "alice"
+        ]
+      },
+      "mismatched_keys": [
+        "port"
+      ],
+      "original_lines": 5,
+      "minimized_lines": 3,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--include-multiple-patterns",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "include-multiple-patterns",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/conf.d/a.conf": "  User froma\n",
+        "home/.ssh/conf.d/b.conf": "  Port 2277\n",
+        "home/.ssh/config": "Include conf.d/a.conf conf.d/b.conf\n"
+      },
+      "dir": "minimized/ssh2-config--include-multiple-patterns",
+      "expected": {
+        "port": [
+          "2277"
+        ],
+        "user": [
+          "froma"
+        ]
+      },
+      "actual": {
+        "port": [
+          "22"
+        ],
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "port",
+        "user"
+      ],
+      "original_lines": 5,
+      "minimized_lines": 3,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--include-nested",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "include-nested",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/a.conf": "Include b.conf\n  Port 2201\n",
+        "home/.ssh/b.conf": "  User deep\n",
+        "home/.ssh/config": "Include a.conf\n"
+      },
+      "dir": "minimized/ssh2-config--include-nested",
+      "expected": {
+        "port": [
+          "2201"
+        ],
+        "user": [
+          "deep"
+        ]
+      },
+      "actual": {
+        "port": [
+          "22"
+        ],
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "port",
+        "user"
+      ],
+      "original_lines": 6,
+      "minimized_lines": 4,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--include-order-before-host",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "include-order-before-host",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "port"
+      ],
+      "files": {
+        "home/.ssh/config": "Include inc.conf\n",
+        "home/.ssh/inc.conf": "  Port 2201\n"
+      },
+      "dir": "minimized/ssh2-config--include-order-before-host",
+      "expected": {
+        "port": [
+          "2201"
+        ]
+      },
+      "actual": {
+        "port": [
+          "22"
+        ]
+      },
+      "mismatched_keys": [
+        "port"
+      ],
+      "original_lines": 5,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--include-relative-base-is-dot-ssh",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "include-relative-base-is-dot-ssh",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/b.conf": "  User fromdotssh\n",
+        "home/.ssh/config": "Include sub/a.conf\n",
+        "home/.ssh/sub/a.conf": "Include b.conf\n"
+      },
+      "dir": "minimized/ssh2-config--include-relative-base-is-dot-ssh",
+      "expected": {
+        "user": [
+          "fromdotssh"
+        ]
+      },
+      "actual": {
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 4,
+      "minimized_lines": 3,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--include-relative-glob-sorted",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "include-relative-glob-sorted",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "port",
+        "serveraliveinterval",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/conf.d/10-first.conf": "  User included\n  Port 2201\n",
+        "home/.ssh/conf.d/20-second.conf": "  ServerAliveInterval 15\n",
+        "home/.ssh/config": "Include conf.d/*.conf\n"
+      },
+      "dir": "minimized/ssh2-config--include-relative-glob-sorted",
+      "expected": {
+        "port": [
+          "2201"
+        ],
+        "serveraliveinterval": [
+          "15"
+        ],
+        "user": [
+          "included"
+        ]
+      },
+      "actual": {
+        "port": [
+          "22"
+        ],
+        "serveraliveinterval": [
+          "0"
+        ],
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "port",
+        "serveraliveinterval",
+        "user"
+      ],
+      "original_lines": 11,
+      "minimized_lines": 4,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--include-relative-single",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "include-relative-single",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/conf.d/extra.conf": "  User included\n  Port 2201\n",
+        "home/.ssh/config": "Include conf.d/extra.conf\n"
+      },
+      "dir": "minimized/ssh2-config--include-relative-single",
+      "expected": {
+        "port": [
+          "2201"
+        ],
+        "user": [
+          "included"
+        ]
+      },
+      "actual": {
+        "port": [
+          "22"
+        ],
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "port",
+        "user"
+      ],
+      "original_lines": 6,
+      "minimized_lines": 3,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--include-tilde-glob",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "include-tilde-glob",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/conf.d/10.conf": "  User tildeuser\n  Port 2255\n",
+        "home/.ssh/config": "Include ~/.ssh/conf.d/*.conf\n"
+      },
+      "dir": "minimized/ssh2-config--include-tilde-glob",
+      "expected": {
+        "port": [
+          "2255"
+        ],
+        "user": [
+          "tildeuser"
+        ]
+      },
+      "actual": {
+        "port": [
+          "22"
+        ],
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "port",
+        "user"
+      ],
+      "original_lines": 6,
+      "minimized_lines": 3,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--list-certificatefile-accumulate",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "list-certificatefile-accumulate",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "certificatefile"
+      ],
+      "files": {
+        "home/.ssh/config": "  CertificateFile ~/.ssh/c1-cert.pub\n  CertificateFile ~/.ssh/c2-cert.pub\n"
+      },
+      "dir": "minimized/ssh2-config--list-certificatefile-accumulate",
+      "expected": {
+        "certificatefile": [
+          "~/.ssh/c1-cert.pub",
+          "~/.ssh/c2-cert.pub"
+        ]
+      },
+      "actual": {
+        "certificatefile": [
+          "~/.ssh/c1-cert.pub"
+        ]
+      },
+      "mismatched_keys": [
+        "certificatefile"
+      ],
+      "original_lines": 3,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--list-identityfile-accumulate",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "list-identityfile-accumulate",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "identityfile"
+      ],
+      "files": {
+        "home/.ssh/config": "  IdentityFile ~/.ssh/a\n  IdentityFile ~/.ssh/b\n"
+      },
+      "dir": "minimized/ssh2-config--list-identityfile-accumulate",
+      "expected": {
+        "identityfile": [
+          "~/.ssh/a",
+          "~/.ssh/b"
+        ]
+      },
+      "actual": {
+        "identityfile": [
+          "~/.ssh/a"
+        ]
+      },
+      "mismatched_keys": [
+        "identityfile"
+      ],
+      "original_lines": 3,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--list-identityfile-across-blocks",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "list-identityfile-across-blocks",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "identityfile"
+      ],
+      "files": {
+        "home/.ssh/config": "  IdentityFile ~/.ssh/a\n  IdentityFile ~/.ssh/b\n"
+      },
+      "dir": "minimized/ssh2-config--list-identityfile-across-blocks",
+      "expected": {
+        "identityfile": [
+          "~/.ssh/a",
+          "~/.ssh/b"
+        ]
+      },
+      "actual": {
+        "identityfile": [
+          "~/.ssh/a"
+        ]
+      },
+      "mismatched_keys": [
+        "identityfile"
+      ],
+      "original_lines": 4,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--list-identityfile-dedupe",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "list-identityfile-dedupe",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "identityfile"
+      ],
+      "files": {
+        "home/.ssh/config": "  IdentityFile ~/.ssh/a\n  IdentityFile ~/.ssh/b\n"
+      },
+      "dir": "minimized/ssh2-config--list-identityfile-dedupe",
+      "expected": {
+        "identityfile": [
+          "~/.ssh/a",
+          "~/.ssh/b"
+        ]
+      },
+      "actual": {
+        "identityfile": [
+          "~/.ssh/a"
+        ]
+      },
+      "mismatched_keys": [
+        "identityfile"
+      ],
+      "original_lines": 4,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--list-localforward-accumulate",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "list-localforward-accumulate",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "localforward"
+      ],
+      "files": {
+        "home/.ssh/config": "  LocalForward 8080 localhost:80\n  LocalForward 8081 localhost:81\n"
+      },
+      "dir": "minimized/ssh2-config--list-localforward-accumulate",
+      "expected": {
+        "localforward": [
+          ":8080->localhost:80",
+          ":8081->localhost:81"
+        ]
+      },
+      "actual": {
+        "localforward": [
+          ":8080->localhost:80"
+        ]
+      },
+      "mismatched_keys": [
+        "localforward"
+      ],
+      "original_lines": 3,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--list-localforward-binds",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "list-localforward-binds",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "localforward"
+      ],
+      "files": {
+        "home/.ssh/config": "  LocalForward 127.0.0.1:8080 localhost:80\n  LocalForward [::1]:9090 db.internal:5432\n"
+      },
+      "dir": "minimized/ssh2-config--list-localforward-binds",
+      "expected": {
+        "localforward": [
+          "127.0.0.1:8080->localhost:80",
+          "::1:9090->db.internal:5432"
+        ]
+      },
+      "actual": {
+        "localforward": [
+          "127.0.0.1:8080->localhost:80"
+        ]
+      },
+      "mismatched_keys": [
+        "localforward"
+      ],
+      "original_lines": 3,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--list-mixed-first-and-accumulated",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "list-mixed-first-and-accumulated",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "identityfile",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "  User a\n  IdentityFile ~/.ssh/k1\n  IdentityFile ~/.ssh/k2\n"
+      },
+      "dir": "minimized/ssh2-config--list-mixed-first-and-accumulated",
+      "expected": {
+        "identityfile": [
+          "~/.ssh/k1",
+          "~/.ssh/k2"
+        ],
+        "user": [
+          "a"
+        ]
+      },
+      "actual": {
+        "identityfile": [
+          "~/.ssh/k1"
+        ],
+        "user": [
+          "a"
+        ]
+      },
+      "mismatched_keys": [
+        "identityfile"
+      ],
+      "original_lines": 6,
+      "minimized_lines": 3,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--list-remoteforward-accumulate",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "list-remoteforward-accumulate",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "remoteforward"
+      ],
+      "files": {
+        "home/.ssh/config": "  RemoteForward 9000 localhost:9001\n  RemoteForward 9002 localhost:9003\n"
+      },
+      "dir": "minimized/ssh2-config--list-remoteforward-accumulate",
+      "expected": {
+        "remoteforward": [
+          ":9000->localhost:9001",
+          ":9002->localhost:9003"
+        ]
+      },
+      "actual": {
+        "remoteforward": [
+          ":9000->localhost:9001"
+        ]
+      },
+      "mismatched_keys": [
+        "remoteforward"
+      ],
+      "original_lines": 3,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--list-sendenv-accumulate",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "list-sendenv-accumulate",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "sendenv"
+      ],
+      "files": {
+        "home/.ssh/config": "  SendEnv FOO\n  SendEnv BAR BAZ\n"
+      },
+      "dir": "minimized/ssh2-config--list-sendenv-accumulate",
+      "expected": {
+        "sendenv": [
+          "FOO",
+          "BAR",
+          "BAZ"
+        ]
+      },
+      "actual": {
+        "sendenv": [
+          "FOO"
+        ]
+      },
+      "mismatched_keys": [
+        "sendenv"
+      ],
+      "original_lines": 3,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--list-sendenv-across-blocks",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "list-sendenv-across-blocks",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "sendenv"
+      ],
+      "files": {
+        "home/.ssh/config": "  SendEnv A\n  SendEnv B\n"
+      },
+      "dir": "minimized/ssh2-config--list-sendenv-across-blocks",
+      "expected": {
+        "sendenv": [
+          "A",
+          "B"
+        ]
+      },
+      "actual": {
+        "sendenv": [
+          "A"
+        ]
+      },
+      "mismatched_keys": [
+        "sendenv"
+      ],
+      "original_lines": 4,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--match-exec-in-include",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "match-exec-in-include",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "  User alice\nInclude inc.conf\n",
+        "home/.ssh/inc.conf": "  Port 2244\n"
+      },
+      "dir": "minimized/ssh2-config--match-exec-in-include",
+      "expected": {
+        "port": [
+          "2244"
+        ],
+        "user": [
+          "alice"
+        ]
+      },
+      "actual": {
+        "port": [
+          "22"
+        ],
+        "user": [
+          "alice"
+        ]
+      },
+      "mismatched_keys": [
+        "port"
+      ],
+      "original_lines": 5,
+      "minimized_lines": 3,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--node-certificatefile-two-lines",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "node-certificatefile-two-lines",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "certificatefile"
+      ],
+      "files": {
+        "home/.ssh/config": "  CertificateFile ~/.ssh/c1.pub\n  CertificateFile ~/.ssh/c2.pub\n"
+      },
+      "dir": "minimized/ssh2-config--node-certificatefile-two-lines",
+      "expected": {
+        "certificatefile": [
+          "~/.ssh/c1.pub",
+          "~/.ssh/c2.pub"
+        ]
+      },
+      "actual": {
+        "certificatefile": [
+          "~/.ssh/c1.pub"
+        ]
+      },
+      "mismatched_keys": [
+        "certificatefile"
+      ],
+      "original_lines": 3,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--node-include-relative",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "node-include-relative",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Include inc.conf\n",
+        "home/.ssh/inc.conf": "  User included\n  Port 2201\n"
+      },
+      "dir": "minimized/ssh2-config--node-include-relative",
+      "expected": {
+        "port": [
+          "2201"
+        ],
+        "user": [
+          "included"
+        ]
+      },
+      "actual": {
+        "port": [
+          "22"
+        ],
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "port",
+        "user"
+      ],
+      "original_lines": 6,
+      "minimized_lines": 3,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--node-localforward-two-lines",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "node-localforward-two-lines",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "localforward"
+      ],
+      "files": {
+        "home/.ssh/config": "  LocalForward 8080 localhost:80\n  LocalForward 8081 localhost:81\n"
+      },
+      "dir": "minimized/ssh2-config--node-localforward-two-lines",
+      "expected": {
+        "localforward": [
+          ":8080->localhost:80",
+          ":8081->localhost:81"
+        ]
+      },
+      "actual": {
+        "localforward": [
+          ":8080->localhost:80"
+        ]
+      },
+      "mismatched_keys": [
+        "localforward"
+      ],
+      "original_lines": 3,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--node-sendenv-two-lines",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "node-sendenv-two-lines",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "sendenv"
+      ],
+      "files": {
+        "home/.ssh/config": "  SendEnv FOO\n  SendEnv BAR\n"
+      },
+      "dir": "minimized/ssh2-config--node-sendenv-two-lines",
+      "expected": {
+        "sendenv": [
+          "FOO",
+          "BAR"
+        ]
+      },
+      "actual": {
+        "sendenv": [
+          "FOO"
+        ]
+      },
+      "mismatched_keys": [
+        "sendenv"
+      ],
+      "original_lines": 3,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--realistic-dropin-overrides",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "realistic-dropin-overrides",
+      "host": "db",
+      "version": "10.2p1",
+      "asserts": [
+        "identityfile",
+        "port",
+        "serveraliveinterval",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/conf.d/00-global.conf": "  ServerAliveInterval 20\n  User defaultuser\n",
+        "home/.ssh/conf.d/20-db.conf": "  Port 5432\n",
+        "home/.ssh/conf.d/99-identity.conf": "  IdentityFile ~/.ssh/id_work\n",
+        "home/.ssh/config": "Include conf.d/*.conf\n"
+      },
+      "dir": "minimized/ssh2-config--realistic-dropin-overrides",
+      "expected": {
+        "identityfile": [
+          "~/.ssh/id_work"
+        ],
+        "port": [
+          "5432"
+        ],
+        "serveraliveinterval": [
+          "20"
+        ],
+        "user": [
+          "defaultuser"
+        ]
+      },
+      "actual": {
+        "identityfile": [],
+        "port": [
+          "22"
+        ],
+        "serveraliveinterval": [
+          "0"
+        ],
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "identityfile",
+        "port",
+        "serveraliveinterval",
+        "user"
+      ],
+      "original_lines": 12,
+      "minimized_lines": 5,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--realistic-dropin-overrides--web",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "realistic-dropin-overrides",
+      "host": "web",
+      "version": "10.2p1",
+      "asserts": [
+        "identityfile",
+        "port",
+        "serveraliveinterval",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/conf.d/00-global.conf": "  ServerAliveInterval 20\n  User defaultuser\n",
+        "home/.ssh/conf.d/10-web.conf": "  Port 2201\n",
+        "home/.ssh/conf.d/99-identity.conf": "  IdentityFile ~/.ssh/id_work\n",
+        "home/.ssh/config": "Include conf.d/*.conf\n"
+      },
+      "dir": "minimized/ssh2-config--realistic-dropin-overrides--web",
+      "expected": {
+        "identityfile": [
+          "~/.ssh/id_work"
+        ],
+        "port": [
+          "2201"
+        ],
+        "serveraliveinterval": [
+          "20"
+        ],
+        "user": [
+          "defaultuser"
+        ]
+      },
+      "actual": {
+        "identityfile": [],
+        "port": [
+          "22"
+        ],
+        "serveraliveinterval": [
+          "0"
+        ],
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "identityfile",
+        "port",
+        "serveraliveinterval",
+        "user"
+      ],
+      "original_lines": 12,
+      "minimized_lines": 5,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--russh-two-identityfiles-quoted",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "russh-two-identityfiles-quoted",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "identityfile"
+      ],
+      "files": {
+        "home/.ssh/config": "  IdentityFile ~/.ssh/plain\n  IdentityFile \"~/.ssh/quoted\"\n"
+      },
+      "dir": "minimized/ssh2-config--russh-two-identityfiles-quoted",
+      "expected": {
+        "identityfile": [
+          "~/.ssh/plain",
+          "~/.ssh/quoted"
+        ]
+      },
+      "actual": {
+        "identityfile": [
+          "~/.ssh/plain"
+        ]
+      },
+      "mismatched_keys": [
+        "identityfile"
+      ],
+      "original_lines": 3,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--syntax-single-quotes-literal",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "syntax-single-quotes-literal",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "  User 'alice'\n"
+      },
+      "dir": "minimized/ssh2-config--syntax-single-quotes-literal",
+      "expected": {
+        "user": [
+          "alice"
+        ]
+      },
+      "actual": {
+        "user": [
+          "'alice'"
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 2,
+      "minimized_lines": 1,
+      "verified": true
+    },
+    {
+      "id": "ssh2-config--tokens-hostname-percent-h",
+      "adapter": "ssh2-config",
+      "adapter_version": "0.1.0",
+      "case": "tokens-hostname-percent-h",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "hostname",
+        "port"
+      ],
+      "files": {
+        "home/.ssh/config": "  HostName %h.internal\n  Port 2222\n"
+      },
+      "dir": "minimized/ssh2-config--tokens-hostname-percent-h",
+      "expected": {
+        "hostname": [
+          "alpha.internal"
+        ],
+        "port": [
+          "2222"
+        ]
+      },
+      "actual": {
+        "hostname": [
+          "%h.internal"
+        ],
+        "port": [
+          "2222"
+        ]
+      },
+      "mismatched_keys": [
+        "hostname"
+      ],
+      "original_lines": 3,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "russh-config--host-pattern-bracket-literal",
+      "adapter": "russh-config",
+      "adapter_version": "0.67.0",
+      "case": "host-pattern-bracket-literal",
+      "host": "host0",
+      "version": "10.2p1",
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host host[0-9]\n  User bracket\n"
+      },
+      "dir": "minimized/russh-config--host-pattern-bracket-literal",
+      "expected": {
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "actual": {
+        "user": [
+          "bracket"
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 2,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "russh-config--host-same-block-duplicate",
+      "adapter": "russh-config",
+      "adapter_version": "0.67.0",
+      "case": "host-same-block-duplicate",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User one\n  User two\n  Port 2201\n"
+      },
+      "dir": "minimized/russh-config--host-same-block-duplicate",
+      "expected": {
+        "port": [
+          "2201"
+        ],
+        "user": [
+          "one"
+        ]
+      },
+      "actual": {
+        "port": [
+          "2201"
+        ],
+        "user": [
+          "two"
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 5,
+      "minimized_lines": 4,
+      "verified": true
+    },
+    {
+      "id": "russh-config--list-proxyjump-first-wins",
+      "adapter": "russh-config",
+      "adapter_version": "0.67.0",
+      "case": "list-proxyjump-first-wins",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "proxyjump"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  ProxyJump j1\n  ProxyJump j2\n"
+      },
+      "dir": "minimized/russh-config--list-proxyjump-first-wins",
+      "expected": {
+        "proxyjump": [
+          "j1"
+        ]
+      },
+      "actual": {
+        "proxyjump": [
+          "j2"
+        ]
+      },
+      "mismatched_keys": [
+        "proxyjump"
+      ],
+      "original_lines": 3,
+      "minimized_lines": 3,
+      "verified": true
+    },
+    {
+      "id": "russh-config--match-host-expanded-hostname",
+      "adapter": "russh-config",
+      "adapter_version": "0.67.0",
+      "case": "match-host-expanded-hostname",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "hostname",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  HostName %h.internal\n  User matched\n"
+      },
+      "dir": "minimized/russh-config--match-host-expanded-hostname",
+      "expected": {
+        "hostname": [
+          "alpha.internal"
+        ],
+        "user": [
+          "matched"
+        ]
+      },
+      "actual": {
+        "hostname": [
+          "%h.internal"
+        ],
+        "user": [
+          "matched"
+        ]
+      },
+      "mismatched_keys": [
+        "hostname"
+      ],
+      "original_lines": 4,
+      "minimized_lines": 3,
+      "verified": true
+    },
+    {
+      "id": "russh-config--russh-host-quoted-pattern",
+      "adapter": "russh-config",
+      "adapter_version": "0.67.0",
+      "case": "russh-host-quoted-pattern",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host \"alpha\"\n  User quotedhost\n"
+      },
+      "dir": "minimized/russh-config--russh-host-quoted-pattern",
+      "expected": {
+        "user": [
+          "quotedhost"
+        ]
+      },
+      "actual": {
+        "user": [
+          "ubuntu"
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 2,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "russh-config--russh-inline-comment-in-host-block",
+      "adapter": "russh-config",
+      "adapter_version": "0.67.0",
+      "case": "russh-inline-comment-in-host-block",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User alice # note\n  Port 2222\n"
+      },
+      "dir": "minimized/russh-config--russh-inline-comment-in-host-block",
+      "expected": {
+        "port": [
+          "2222"
+        ],
+        "user": [
+          "alice"
+        ]
+      },
+      "actual": {
+        "port": [
+          "2222"
+        ],
+        "user": [
+          "alice # note"
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 3,
+      "minimized_lines": 3,
+      "verified": true
+    },
+    {
+      "id": "russh-config--russh-quoted-value",
+      "adapter": "russh-config",
+      "adapter_version": "0.67.0",
+      "case": "russh-quoted-value",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "identityfile",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User \"alice\"\n  IdentityFile \"~/.ssh/a\"\n"
+      },
+      "dir": "minimized/russh-config--russh-quoted-value",
+      "expected": {
+        "identityfile": [
+          "~/.ssh/a"
+        ],
+        "user": [
+          "alice"
+        ]
+      },
+      "actual": {
+        "identityfile": [
+          "~/.ssh/a"
+        ],
+        "user": [
+          "\"alice\""
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 3,
+      "minimized_lines": 3,
+      "verified": true
+    },
+    {
+      "id": "russh-config--russh-stricthostkeychecking-accept-new",
+      "adapter": "russh-config",
+      "adapter_version": "0.67.0",
+      "case": "russh-stricthostkeychecking-accept-new",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "stricthostkeychecking"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  StrictHostKeyChecking accept-new\n"
+      },
+      "dir": "minimized/russh-config--russh-stricthostkeychecking-accept-new",
+      "expected": {
+        "stricthostkeychecking": [
+          "accept-new"
+        ]
+      },
+      "actual": {
+        "stricthostkeychecking": [
+          "yes"
+        ]
+      },
+      "mismatched_keys": [
+        "stricthostkeychecking"
+      ],
+      "original_lines": 2,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "russh-config--syntax-inline-comments",
+      "adapter": "russh-config",
+      "adapter_version": "0.67.0",
+      "case": "syntax-inline-comments",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha # host comment\n  User alice # trailing comment\n  Port 2222 # port\n"
+      },
+      "dir": "minimized/russh-config--syntax-inline-comments",
+      "expected": {
+        "port": [
+          "2222"
+        ],
+        "user": [
+          "alice"
+        ]
+      },
+      "actual": {
+        "port": [
+          "22"
+        ],
+        "user": [
+          "alice # trailing comment"
+        ]
+      },
+      "mismatched_keys": [
+        "port",
+        "user"
+      ],
+      "original_lines": 3,
+      "minimized_lines": 3,
+      "verified": true
+    },
+    {
+      "id": "russh-config--syntax-quoted-value-space",
+      "adapter": "russh-config",
+      "adapter_version": "0.67.0",
+      "case": "syntax-quoted-value-space",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "identityfile",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  IdentityFile \"/tmp/keys/my key\"\n  User \"alice smith\"\n"
+      },
+      "dir": "minimized/russh-config--syntax-quoted-value-space",
+      "expected": {
+        "identityfile": [
+          "/tmp/keys/my key"
+        ],
+        "user": [
+          "alice smith"
+        ]
+      },
+      "actual": {
+        "identityfile": [
+          "/tmp/keys/my key"
+        ],
+        "user": [
+          "\"alice smith\""
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 3,
+      "minimized_lines": 3,
+      "verified": true
+    },
+    {
+      "id": "russh-config--syntax-single-quotes-literal",
+      "adapter": "russh-config",
+      "adapter_version": "0.67.0",
+      "case": "syntax-single-quotes-literal",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User 'alice'\n"
+      },
+      "dir": "minimized/russh-config--syntax-single-quotes-literal",
+      "expected": {
+        "user": [
+          "alice"
+        ]
+      },
+      "actual": {
+        "user": [
+          "'alice'"
+        ]
+      },
+      "mismatched_keys": [
+        "user"
+      ],
+      "original_lines": 2,
+      "minimized_lines": 2,
+      "verified": true
+    },
+    {
+      "id": "russh-config--tokens-hostname-percent-h",
+      "adapter": "russh-config",
+      "adapter_version": "0.67.0",
+      "case": "tokens-hostname-percent-h",
+      "host": "alpha",
+      "version": "10.2p1",
+      "asserts": [
+        "hostname",
+        "port"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  HostName %h.internal\n  Port 2222\n"
+      },
+      "dir": "minimized/russh-config--tokens-hostname-percent-h",
+      "expected": {
+        "hostname": [
+          "alpha.internal"
+        ],
+        "port": [
+          "2222"
+        ]
+      },
+      "actual": {
+        "hostname": [
+          "%h.internal"
+        ],
+        "port": [
+          "2222"
+        ]
+      },
+      "mismatched_keys": [
+        "hostname"
+      ],
+      "original_lines": 3,
+      "minimized_lines": 3,
+      "verified": true
+    }
+  ]
+}

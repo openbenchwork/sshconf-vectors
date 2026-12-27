@@ -1,0 +1,102 @@
+{
+  "schema": "sshconf-vectors/results/v1",
+  "openssh_versions": [
+    "9.6p1",
+    "9.9p2",
+    "10.2p1"
+  ],
+  "cases": 151,
+  "queries": 204,
+  "adapters": 5,
+  "evaluations": 3060,
+  "status_totals": {
+    "correct": 2086,
+    "documented_gap": 102,
+    "clean_refusal": 455,
+    "silently_wrong": 327,
+    "unsupported": 90
+  },
+  "silent_value_divergences": 228,
+  "error_acceptances": 99,
+  "per_adapter": {
+    "paramiko": {
+      "version": "5.1.0",
+      "evaluations": 612,
+      "correct": 484,
+      "documented_gap": 63,
+      "clean_refusal": 27,
+      "silently_wrong": 38,
+      "unsupported": 0,
+      "silent_value_divergence": 21,
+      "error_acceptance": 17,
+      "cases_with_divergence": 39,
+      "cases_with_silent_value_divergence": 7,
+      "documented_gap_prior_art": [
+        "paramiko-include-unsupported",
+        "paramiko-trailing-comments"
+      ]
+    },
+    "asyncssh": {
+      "version": "2.25.0",
+      "evaluations": 612,
+      "correct": 563,
+      "documented_gap": 0,
+      "clean_refusal": 1,
+      "silently_wrong": 33,
+      "unsupported": 15,
+      "silent_value_divergence": 15,
+      "error_acceptance": 18,
+      "cases_with_divergence": 17,
+      "cases_with_silent_value_divergence": 5,
+      "documented_gap_prior_art": []
+    },
+    "kevinburke-ssh_config": {
+      "version": "v1.6.0",
+      "evaluations": 612,
+      "correct": 433,
+      "documented_gap": 3,
+      "clean_refusal": 87,
+      "silently_wrong": 89,
+      "unsupported": 0,
+      "silent_value_divergence": 51,
+      "error_acceptance": 38,
+      "cases_with_divergence": 47,
+      "cases_with_silent_value_divergence": 13,
+      "documented_gap_prior_art": [
+        "kevinburke-percent-tokens"
+      ]
+    },
+    "ssh2-config": {
+      "version": "0.1.0",
+      "evaluations": 612,
+      "correct": 323,
+      "documented_gap": 0,
+      "clean_refusal": 181,
+      "silently_wrong": 108,
+      "unsupported": 0,
+      "silent_value_divergence": 105,
+      "error_acceptance": 3,
+      "cases_with_divergence": 80,
+      "cases_with_silent_value_divergence": 34,
+      "documented_gap_prior_art": []
+    },
+    "russh-config": {
+      "version": "0.67.0",
+      "evaluations": 612,
+      "correct": 283,
+      "documented_gap": 36,
+      "clean_refusal": 159,
+      "silently_wrong": 59,
+      "unsupported": 75,
+      "silent_value_divergence": 36,
+      "error_acceptance": 23,
+      "cases_with_divergence": 90,
+      "cases_with_silent_value_divergence": 12,
+      "documented_gap_prior_art": [
+        "russh-skiff-76-include",
+        "russh-skiff-76-match-attribution",
+        "russh-skiff-76-separators"
+      ]
+    }
+  }
+}

@@ -1,0 +1,111 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    name: offline (unit, lint, gate evidence, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          version: "0.11.32"
+          enable-cache: true
+      - name: Setup Python
+        run: uv python install 3.12
+      - name: Sync locked dependencies
+        run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check .
+      - name: Offline tests (no Docker or toolchains)
+        run: uv run pytest -m "not live" -q
+      - name: Offline gate check + freshness
+        run: |
+          uv run python experiments/check_gate.py
+          git diff --exit-code -- reports/gate.json
+      - name: Build package
+        run: uv build
+      - name: CLI smoke (offline)
+        run: |
+          uv run sshconf-vectors versions
+          uv run sshconf-vectors validate
+          uv run sshconf-vectors list --tag match-final-all | tail -n 2
+          uv run sshconf-vectors show host-wildcard-question | head -n 6
+          uv run sshconf-vectors bundle --out .runtime/sshconf-vectors-corpus-v1.json
+          test -s .runtime/sshconf-vectors-corpus-v1.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: |
+            dist/
+            .runtime/sshconf-vectors-corpus-v1.json
+
+  live:
+    name: live (pinned OpenSSH + real adapters + minimized reproducers)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          version: "0.11.32"
+          enable-cache: true
+      - name: Setup Python
+        run: uv python install 3.12
+      - name: Sync locked dependencies
+        run: uv sync --locked
+      - name: Cache pinned OpenSSH builds
+        uses: actions/cache@v6
+        with:
+          path: .runtime/openssh
+          key: openssh-${{ runner.os }}-${{ hashFiles('experiments/build_openssh.sh') }}
+      - name: Cache pinned toolchains and adapter builds
+        uses: actions/cache@v6
+        with:
+          path: |
+            .runtime/toolchains
+            .runtime/adapters
+            .runtime/go
+            .runtime/go-cache
+            .runtime/rust-target
+          key: adapters-${{ runner.os }}-${{ hashFiles('experiments/setup_adapters.sh', 'adapters/go/go.mod', 'adapters/go/go.sum', 'adapters/rust/Cargo.toml', 'adapters/rust/Cargo.lock', 'adapters/node/adapter.js', 'adapters/python/adapter.py') }}
+      - name: Docker info
+        run: docker info --format '{{.ServerVersion}}'
+      - name: Build pinned OpenSSH (9.6p1, 9.9p2, 10.2p1)
+        run: bash experiments/build_openssh.sh
+      - name: Build pinned adapters (paramiko, asyncssh, Go, Node, Rust)
+        run: bash experiments/setup_adapters.sh
+      - name: Live tests (real ssh -G + adapters + minimized reproducers)
+        run: uv run pytest -m live -q
+      - name: Regenerate reports and check determinism
+        run: |
+          uv run python experiments/run_live.py --out-dir reports-check
+          for f in oracle-verification.json results.json summary.json summary.csv summary.md \
+                   divergence-matrix.json divergence-matrix.csv matrix.md version-differences.json \
+                   minimized/index.json; do
+            diff -u "reports/$f" "reports-check/$f"
+          done
+          diff -ru reports/minimized reports-check/minimized
+      - name: Live gate verification
+        run: uv run python experiments/check_gate.py --live-verify --out reports-check/gate.json
+      - name: Gate result matches checked-in evidence
+        run: diff -u reports/gate.json reports-check/gate.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: live-reports-ci
+          path: reports-check/
+          if-no-files-found: error

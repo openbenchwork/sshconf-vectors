@@ -1,0 +1,13 @@
+[package]
+name = "sshconf-vectors-rust-adapter"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "rust-adapter"
+path = "src/main.rs"
+
+[dependencies]
+russh-config = "=0.67.0"
+serde_json = "=1.0.145"

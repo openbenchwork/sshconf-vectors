@@ -1,0 +1,7789 @@
+{
+  "schema": "sshconf-vectors/corpus/v1",
+  "description": "Shared ssh_config conformance corpus. Inputs are authored fixtures; expected effective values are generated from pinned upstream OpenSSH ssh -G and must not be hand-edited.",
+  "openssh_versions": [
+    "9.6p1",
+    "9.9p2",
+    "10.2p1"
+  ],
+  "cases": [
+    {
+      "id": "host-literal-match",
+      "title": "Literal Host matches and sets options",
+      "tags": [
+        "host"
+      ],
+      "asserts": [
+        "hostname",
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User alice\n  Port 2222\n  HostName alpha.example.com\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "hostname": [
+                "alpha.example.com"
+              ],
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "hostname": [
+                "alpha.example.com"
+              ],
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "hostname": [
+                "alpha.example.com"
+              ],
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-literal-miss",
+      "title": "Non-matching Host leaves defaults",
+      "tags": [
+        "host"
+      ],
+      "asserts": [
+        "hostname",
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User alice\n  Port 2222\n"
+      },
+      "queries": [
+        {
+          "host": "other",
+          "expected": {
+            "9.6p1": {
+              "hostname": [
+                "other"
+              ],
+              "port": [
+                "22"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "hostname": [
+                "other"
+              ],
+              "port": [
+                "22"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "hostname": [
+                "other"
+              ],
+              "port": [
+                "22"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-wildcard-star-prefix",
+      "title": "Host prefix glob",
+      "tags": [
+        "host",
+        "wildcard"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host web*.example.com\n  User web\n"
+      },
+      "queries": [
+        {
+          "host": "web1.example.com",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "web"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "web"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "web"
+              ]
+            }
+          }
+        },
+        {
+          "host": "web.example.com",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "web"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "web"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "web"
+              ]
+            }
+          }
+        },
+        {
+          "host": "webx.test",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-wildcard-star-middle",
+      "title": "Host glob in the middle of a pattern",
+      "tags": [
+        "host",
+        "wildcard"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host app-*-prod\n  User mid\n"
+      },
+      "queries": [
+        {
+          "host": "app-1-prod",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "mid"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "mid"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "mid"
+              ]
+            }
+          }
+        },
+        {
+          "host": "app--prod",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "mid"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "mid"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "mid"
+              ]
+            }
+          }
+        },
+        {
+          "host": "app-1-prod-x",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-wildcard-question",
+      "title": "Host ? matches exactly one character",
+      "tags": [
+        "host",
+        "wildcard"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host web?\n  User qmark\n"
+      },
+      "queries": [
+        {
+          "host": "web1",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "qmark"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "qmark"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "qmark"
+              ]
+            }
+          }
+        },
+        {
+          "host": "web",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        },
+        {
+          "host": "web12",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        },
+        {
+          "host": "webX",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "qmark"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "qmark"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "qmark"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-multiple-patterns",
+      "title": "Host line with multiple whitespace-separated patterns",
+      "tags": [
+        "host"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha beta gamma\n  User shared\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "shared"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "shared"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "shared"
+              ]
+            }
+          }
+        },
+        {
+          "host": "beta",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "shared"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "shared"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "shared"
+              ]
+            }
+          }
+        },
+        {
+          "host": "delta",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-negation-exclusion",
+      "title": "Negated Host pattern excludes a matching host",
+      "tags": [
+        "host",
+        "negation"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host *.example.com !bad.example.com\n  User ok\n"
+      },
+      "queries": [
+        {
+          "host": "good.example.com",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ok"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ok"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ok"
+              ]
+            }
+          }
+        },
+        {
+          "host": "bad.example.com",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-negation-leading",
+      "title": "Leading negation still allows other positive patterns",
+      "tags": [
+        "host",
+        "negation"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host !bad *.example.com\n  User ok\n"
+      },
+      "queries": [
+        {
+          "host": "bad",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        },
+        {
+          "host": "good.example.com",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ok"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ok"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ok"
+              ]
+            }
+          }
+        },
+        {
+          "host": "bad.example.com",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ok"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ok"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ok"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-negation-only",
+      "title": "A Host block with only negated patterns never matches",
+      "tags": [
+        "host",
+        "negation"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host !alpha\n  User never\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        },
+        {
+          "host": "other",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-case-sensitive-lower",
+      "title": "Host pattern matching is case-sensitive (lowercase pattern)",
+      "tags": [
+        "host",
+        "case"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host *.example.com\n  User lower\n"
+      },
+      "queries": [
+        {
+          "host": "GOOD.EXAMPLE.COM",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        },
+        {
+          "host": "good.example.com",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "lower"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "lower"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "lower"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-case-pattern-upper",
+      "title": "Host pattern matching is case-sensitive (uppercase pattern)",
+      "tags": [
+        "host",
+        "case"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host WEB*.EXAMPLE.COM\n  User upper\n"
+      },
+      "queries": [
+        {
+          "host": "WEB1.EXAMPLE.COM",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "upper"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "upper"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "upper"
+              ]
+            }
+          }
+        },
+        {
+          "host": "web1.example.com",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-keyword-case-insensitive",
+      "title": "Keywords are case-insensitive",
+      "tags": [
+        "host",
+        "case"
+      ],
+      "asserts": [
+        "hostname",
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "hOsT alpha\n  UsEr alice\n  pOrT 2222\n  hOsTnAmE Mixed.Example\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "hostname": [
+                "mixed.example"
+              ],
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "hostname": [
+                "mixed.example"
+              ],
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "hostname": [
+                "mixed.example"
+              ],
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-global-options",
+      "title": "Options before the first Host apply to all hosts",
+      "tags": [
+        "host",
+        "global"
+      ],
+      "asserts": [
+        "port",
+        "serveraliveinterval",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "User global\nServerAliveInterval 30\nHost alpha\n  User alphaonly\nHost *\n  Port 2022\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2022"
+              ],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "global"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2022"
+              ],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "global"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2022"
+              ],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "global"
+              ]
+            }
+          }
+        },
+        {
+          "host": "other",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2022"
+              ],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "global"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2022"
+              ],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "global"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2022"
+              ],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "global"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-first-match-wins",
+      "title": "First obtained value wins across Host blocks",
+      "tags": [
+        "host",
+        "first-value"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User first\nHost alpha\n  User second\n  Port 2201\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2201"
+              ],
+              "user": [
+                "first"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2201"
+              ],
+              "user": [
+                "first"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2201"
+              ],
+              "user": [
+                "first"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-star-catchall-last",
+      "title": "Host * catch-all fills in unset options",
+      "tags": [
+        "host",
+        "first-value"
+      ],
+      "asserts": [
+        "port",
+        "serveraliveinterval",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User specific\nHost *\n  User catchall\n  Port 2022\n  ServerAliveInterval 5\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2022"
+              ],
+              "serveraliveinterval": [
+                "5"
+              ],
+              "user": [
+                "specific"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2022"
+              ],
+              "serveraliveinterval": [
+                "5"
+              ],
+              "user": [
+                "specific"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2022"
+              ],
+              "serveraliveinterval": [
+                "5"
+              ],
+              "user": [
+                "specific"
+              ]
+            }
+          }
+        },
+        {
+          "host": "other",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2022"
+              ],
+              "serveraliveinterval": [
+                "5"
+              ],
+              "user": [
+                "catchall"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2022"
+              ],
+              "serveraliveinterval": [
+                "5"
+              ],
+              "user": [
+                "catchall"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2022"
+              ],
+              "serveraliveinterval": [
+                "5"
+              ],
+              "user": [
+                "catchall"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-star-first-wins",
+      "title": "Host * placed first wins over a later specific Host",
+      "tags": [
+        "host",
+        "first-value"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host *\n  User firststar\n  Port 2000\nHost alpha\n  User later\n  Port 2222\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2000"
+              ],
+              "user": [
+                "firststar"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2000"
+              ],
+              "user": [
+                "firststar"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2000"
+              ],
+              "user": [
+                "firststar"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-specific-partial-wildcard",
+      "title": "Specific Host sets one option, wildcard supplies the rest",
+      "tags": [
+        "host",
+        "first-value"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  Port 2222\nHost *\n  Port 2223\n  User generic\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "generic"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "generic"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "generic"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-same-block-duplicate",
+      "title": "Within one block the first duplicate option wins",
+      "tags": [
+        "host",
+        "first-value"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User one\n  User two\n  Port 2201\n  Port 2202\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2201"
+              ],
+              "user": [
+                "one"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2201"
+              ],
+              "user": [
+                "one"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2201"
+              ],
+              "user": [
+                "one"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-empty-wildcard",
+      "title": "Bare Host * matches every queried host",
+      "tags": [
+        "host",
+        "wildcard"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host *\n  User all\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "all"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "all"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "all"
+              ]
+            }
+          }
+        },
+        {
+          "host": "anything.example",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "all"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "all"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "all"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-fqdn-wildcard",
+      "title": "Wildcard *.internal.corp does not match deeper subdomains",
+      "tags": [
+        "host",
+        "wildcard"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host *.internal.corp\n  User corp\n"
+      },
+      "queries": [
+        {
+          "host": "db.internal.corp",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "corp"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "corp"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "corp"
+              ]
+            }
+          }
+        },
+        {
+          "host": "db.internal.corp.example",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-ip-patterns",
+      "title": "IP-address wildcard patterns",
+      "tags": [
+        "host",
+        "wildcard"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host 192.168.*\n  User lan\nHost 10.0.0.?\n  User tiny\n"
+      },
+      "queries": [
+        {
+          "host": "192.168.1.5",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "lan"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "lan"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "lan"
+              ]
+            }
+          }
+        },
+        {
+          "host": "10.0.0.7",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "tiny"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "tiny"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "tiny"
+              ]
+            }
+          }
+        },
+        {
+          "host": "10.0.0.70",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-negation-with-specific-exception",
+      "title": "Negation exception with separate specific block",
+      "tags": [
+        "host",
+        "negation"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host * !bastion.example.com\n  User regular\nHost bastion.example.com\n  User bastion\n"
+      },
+      "queries": [
+        {
+          "host": "bastion.example.com",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "bastion"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "bastion"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "bastion"
+              ]
+            }
+          }
+        },
+        {
+          "host": "web.example.com",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "regular"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "regular"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "regular"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-tabs-and-spaces",
+      "title": "Tabs and repeated whitespace separate Host and options",
+      "tags": [
+        "host",
+        "whitespace"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host\talpha\tbeta\n\tUser\talice\n  Port\t\t2222\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        },
+        {
+          "host": "beta",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-comma-literal",
+      "title": "Commas are literal characters in Host patterns (not list separators)",
+      "tags": [
+        "host"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha,beta\n  User comma\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-single-char-question",
+      "title": "A lone ? matches a single-character host only",
+      "tags": [
+        "host",
+        "wildcard"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host ?\n  User single\n"
+      },
+      "queries": [
+        {
+          "host": "a",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "single"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "single"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "single"
+              ]
+            }
+          }
+        },
+        {
+          "host": "ab",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-co-uk-style",
+      "title": "Classic *.co.uk wildcard does not match other TLDs",
+      "tags": [
+        "host",
+        "wildcard"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host *.co.uk\n  User uk\n"
+      },
+      "queries": [
+        {
+          "host": "foo.co.uk",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "uk"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "uk"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "uk"
+              ]
+            }
+          }
+        },
+        {
+          "host": "foo.org",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list-identityfile-accumulate",
+      "title": "IdentityFile accumulates across lines",
+      "tags": [
+        "list",
+        "identityfile"
+      ],
+      "asserts": [
+        "identityfile"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  IdentityFile ~/.ssh/a\n  IdentityFile ~/.ssh/b\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "identityfile": [
+                "~/.ssh/a",
+                "~/.ssh/b"
+              ]
+            },
+            "9.9p2": {
+              "identityfile": [
+                "~/.ssh/a",
+                "~/.ssh/b"
+              ]
+            },
+            "10.2p1": {
+              "identityfile": [
+                "~/.ssh/a",
+                "~/.ssh/b"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list-identityfile-dedupe",
+      "title": "Repeated IdentityFile entries are deduplicated in order",
+      "tags": [
+        "list",
+        "identityfile"
+      ],
+      "asserts": [
+        "identityfile"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  IdentityFile ~/.ssh/a\n  IdentityFile ~/.ssh/b\n  IdentityFile ~/.ssh/a\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "identityfile": [
+                "~/.ssh/a",
+                "~/.ssh/b"
+              ]
+            },
+            "9.9p2": {
+              "identityfile": [
+                "~/.ssh/a",
+                "~/.ssh/b"
+              ]
+            },
+            "10.2p1": {
+              "identityfile": [
+                "~/.ssh/a",
+                "~/.ssh/b"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list-identityfile-quoted-space",
+      "title": "Quoted IdentityFile path with a space",
+      "tags": [
+        "list",
+        "identityfile",
+        "quoting"
+      ],
+      "asserts": [
+        "identityfile"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  IdentityFile \"/tmp/keys/my key\"\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "identityfile": [
+                "/tmp/keys/my key"
+              ]
+            },
+            "9.9p2": {
+              "identityfile": [
+                "/tmp/keys/my key"
+              ]
+            },
+            "10.2p1": {
+              "identityfile": [
+                "/tmp/keys/my key"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list-identityfile-none",
+      "title": "IdentityFile none disables default identity files",
+      "tags": [
+        "list",
+        "identityfile"
+      ],
+      "asserts": [
+        "identityfile"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  IdentityFile none\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "identityfile": [
+                "none"
+              ]
+            },
+            "9.9p2": {
+              "identityfile": [
+                "none"
+              ]
+            },
+            "10.2p1": {
+              "identityfile": [
+                "none"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list-identityfile-across-blocks",
+      "title": "IdentityFile accumulates across matching Host blocks",
+      "tags": [
+        "list",
+        "identityfile"
+      ],
+      "asserts": [
+        "identityfile"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  IdentityFile ~/.ssh/a\nHost *\n  IdentityFile ~/.ssh/b\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "identityfile": [
+                "~/.ssh/a",
+                "~/.ssh/b"
+              ]
+            },
+            "9.9p2": {
+              "identityfile": [
+                "~/.ssh/a",
+                "~/.ssh/b"
+              ]
+            },
+            "10.2p1": {
+              "identityfile": [
+                "~/.ssh/a",
+                "~/.ssh/b"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list-localforward-accumulate",
+      "title": "LocalForward accumulates across lines",
+      "tags": [
+        "list",
+        "localforward"
+      ],
+      "asserts": [
+        "localforward"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  LocalForward 8080 localhost:80\n  LocalForward 8081 localhost:81\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "localforward": [
+                "8080 [localhost]:80",
+                "8081 [localhost]:81"
+              ]
+            },
+            "9.9p2": {
+              "localforward": [
+                "8080 [localhost]:80",
+                "8081 [localhost]:81"
+              ]
+            },
+            "10.2p1": {
+              "localforward": [
+                "8080 [localhost]:80",
+                "8081 [localhost]:81"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list-localforward-binds",
+      "title": "LocalForward explicit bind addresses are normalized",
+      "tags": [
+        "list",
+        "localforward"
+      ],
+      "asserts": [
+        "localforward"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  LocalForward 127.0.0.1:8080 localhost:80\n  LocalForward [::1]:9090 db.internal:5432\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "localforward": [
+                "[127.0.0.1]:8080 [localhost]:80",
+                "[::1]:9090 [db.internal]:5432"
+              ]
+            },
+            "9.9p2": {
+              "localforward": [
+                "[127.0.0.1]:8080 [localhost]:80",
+                "[::1]:9090 [db.internal]:5432"
+              ]
+            },
+            "10.2p1": {
+              "localforward": [
+                "[127.0.0.1]:8080 [localhost]:80",
+                "[::1]:9090 [db.internal]:5432"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list-remoteforward-accumulate",
+      "title": "RemoteForward accumulates across lines",
+      "tags": [
+        "list",
+        "remoteforward"
+      ],
+      "asserts": [
+        "remoteforward"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  RemoteForward 9000 localhost:9001\n  RemoteForward 9002 localhost:9003\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "remoteforward": [
+                "9000 [localhost]:9001",
+                "9002 [localhost]:9003"
+              ]
+            },
+            "9.9p2": {
+              "remoteforward": [
+                "9000 [localhost]:9001",
+                "9002 [localhost]:9003"
+              ]
+            },
+            "10.2p1": {
+              "remoteforward": [
+                "9000 [localhost]:9001",
+                "9002 [localhost]:9003"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list-sendenv-accumulate",
+      "title": "SendEnv accumulates and splits multiple names",
+      "tags": [
+        "list",
+        "sendenv"
+      ],
+      "asserts": [
+        "sendenv"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  SendEnv FOO\n  SendEnv BAR BAZ\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "sendenv": [
+                "FOO",
+                "BAR",
+                "BAZ"
+              ]
+            },
+            "9.9p2": {
+              "sendenv": [
+                "FOO",
+                "BAR",
+                "BAZ"
+              ]
+            },
+            "10.2p1": {
+              "sendenv": [
+                "FOO",
+                "BAR",
+                "BAZ"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list-sendenv-across-blocks",
+      "title": "SendEnv accumulates across matching blocks",
+      "tags": [
+        "list",
+        "sendenv"
+      ],
+      "asserts": [
+        "sendenv"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  SendEnv A\nHost *\n  SendEnv B\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "sendenv": [
+                "A",
+                "B"
+              ]
+            },
+            "9.9p2": {
+              "sendenv": [
+                "A",
+                "B"
+              ]
+            },
+            "10.2p1": {
+              "sendenv": [
+                "A",
+                "B"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list-proxyjump-first-wins",
+      "title": "ProxyJump is first-value-wins, not accumulated",
+      "tags": [
+        "list",
+        "proxyjump",
+        "first-value"
+      ],
+      "asserts": [
+        "proxyjump"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  ProxyJump j1\n  ProxyJump j2\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "proxyjump": [
+                "j1"
+              ]
+            },
+            "9.9p2": {
+              "proxyjump": [
+                "j1"
+              ]
+            },
+            "10.2p1": {
+              "proxyjump": [
+                "j1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list-proxyjump-multi",
+      "title": "ProxyJump comma-separated chain is preserved",
+      "tags": [
+        "list",
+        "proxyjump"
+      ],
+      "asserts": [
+        "proxyjump"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  ProxyJump jump1,jump2\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "proxyjump": [
+                "jump1,jump2"
+              ]
+            },
+            "9.9p2": {
+              "proxyjump": [
+                "jump1,jump2"
+              ]
+            },
+            "10.2p1": {
+              "proxyjump": [
+                "jump1,jump2"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list-proxyjump-none",
+      "title": "ProxyJump none means no jump host",
+      "tags": [
+        "list",
+        "proxyjump"
+      ],
+      "asserts": [
+        "proxyjump"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  ProxyJump none\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "proxyjump": []
+            },
+            "9.9p2": {
+              "proxyjump": []
+            },
+            "10.2p1": {
+              "proxyjump": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list-certificatefile-accumulate",
+      "title": "CertificateFile accumulates across lines",
+      "tags": [
+        "list",
+        "certificatefile"
+      ],
+      "asserts": [
+        "certificatefile"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  CertificateFile ~/.ssh/c1-cert.pub\n  CertificateFile ~/.ssh/c2-cert.pub\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "certificatefile": [
+                "~/.ssh/c1-cert.pub",
+                "~/.ssh/c2-cert.pub"
+              ]
+            },
+            "9.9p2": {
+              "certificatefile": [
+                "~/.ssh/c1-cert.pub",
+                "~/.ssh/c2-cert.pub"
+              ]
+            },
+            "10.2p1": {
+              "certificatefile": [
+                "~/.ssh/c1-cert.pub",
+                "~/.ssh/c2-cert.pub"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list-serveralive-first-wins",
+      "title": "ServerAliveInterval first value wins over later blocks",
+      "tags": [
+        "list",
+        "first-value"
+      ],
+      "asserts": [
+        "serveraliveinterval"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  ServerAliveInterval 10\n  ServerAliveInterval 20\nHost *\n  ServerAliveInterval 30\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "serveraliveinterval": [
+                "10"
+              ]
+            },
+            "9.9p2": {
+              "serveraliveinterval": [
+                "10"
+              ]
+            },
+            "10.2p1": {
+              "serveraliveinterval": [
+                "10"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list-mixed-first-and-accumulated",
+      "title": "First-value and accumulating options coexist",
+      "tags": [
+        "list",
+        "first-value",
+        "identityfile"
+      ],
+      "asserts": [
+        "identityfile",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User a\n  IdentityFile ~/.ssh/k1\nHost *\n  User b\n  IdentityFile ~/.ssh/k2\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "identityfile": [
+                "~/.ssh/k1",
+                "~/.ssh/k2"
+              ],
+              "user": [
+                "a"
+              ]
+            },
+            "9.9p2": {
+              "identityfile": [
+                "~/.ssh/k1",
+                "~/.ssh/k2"
+              ],
+              "user": [
+                "a"
+              ]
+            },
+            "10.2p1": {
+              "identityfile": [
+                "~/.ssh/k1",
+                "~/.ssh/k2"
+              ],
+              "user": [
+                "a"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "include-relative-glob-sorted",
+      "title": "Relative Include glob sorted lexicographically; first value wins",
+      "tags": [
+        "include",
+        "include-relative"
+      ],
+      "asserts": [
+        "port",
+        "serveraliveinterval",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Include conf.d/*.conf\nHost alpha\n  User main\n",
+        "home/.ssh/conf.d/10-first.conf": "Host alpha\n  User included\n  Port 2201\n",
+        "home/.ssh/conf.d/20-second.conf": "Host alpha\n  Port 2299\n  ServerAliveInterval 15\nHost *\n  Compression yes\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2201"
+              ],
+              "serveraliveinterval": [
+                "15"
+              ],
+              "user": [
+                "included"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2201"
+              ],
+              "serveraliveinterval": [
+                "15"
+              ],
+              "user": [
+                "included"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2201"
+              ],
+              "serveraliveinterval": [
+                "15"
+              ],
+              "user": [
+                "included"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "include-relative-single",
+      "title": "Relative Include of a single file under ~/.ssh",
+      "tags": [
+        "include",
+        "include-relative"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Include conf.d/extra.conf\nHost alpha\n  Port 2299\n",
+        "home/.ssh/conf.d/extra.conf": "Host alpha\n  User included\n  Port 2201\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2201"
+              ],
+              "user": [
+                "included"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2201"
+              ],
+              "user": [
+                "included"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2201"
+              ],
+              "user": [
+                "included"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "include-tilde-glob",
+      "title": "Include with ~ and glob",
+      "tags": [
+        "include",
+        "include-tilde"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Include ~/.ssh/conf.d/*.conf\nHost alpha\n  User main\n",
+        "home/.ssh/conf.d/10.conf": "Host alpha\n  User tildeuser\n  Port 2255\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2255"
+              ],
+              "user": [
+                "tildeuser"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2255"
+              ],
+              "user": [
+                "tildeuser"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2255"
+              ],
+              "user": [
+                "tildeuser"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "include-absolute-path",
+      "title": "Include with an absolute path",
+      "tags": [
+        "include",
+        "include-absolute"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Include {root}/abs/extra.conf\nHost alpha\n  User main\n",
+        "abs/extra.conf": "Host alpha\n  User absuser\n  Port 2266\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2266"
+              ],
+              "user": [
+                "absuser"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2266"
+              ],
+              "user": [
+                "absuser"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2266"
+              ],
+              "user": [
+                "absuser"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "include-multiple-patterns",
+      "title": "Include accepts multiple patterns on one line",
+      "tags": [
+        "include",
+        "include-relative"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Include conf.d/a.conf conf.d/b.conf\n",
+        "home/.ssh/conf.d/a.conf": "Host alpha\n  User froma\n",
+        "home/.ssh/conf.d/b.conf": "Host alpha\n  Port 2277\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2277"
+              ],
+              "user": [
+                "froma"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2277"
+              ],
+              "user": [
+                "froma"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2277"
+              ],
+              "user": [
+                "froma"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "include-missing-glob",
+      "title": "Missing Include glob is silently ignored",
+      "tags": [
+        "include",
+        "include-relative"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Include conf.d/none-*.conf\nHost alpha\n  User alice\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "include-missing-explicit",
+      "title": "Missing explicit Include target is silently ignored",
+      "tags": [
+        "include",
+        "include-relative"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Include conf.d/nope.conf\nHost alpha\n  User alice\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "include-inside-host",
+      "title": "Include inside a Host block restores the outer Host context",
+      "tags": [
+        "include"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User alice\n  Include inc.conf\n  Port 2288\n",
+        "home/.ssh/inc.conf": "Host beta\n  User bob\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2288"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2288"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2288"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        },
+        {
+          "host": "beta",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "22"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "22"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "22"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "include-inside-host-with-star",
+      "title": "Included Host * applies globally and outer options continue",
+      "tags": [
+        "include"
+      ],
+      "asserts": [
+        "compression",
+        "serveraliveinterval",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  Include inc.conf\n  ServerAliveInterval 33\n",
+        "home/.ssh/inc.conf": "Host alpha\n  User alice\nHost *\n  Compression yes\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "compression": [
+                "yes"
+              ],
+              "serveraliveinterval": [
+                "33"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "compression": [
+                "UNKNOWN"
+              ],
+              "serveraliveinterval": [
+                "33"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "compression": [
+                "yes"
+              ],
+              "serveraliveinterval": [
+                "33"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        },
+        {
+          "host": "beta",
+          "expected": {
+            "9.6p1": {
+              "compression": [
+                "no"
+              ],
+              "serveraliveinterval": [
+                "0"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "compression": [
+                "no"
+              ],
+              "serveraliveinterval": [
+                "0"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "compression": [
+                "no"
+              ],
+              "serveraliveinterval": [
+                "0"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "include-inside-match-all",
+      "title": "Include inside a Match all block is processed",
+      "tags": [
+        "include",
+        "include-match",
+        "match-all"
+      ],
+      "asserts": [
+        "compression",
+        "port",
+        "serveraliveinterval",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User alice\nMatch all\n  Include inc/*.conf\n",
+        "home/.ssh/inc/10.conf": "Host alpha\n  Port 2244\n  ServerAliveInterval 44\nHost *\n  Compression yes\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "compression": [
+                "yes"
+              ],
+              "port": [
+                "2244"
+              ],
+              "serveraliveinterval": [
+                "44"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "compression": [
+                "UNKNOWN"
+              ],
+              "port": [
+                "2244"
+              ],
+              "serveraliveinterval": [
+                "44"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "compression": [
+                "yes"
+              ],
+              "port": [
+                "2244"
+              ],
+              "serveraliveinterval": [
+                "44"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "include-nested",
+      "title": "Nested Include files",
+      "tags": [
+        "include"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Include a.conf\n",
+        "home/.ssh/a.conf": "Include b.conf\nHost alpha\n  Port 2201\n",
+        "home/.ssh/b.conf": "Host alpha\n  User deep\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2201"
+              ],
+              "user": [
+                "deep"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2201"
+              ],
+              "user": [
+                "deep"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2201"
+              ],
+              "user": [
+                "deep"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "include-order-before-host",
+      "title": "Options in Include appear before following lines",
+      "tags": [
+        "include",
+        "first-value"
+      ],
+      "asserts": [
+        "port"
+      ],
+      "files": {
+        "home/.ssh/config": "Include inc.conf\nHost alpha\n  Port 2222\n",
+        "home/.ssh/inc.conf": "Host alpha\n  Port 2201\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2201"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2201"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2201"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "include-main-before-include",
+      "title": "Main config value before Include wins",
+      "tags": [
+        "include",
+        "first-value"
+      ],
+      "asserts": [
+        "port",
+        "serveraliveinterval"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  Port 2222\n  Include inc.conf\n",
+        "home/.ssh/inc.conf": "Host alpha\n  Port 2201\n  ServerAliveInterval 12\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2222"
+              ],
+              "serveraliveinterval": [
+                "12"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2222"
+              ],
+              "serveraliveinterval": [
+                "12"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2222"
+              ],
+              "serveraliveinterval": [
+                "12"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "include-match-final",
+      "title": "Include file contributes a Match final all block",
+      "tags": [
+        "include",
+        "match-final-all"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User alice\nInclude inc.conf\n",
+        "home/.ssh/inc.conf": "Match final all\n  Port 2299\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2299"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2299"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2299"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "include-in-false-match",
+      "title": "Include inside a non-matching Match block is not read",
+      "tags": [
+        "include",
+        "include-match",
+        "match-host"
+      ],
+      "asserts": [
+        "port"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User alice\nMatch host other\n  Include inc.conf\n",
+        "home/.ssh/inc.conf": "Host alpha\n  Port 2299\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "22"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "22"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "22"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "include-keyword-case",
+      "title": "Include keyword is case-insensitive",
+      "tags": [
+        "include",
+        "case"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "iNcLuDe conf.d/extra.conf\nHost alpha\n  Port 2222\n",
+        "home/.ssh/conf.d/extra.conf": "Host alpha\n  User included\n  Port 2201\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2201"
+              ],
+              "user": [
+                "included"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2201"
+              ],
+              "user": [
+                "included"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2201"
+              ],
+              "user": [
+                "included"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "include-quoted-space-path",
+      "title": "Include path with spaces quoted",
+      "tags": [
+        "include",
+        "quoting"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Include \"conf.d/with space.conf\"\nHost alpha\n  Port 2299\n",
+        "home/.ssh/conf.d/with space.conf": "Host alpha\n  User spaced\n  Port 2201\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2201"
+              ],
+              "user": [
+                "spaced"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2201"
+              ],
+              "user": [
+                "spaced"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2201"
+              ],
+              "user": [
+                "spaced"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "include-excludes-included-host-other-query",
+      "title": "Included file Host block only matches its own host",
+      "tags": [
+        "include"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Include inc.conf\nHost alpha\n  User main\n",
+        "home/.ssh/inc.conf": "Host beta\n  User betauser\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "main"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "main"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "main"
+              ]
+            }
+          }
+        },
+        {
+          "host": "beta",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "betauser"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "betauser"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "betauser"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-all-basic",
+      "title": "Match all applies after a Host block",
+      "tags": [
+        "match",
+        "match-all"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User alice\nMatch all\n  Port 2299\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2299"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2299"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2299"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-all-first",
+      "title": "Match all placed before a Host block wins first value",
+      "tags": [
+        "match",
+        "match-all",
+        "first-value"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Match all\n  User everyone\nHost alpha\n  User alice\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "everyone"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "everyone"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "everyone"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-host-basic",
+      "title": "Match host matches only the named host",
+      "tags": [
+        "match",
+        "match-host"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Match host alpha\n  User matched\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "matched"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "matched"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "matched"
+              ]
+            }
+          }
+        },
+        {
+          "host": "beta",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-host-wildcard",
+      "title": "Match host supports wildcards",
+      "tags": [
+        "match",
+        "match-host",
+        "wildcard"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Match host *.example.com\n  User ex\n"
+      },
+      "queries": [
+        {
+          "host": "web.example.com",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ex"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ex"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ex"
+              ]
+            }
+          }
+        },
+        {
+          "host": "web.test",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-host-negation",
+      "title": "Match host supports negation",
+      "tags": [
+        "match",
+        "match-host",
+        "negation"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Match host !alpha\n  User notalpha\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        },
+        {
+          "host": "beta",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-host-comma-list",
+      "title": "Match host accepts a comma-separated pattern list",
+      "tags": [
+        "match",
+        "match-host"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Match host alpha,beta\n  User pair\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "pair"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "pair"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "pair"
+              ]
+            }
+          }
+        },
+        {
+          "host": "beta",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "pair"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "pair"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "pair"
+              ]
+            }
+          }
+        },
+        {
+          "host": "gamma",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-host-uses-hostname",
+      "title": "Match host tests the resolved HostName, not the original alias",
+      "tags": [
+        "match",
+        "match-host",
+        "match-originalhost"
+      ],
+      "asserts": [
+        "compression",
+        "port",
+        "serveraliveinterval"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  HostName real.example.net\nMatch host real.example.net\n  Port 2201\nMatch host alpha\n  Compression yes\nMatch originalhost alpha\n  ServerAliveInterval 55\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "compression": [
+                "no"
+              ],
+              "port": [
+                "2201"
+              ],
+              "serveraliveinterval": [
+                "55"
+              ]
+            },
+            "9.9p2": {
+              "compression": [
+                "no"
+              ],
+              "port": [
+                "2201"
+              ],
+              "serveraliveinterval": [
+                "55"
+              ]
+            },
+            "10.2p1": {
+              "compression": [
+                "no"
+              ],
+              "port": [
+                "2201"
+              ],
+              "serveraliveinterval": [
+                "55"
+              ]
+            }
+          }
+        },
+        {
+          "host": "beta",
+          "expected": {
+            "9.6p1": {
+              "compression": [
+                "no"
+              ],
+              "port": [
+                "22"
+              ],
+              "serveraliveinterval": [
+                "0"
+              ]
+            },
+            "9.9p2": {
+              "compression": [
+                "no"
+              ],
+              "port": [
+                "22"
+              ],
+              "serveraliveinterval": [
+                "0"
+              ]
+            },
+            "10.2p1": {
+              "compression": [
+                "no"
+              ],
+              "port": [
+                "22"
+              ],
+              "serveraliveinterval": [
+                "0"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-originalhost",
+      "title": "Match originalhost matches the alias from the command line",
+      "tags": [
+        "match",
+        "match-originalhost"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  HostName real.example.net\nMatch originalhost alpha\n  User orig\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "orig"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "orig"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "orig"
+              ]
+            }
+          }
+        },
+        {
+          "host": "beta",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-user-configured",
+      "title": "Match user tests the effective user",
+      "tags": [
+        "match",
+        "match-user"
+      ],
+      "asserts": [
+        "port"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User alice\nMatch user alice\n  Port 2222\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2222"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2222"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2222"
+              ]
+            }
+          }
+        },
+        {
+          "host": "beta",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "22"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "22"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "22"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-user-default-local",
+      "title": "Match user falls back to the local username when unset",
+      "tags": [
+        "match",
+        "match-user"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Match user ubuntu\n  User matchedlocal\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "matchedlocal"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "matchedlocal"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "matchedlocal"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-localuser",
+      "title": "Match localuser tests the local username",
+      "tags": [
+        "match",
+        "match-localuser"
+      ],
+      "asserts": [
+        "port"
+      ],
+      "files": {
+        "home/.ssh/config": "Match localuser ubuntu\n  Port 2233\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2233"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2233"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2233"
+              ]
+            }
+          }
+        },
+        {
+          "host": "beta",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2233"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2233"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2233"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-final-basic",
+      "title": "Match final all applies in the final pass",
+      "tags": [
+        "match",
+        "match-final",
+        "match-final-all"
+      ],
+      "asserts": [
+        "port"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User alice\nMatch final all\n  Port 2299\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2299"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2299"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2299"
+              ]
+            }
+          }
+        },
+        {
+          "host": "other",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2299"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2299"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2299"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-final-first-value",
+      "title": "Match final does not override values set in the first pass",
+      "tags": [
+        "match",
+        "match-final",
+        "match-final-all",
+        "first-value"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host beta\n  User bob\nMatch final all\n  User finaluser\n  Port 2299\n"
+      },
+      "queries": [
+        {
+          "host": "beta",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2299"
+              ],
+              "user": [
+                "bob"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2299"
+              ],
+              "user": [
+                "bob"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2299"
+              ],
+              "user": [
+                "bob"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-final-before-host",
+      "title": "Match final block before Host block: final sets unset options only",
+      "tags": [
+        "match",
+        "match-final",
+        "match-final-all",
+        "first-value"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Match final all\n  User globalfinal\n  Port 2299\nHost alpha\n  User alice\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2299"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2299"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2299"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-final-alone",
+      "title": "Top-level Match final all sets values in final pass",
+      "tags": [
+        "match",
+        "match-final",
+        "match-final-all"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Match final all\n  User finaluser\n"
+      },
+      "queries": [
+        {
+          "host": "beta",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "finaluser"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "finaluser"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "finaluser"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-final-with-host-match",
+      "title": "Match final combines with ordinary Match blocks",
+      "tags": [
+        "match",
+        "match-final",
+        "match-final-all",
+        "match-host"
+      ],
+      "asserts": [
+        "port",
+        "serveraliveinterval"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User alice\nMatch host alpha\n  Port 2201\nMatch final all\n  ServerAliveInterval 44\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2201"
+              ],
+              "serveraliveinterval": [
+                "44"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2201"
+              ],
+              "serveraliveinterval": [
+                "44"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2201"
+              ],
+              "serveraliveinterval": [
+                "44"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-canonical-skipped",
+      "title": "Match canonical is skipped without canonicalization",
+      "tags": [
+        "match",
+        "match-canonical"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Match canonical\n  User canonicaluser\n  Port 2288\nHost alpha\n  User alice\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "22"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "22"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "22"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-canonical-all-skipped",
+      "title": "Match canonical all is skipped without canonicalization",
+      "tags": [
+        "match",
+        "match-canonical",
+        "match-all"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Match canonical all\n  User canonfinal\n  Port 2288\nHost alpha\n  Port 2222\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-canonical-final-all-error",
+      "title": "Match canonical final all is rejected by OpenSSH",
+      "tags": [
+        "match",
+        "match-canonical",
+        "match-final-all",
+        "error-parity"
+      ],
+      "expect_exit": 255,
+      "asserts": [],
+      "files": {
+        "home/.ssh/config": "Match canonical final all\n  User canonfinal\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {}
+        }
+      ]
+    },
+    {
+      "id": "match-exec-true",
+      "title": "Match exec /bin/true applies",
+      "tags": [
+        "match",
+        "match-exec"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Match exec /bin/true\n  User trueuser\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "trueuser"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "trueuser"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "trueuser"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-exec-false",
+      "title": "Match exec /bin/false does not apply",
+      "tags": [
+        "match",
+        "match-exec"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Match exec /bin/false\n  User falseuser\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-exec-quoted",
+      "title": "Quoted Match exec command",
+      "tags": [
+        "match",
+        "match-exec",
+        "quoting"
+      ],
+      "asserts": [
+        "port"
+      ],
+      "files": {
+        "home/.ssh/config": "Match exec \"/bin/true\"\n  Port 2255\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2255"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2255"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2255"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-exec-combined",
+      "title": "Match exec combined with another criterion",
+      "tags": [
+        "match",
+        "match-exec",
+        "match-host"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Match host alpha exec /bin/true\n  User both\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "both"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "both"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "both"
+              ]
+            }
+          }
+        },
+        {
+          "host": "beta",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-multiple-criteria",
+      "title": "Multiple Match criteria are ANDed",
+      "tags": [
+        "match",
+        "match-host",
+        "match-user"
+      ],
+      "asserts": [
+        "port",
+        "serveraliveinterval"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User alice\nMatch host alpha user alice\n  Port 2260\nMatch host alpha user bob\n  ServerAliveInterval 99\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2260"
+              ],
+              "serveraliveinterval": [
+                "0"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2260"
+              ],
+              "serveraliveinterval": [
+                "0"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2260"
+              ],
+              "serveraliveinterval": [
+                "0"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-negated-criterion",
+      "title": "Negated Match criterion",
+      "tags": [
+        "match",
+        "match-host",
+        "negation"
+      ],
+      "asserts": [
+        "port"
+      ],
+      "files": {
+        "home/.ssh/config": "Match host !other\n  Port 2277\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "22"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "22"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "22"
+              ]
+            }
+          }
+        },
+        {
+          "host": "other",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "22"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "22"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "22"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-keyword-case",
+      "title": "Match keywords and criteria are case-insensitive",
+      "tags": [
+        "match",
+        "case",
+        "match-host"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "mAtCh HoSt alpha\n  uSeR matchedcase\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "matchedcase"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "matchedcase"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "matchedcase"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-two-blocks",
+      "title": "Two matching Match blocks both apply",
+      "tags": [
+        "match",
+        "match-host"
+      ],
+      "asserts": [
+        "port",
+        "serveraliveinterval"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User alice\nMatch host alpha\n  Port 2201\nMatch host alpha\n  ServerAliveInterval 33\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2201"
+              ],
+              "serveraliveinterval": [
+                "33"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2201"
+              ],
+              "serveraliveinterval": [
+                "33"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2201"
+              ],
+              "serveraliveinterval": [
+                "33"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-all-combined-error",
+      "title": "Match all combined with another attribute is rejected",
+      "tags": [
+        "match",
+        "match-all",
+        "error-parity"
+      ],
+      "expect_exit": 255,
+      "asserts": [],
+      "files": {
+        "home/.ssh/config": "Match all user alice\n  User bob\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {}
+        }
+      ]
+    },
+    {
+      "id": "match-all-final-order-error",
+      "title": "Match final all combined with another attribute is rejected",
+      "tags": [
+        "match",
+        "match-final-all",
+        "error-parity"
+      ],
+      "expect_exit": 255,
+      "asserts": [],
+      "files": {
+        "home/.ssh/config": "Match final all user alice\n  User bob\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {}
+        }
+      ]
+    },
+    {
+      "id": "match-all-before-final-error",
+      "title": "Match all final is rejected (all must come last)",
+      "tags": [
+        "match",
+        "match-all",
+        "error-parity"
+      ],
+      "expect_exit": 255,
+      "asserts": [],
+      "files": {
+        "home/.ssh/config": "Match all final\n  User bob\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {}
+        }
+      ]
+    },
+    {
+      "id": "match-missing-criterion-error",
+      "title": "Match without criteria is rejected",
+      "tags": [
+        "match",
+        "error-parity"
+      ],
+      "expect_exit": 255,
+      "asserts": [],
+      "files": {
+        "home/.ssh/config": "Match\n  User bob\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {}
+        }
+      ]
+    },
+    {
+      "id": "match-exec-in-include",
+      "title": "Match exec in an included file",
+      "tags": [
+        "match",
+        "match-exec",
+        "include"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User alice\nInclude inc.conf\n",
+        "home/.ssh/inc.conf": "Match exec /bin/true\n  Port 2244\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2244"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2244"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2244"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-host-expanded-hostname",
+      "title": "Match host sees percent-expanded HostName",
+      "tags": [
+        "match",
+        "match-host",
+        "tokens"
+      ],
+      "asserts": [
+        "hostname",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  HostName %h.internal\nMatch host *.internal\n  User matched\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "hostname": [
+                "alpha.internal"
+              ],
+              "user": [
+                "matched"
+              ]
+            },
+            "9.9p2": {
+              "hostname": [
+                "alpha.internal"
+              ],
+              "user": [
+                "matched"
+              ]
+            },
+            "10.2p1": {
+              "hostname": [
+                "alpha.internal"
+              ],
+              "user": [
+                "matched"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "syntax-inline-comments",
+      "title": "Inline comments after Host and option values",
+      "tags": [
+        "quoting",
+        "comments"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha # host comment\n  User alice # trailing comment\n  Port 2222 # port\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "syntax-full-line-comments",
+      "title": "Full-line comments and blank lines are ignored",
+      "tags": [
+        "comments"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "# leading comment\n\nHost alpha\n  # indented comment\n  User alice\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "syntax-quoted-value-space",
+      "title": "Double-quoted value containing a space",
+      "tags": [
+        "quoting"
+      ],
+      "asserts": [
+        "identityfile",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  IdentityFile \"/tmp/keys/my key\"\n  User \"alice smith\"\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "identityfile": [
+                "/tmp/keys/my key"
+              ],
+              "user": [
+                "alice smith"
+              ]
+            },
+            "9.9p2": {
+              "identityfile": [
+                "/tmp/keys/my key"
+              ],
+              "user": [
+                "alice smith"
+              ]
+            },
+            "10.2p1": {
+              "identityfile": [
+                "/tmp/keys/my key"
+              ],
+              "user": [
+                "alice smith"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "syntax-equals-no-spaces",
+      "title": "Keyword=value syntax without spaces",
+      "tags": [
+        "quoting",
+        "whitespace"
+      ],
+      "asserts": [
+        "hostname",
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User=alice\n  Port=2222\n  HostName=host.example\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "hostname": [
+                "host.example"
+              ],
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "hostname": [
+                "host.example"
+              ],
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "hostname": [
+                "host.example"
+              ],
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "syntax-equals-with-spaces",
+      "title": "Keyword = value syntax with spaces",
+      "tags": [
+        "quoting",
+        "whitespace"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User = alice\n  Port = 2222\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "syntax-extra-whitespace",
+      "title": "Repeated spaces and tabs around options",
+      "tags": [
+        "whitespace"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host   alpha\n\tUser\t\talice\n   Port    2222\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "syntax-single-quotes-literal",
+      "title": "Single quotes are literal in values",
+      "tags": [
+        "quoting"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User 'alice'\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "syntax-line-continuation-error",
+      "title": "Backslash line continuation is not supported",
+      "tags": [
+        "quoting",
+        "continuation",
+        "error-parity"
+      ],
+      "expect_exit": 255,
+      "asserts": [],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  IdentityFile ~/.ssh/key1 \\\n    ~/.ssh/key2\n  SendEnv FOO \\\n    BAR\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {}
+        }
+      ]
+    },
+    {
+      "id": "syntax-crlf",
+      "title": "CRLF line endings are accepted",
+      "tags": [
+        "whitespace"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\r\n  User alice\r\n  Port 2222\r\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "syntax-leading-space-before-keyword",
+      "title": "Leading whitespace before a top-level keyword",
+      "tags": [
+        "whitespace"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "   Host alpha\n  User alice\n   Port 2222\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "syntax-trailing-whitespace",
+      "title": "Trailing whitespace on option values is ignored",
+      "tags": [
+        "whitespace"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User alice   \n  Port 2222\t\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "version-proxyjump-space-after-comma",
+      "title": "Whitespace after a ProxyJump comma is rejected by 9.6/9.9 but accepted by 10.2",
+      "tags": [
+        "quoting",
+        "proxyjump",
+        "version-difference"
+      ],
+      "expect_exit": {
+        "9.6p1": 255,
+        "9.9p2": 255,
+        "10.2p1": 0
+      },
+      "asserts": [
+        "proxyjump"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  ProxyJump jump1, jump2\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "10.2p1": {
+              "proxyjump": [
+                "jump1, jump2"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "syntax-comment-only",
+      "title": "Config with only comments leaves all defaults",
+      "tags": [
+        "comments",
+        "defaults"
+      ],
+      "asserts": [
+        "canonicalizehostname",
+        "compression",
+        "forwardagent",
+        "hostname",
+        "port",
+        "serveraliveinterval",
+        "stricthostkeychecking",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "# nothing but a comment\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "canonicalizehostname": [
+                "false"
+              ],
+              "compression": [
+                "no"
+              ],
+              "forwardagent": [
+                "no"
+              ],
+              "hostname": [
+                "alpha"
+              ],
+              "port": [
+                "22"
+              ],
+              "serveraliveinterval": [
+                "0"
+              ],
+              "stricthostkeychecking": [
+                "ask"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "canonicalizehostname": [
+                "false"
+              ],
+              "compression": [
+                "no"
+              ],
+              "forwardagent": [
+                "no"
+              ],
+              "hostname": [
+                "alpha"
+              ],
+              "port": [
+                "22"
+              ],
+              "serveraliveinterval": [
+                "0"
+              ],
+              "stricthostkeychecking": [
+                "ask"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "canonicalizehostname": [
+                "false"
+              ],
+              "compression": [
+                "no"
+              ],
+              "forwardagent": [
+                "no"
+              ],
+              "hostname": [
+                "alpha"
+              ],
+              "port": [
+                "22"
+              ],
+              "serveraliveinterval": [
+                "0"
+              ],
+              "stricthostkeychecking": [
+                "ask"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "unknown-option-rejected",
+      "title": "Unknown option without IgnoreUnknown is rejected",
+      "tags": [
+        "unknown",
+        "error-parity"
+      ],
+      "expect_exit": 255,
+      "asserts": [],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  UnknownOption foo\n  User alice\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {}
+        }
+      ]
+    },
+    {
+      "id": "unknown-option-ignoreunknown",
+      "title": "IgnoreUnknown before an unknown option inside a Host block",
+      "tags": [
+        "unknown",
+        "ignoreunknown"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  IgnoreUnknown UnknownOption\n  UnknownOption foo\n  User alice\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "unknown-option-ignoreunknown-multiple",
+      "title": "IgnoreUnknown accepts a comma-separated list",
+      "tags": [
+        "unknown",
+        "ignoreunknown"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  IgnoreUnknown Foo,Bar\n  Foo x\n  Bar y\n  User alice\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "unknown-option-ignoreunknown-global",
+      "title": "Global IgnoreUnknown allows global unknown options",
+      "tags": [
+        "unknown",
+        "ignoreunknown",
+        "global"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "IgnoreUnknown Foo\nFoo bar\nHost alpha\n  User alice\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "unknown-option-typo-known",
+      "title": "Misspelled known option is rejected",
+      "tags": [
+        "unknown",
+        "error-parity"
+      ],
+      "expect_exit": 255,
+      "asserts": [],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  Usre alice\n  Port 2222\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {}
+        }
+      ]
+    },
+    {
+      "id": "unknown-option-ignoreunknown-invalid-port",
+      "title": "IgnoreUnknown does not excuse an invalid Port value",
+      "tags": [
+        "unknown",
+        "ignoreunknown",
+        "error-parity"
+      ],
+      "expect_exit": 255,
+      "asserts": [],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  IgnoreUnknown Port\n  Port notanumber\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {}
+        }
+      ]
+    },
+    {
+      "id": "tokens-hostname-percent-h",
+      "title": "HostName expands %h to the original host",
+      "tags": [
+        "tokens"
+      ],
+      "asserts": [
+        "hostname",
+        "port"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  HostName %h.internal\n  Port 2222\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "hostname": [
+                "alpha.internal"
+              ],
+              "port": [
+                "2222"
+              ]
+            },
+            "9.9p2": {
+              "hostname": [
+                "alpha.internal"
+              ],
+              "port": [
+                "2222"
+              ]
+            },
+            "10.2p1": {
+              "hostname": [
+                "alpha.internal"
+              ],
+              "port": [
+                "2222"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tokens-hostname-percent-n-error",
+      "title": "HostName %n is rejected as an unknown key",
+      "tags": [
+        "tokens",
+        "error-parity"
+      ],
+      "expect_exit": 255,
+      "asserts": [],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  HostName %n.example.org\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {}
+        }
+      ]
+    },
+    {
+      "id": "tokens-identityfile-percent",
+      "title": "IdentityFile expands %h and %r tokens",
+      "tags": [
+        "tokens",
+        "identityfile"
+      ],
+      "asserts": [
+        "identityfile"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User alice\n  IdentityFile ~/.ssh/%h_%r\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "identityfile": [
+                "~/.ssh/%h_%r"
+              ]
+            },
+            "9.9p2": {
+              "identityfile": [
+                "~/.ssh/%h_%r"
+              ]
+            },
+            "10.2p1": {
+              "identityfile": [
+                "~/.ssh/%h_%r"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tokens-proxyjump-percent",
+      "title": "ProxyJump expands %h token",
+      "tags": [
+        "tokens",
+        "proxyjump"
+      ],
+      "asserts": [
+        "proxyjump"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  ProxyJump jump-%h\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "proxyjump": [
+                "jump-%h"
+              ]
+            },
+            "9.9p2": {
+              "proxyjump": [
+                "jump-%h"
+              ]
+            },
+            "10.2p1": {
+              "proxyjump": [
+                "jump-%h"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "canonicalize-no",
+      "title": "Explicit CanonicalizeHostname no",
+      "tags": [
+        "canonical",
+        "defaults"
+      ],
+      "asserts": [
+        "canonicalizehostname"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  CanonicalizeHostname no\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "canonicalizehostname": [
+                "false"
+              ]
+            },
+            "9.9p2": {
+              "canonicalizehostname": [
+                "false"
+              ]
+            },
+            "10.2p1": {
+              "canonicalizehostname": [
+                "false"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "defaults-empty-host-block",
+      "title": "Empty Host block leaves defaults intact",
+      "tags": [
+        "defaults"
+      ],
+      "asserts": [
+        "compression",
+        "forwardagent",
+        "hostname",
+        "identitiesonly",
+        "port",
+        "stricthostkeychecking",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "compression": [
+                "no"
+              ],
+              "forwardagent": [
+                "no"
+              ],
+              "hostname": [
+                "alpha"
+              ],
+              "identitiesonly": [
+                "no"
+              ],
+              "port": [
+                "22"
+              ],
+              "stricthostkeychecking": [
+                "ask"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "compression": [
+                "no"
+              ],
+              "forwardagent": [
+                "no"
+              ],
+              "hostname": [
+                "alpha"
+              ],
+              "identitiesonly": [
+                "no"
+              ],
+              "port": [
+                "22"
+              ],
+              "stricthostkeychecking": [
+                "ask"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "compression": [
+                "no"
+              ],
+              "forwardagent": [
+                "no"
+              ],
+              "hostname": [
+                "alpha"
+              ],
+              "identitiesonly": [
+                "no"
+              ],
+              "port": [
+                "22"
+              ],
+              "stricthostkeychecking": [
+                "ask"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "value-hostkeyalgorithms-explicit",
+      "title": "Explicit HostKeyAlgorithms single algorithm",
+      "tags": [
+        "algorithms"
+      ],
+      "asserts": [
+        "hostkeyalgorithms"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  HostKeyAlgorithms ssh-ed25519\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "hostkeyalgorithms": [
+                "ssh-ed25519"
+              ]
+            },
+            "9.9p2": {
+              "hostkeyalgorithms": [
+                "ssh-ed25519"
+              ]
+            },
+            "10.2p1": {
+              "hostkeyalgorithms": [
+                "ssh-ed25519"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "value-compression-yes",
+      "title": "Boolean option Compression yes",
+      "tags": [
+        "value"
+      ],
+      "asserts": [
+        "compression",
+        "forwardagent",
+        "identitiesonly"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  Compression yes\n  ForwardAgent yes\n  IdentitiesOnly yes\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "compression": [
+                "yes"
+              ],
+              "forwardagent": [
+                "yes"
+              ],
+              "identitiesonly": [
+                "yes"
+              ]
+            },
+            "9.9p2": {
+              "compression": [
+                "UNKNOWN"
+              ],
+              "forwardagent": [
+                "yes"
+              ],
+              "identitiesonly": [
+                "yes"
+              ]
+            },
+            "10.2p1": {
+              "compression": [
+                "yes"
+              ],
+              "forwardagent": [
+                "yes"
+              ],
+              "identitiesonly": [
+                "yes"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "value-requesttty-force",
+      "title": "RequestTTY force value",
+      "tags": [
+        "value"
+      ],
+      "asserts": [
+        "requesttty"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  RequestTTY force\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "requesttty": [
+                "force"
+              ]
+            },
+            "9.9p2": {
+              "requesttty": [
+                "force"
+              ]
+            },
+            "10.2p1": {
+              "requesttty": [
+                "force"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "realistic-work-config",
+      "title": "Typical multi-host config with Include, Match final and wildcard defaults",
+      "tags": [
+        "realistic",
+        "include",
+        "match-final-all",
+        "wildcard"
+      ],
+      "asserts": [
+        "hostname",
+        "identityfile",
+        "proxyjump",
+        "serveraliveinterval",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Include conf.d/*.conf\nHost prod-bastion\n  HostName bastion.example.com\n  User ops\nHost prod-*\n  User deploy\n  IdentityFile ~/.ssh/deploy\n  ProxyJump prod-bastion\nHost *\n  ServerAliveInterval 30\nMatch final all\n  ServerAliveCountMax 5\n",
+        "home/.ssh/conf.d/10-defaults.conf": "Host *\n  Port 2222\n"
+      },
+      "queries": [
+        {
+          "host": "prod-bastion",
+          "expected": {
+            "9.6p1": {
+              "hostname": [
+                "bastion.example.com"
+              ],
+              "identityfile": [
+                "~/.ssh/deploy"
+              ],
+              "proxyjump": [
+                "prod-bastion"
+              ],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "ops"
+              ]
+            },
+            "9.9p2": {
+              "hostname": [
+                "bastion.example.com"
+              ],
+              "identityfile": [
+                "~/.ssh/deploy"
+              ],
+              "proxyjump": [
+                "prod-bastion"
+              ],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "ops"
+              ]
+            },
+            "10.2p1": {
+              "hostname": [
+                "bastion.example.com"
+              ],
+              "identityfile": [
+                "~/.ssh/deploy"
+              ],
+              "proxyjump": [
+                "prod-bastion"
+              ],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "ops"
+              ]
+            }
+          }
+        },
+        {
+          "host": "prod-web-01",
+          "expected": {
+            "9.6p1": {
+              "hostname": [
+                "prod-web-01"
+              ],
+              "identityfile": [
+                "~/.ssh/deploy"
+              ],
+              "proxyjump": [
+                "prod-bastion"
+              ],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "deploy"
+              ]
+            },
+            "9.9p2": {
+              "hostname": [
+                "prod-web-01"
+              ],
+              "identityfile": [
+                "~/.ssh/deploy"
+              ],
+              "proxyjump": [
+                "prod-bastion"
+              ],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "deploy"
+              ]
+            },
+            "10.2p1": {
+              "hostname": [
+                "prod-web-01"
+              ],
+              "identityfile": [
+                "~/.ssh/deploy"
+              ],
+              "proxyjump": [
+                "prod-bastion"
+              ],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "deploy"
+              ]
+            }
+          }
+        },
+        {
+          "host": "other",
+          "expected": {
+            "9.6p1": {
+              "hostname": [
+                "other"
+              ],
+              "identityfile": [
+                "~/.ssh/id_rsa",
+                "~/.ssh/id_ecdsa",
+                "~/.ssh/id_ecdsa_sk",
+                "~/.ssh/id_ed25519",
+                "~/.ssh/id_ed25519_sk",
+                "~/.ssh/id_xmss",
+                "~/.ssh/id_dsa"
+              ],
+              "proxyjump": [],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "hostname": [
+                "other"
+              ],
+              "identityfile": [
+                "~/.ssh/id_rsa",
+                "~/.ssh/id_ecdsa",
+                "~/.ssh/id_ecdsa_sk",
+                "~/.ssh/id_ed25519",
+                "~/.ssh/id_ed25519_sk",
+                "~/.ssh/id_xmss"
+              ],
+              "proxyjump": [],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "hostname": [
+                "other"
+              ],
+              "identityfile": [
+                "~/.ssh/id_rsa",
+                "~/.ssh/id_ecdsa",
+                "~/.ssh/id_ecdsa_sk",
+                "~/.ssh/id_ed25519",
+                "~/.ssh/id_ed25519_sk"
+              ],
+              "proxyjump": [],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "realistic-aliases",
+      "title": "Alias block and wildcard defaults",
+      "tags": [
+        "realistic",
+        "first-value"
+      ],
+      "asserts": [
+        "hostname",
+        "identityfile",
+        "port",
+        "proxyjump",
+        "serveraliveinterval",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host prod prod.example.com\n  HostName 10.0.0.5\n  User deploy\n  IdentityFile ~/.ssh/deploy\n  ProxyJump bastion\nHost bastion\n  HostName bastion.example.com\n  User ops\nHost *\n  ServerAliveInterval 30\n  ServerAliveCountMax 5\n"
+      },
+      "queries": [
+        {
+          "host": "prod",
+          "expected": {
+            "9.6p1": {
+              "hostname": [
+                "10.0.0.5"
+              ],
+              "identityfile": [
+                "~/.ssh/deploy"
+              ],
+              "port": [
+                "22"
+              ],
+              "proxyjump": [
+                "bastion"
+              ],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "deploy"
+              ]
+            },
+            "9.9p2": {
+              "hostname": [
+                "10.0.0.5"
+              ],
+              "identityfile": [
+                "~/.ssh/deploy"
+              ],
+              "port": [
+                "22"
+              ],
+              "proxyjump": [
+                "bastion"
+              ],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "deploy"
+              ]
+            },
+            "10.2p1": {
+              "hostname": [
+                "10.0.0.5"
+              ],
+              "identityfile": [
+                "~/.ssh/deploy"
+              ],
+              "port": [
+                "22"
+              ],
+              "proxyjump": [
+                "bastion"
+              ],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "deploy"
+              ]
+            }
+          }
+        },
+        {
+          "host": "prod.example.com",
+          "expected": {
+            "9.6p1": {
+              "hostname": [
+                "10.0.0.5"
+              ],
+              "identityfile": [
+                "~/.ssh/deploy"
+              ],
+              "port": [
+                "22"
+              ],
+              "proxyjump": [
+                "bastion"
+              ],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "deploy"
+              ]
+            },
+            "9.9p2": {
+              "hostname": [
+                "10.0.0.5"
+              ],
+              "identityfile": [
+                "~/.ssh/deploy"
+              ],
+              "port": [
+                "22"
+              ],
+              "proxyjump": [
+                "bastion"
+              ],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "deploy"
+              ]
+            },
+            "10.2p1": {
+              "hostname": [
+                "10.0.0.5"
+              ],
+              "identityfile": [
+                "~/.ssh/deploy"
+              ],
+              "port": [
+                "22"
+              ],
+              "proxyjump": [
+                "bastion"
+              ],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "deploy"
+              ]
+            }
+          }
+        },
+        {
+          "host": "bastion",
+          "expected": {
+            "9.6p1": {
+              "hostname": [
+                "bastion.example.com"
+              ],
+              "identityfile": [
+                "~/.ssh/id_rsa",
+                "~/.ssh/id_ecdsa",
+                "~/.ssh/id_ecdsa_sk",
+                "~/.ssh/id_ed25519",
+                "~/.ssh/id_ed25519_sk",
+                "~/.ssh/id_xmss",
+                "~/.ssh/id_dsa"
+              ],
+              "port": [
+                "22"
+              ],
+              "proxyjump": [],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "ops"
+              ]
+            },
+            "9.9p2": {
+              "hostname": [
+                "bastion.example.com"
+              ],
+              "identityfile": [
+                "~/.ssh/id_rsa",
+                "~/.ssh/id_ecdsa",
+                "~/.ssh/id_ecdsa_sk",
+                "~/.ssh/id_ed25519",
+                "~/.ssh/id_ed25519_sk",
+                "~/.ssh/id_xmss"
+              ],
+              "port": [
+                "22"
+              ],
+              "proxyjump": [],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "ops"
+              ]
+            },
+            "10.2p1": {
+              "hostname": [
+                "bastion.example.com"
+              ],
+              "identityfile": [
+                "~/.ssh/id_rsa",
+                "~/.ssh/id_ecdsa",
+                "~/.ssh/id_ecdsa_sk",
+                "~/.ssh/id_ed25519",
+                "~/.ssh/id_ed25519_sk"
+              ],
+              "port": [
+                "22"
+              ],
+              "proxyjump": [],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "ops"
+              ]
+            }
+          }
+        },
+        {
+          "host": "other",
+          "expected": {
+            "9.6p1": {
+              "hostname": [
+                "other"
+              ],
+              "identityfile": [
+                "~/.ssh/id_rsa",
+                "~/.ssh/id_ecdsa",
+                "~/.ssh/id_ecdsa_sk",
+                "~/.ssh/id_ed25519",
+                "~/.ssh/id_ed25519_sk",
+                "~/.ssh/id_xmss",
+                "~/.ssh/id_dsa"
+              ],
+              "port": [
+                "22"
+              ],
+              "proxyjump": [],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "hostname": [
+                "other"
+              ],
+              "identityfile": [
+                "~/.ssh/id_rsa",
+                "~/.ssh/id_ecdsa",
+                "~/.ssh/id_ecdsa_sk",
+                "~/.ssh/id_ed25519",
+                "~/.ssh/id_ed25519_sk",
+                "~/.ssh/id_xmss"
+              ],
+              "port": [
+                "22"
+              ],
+              "proxyjump": [],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "hostname": [
+                "other"
+              ],
+              "identityfile": [
+                "~/.ssh/id_rsa",
+                "~/.ssh/id_ecdsa",
+                "~/.ssh/id_ecdsa_sk",
+                "~/.ssh/id_ed25519",
+                "~/.ssh/id_ed25519_sk"
+              ],
+              "port": [
+                "22"
+              ],
+              "proxyjump": [],
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "realistic-wildcards-and-exceptions",
+      "title": "Wildcard blocks with negation exceptions",
+      "tags": [
+        "realistic",
+        "negation",
+        "wildcard"
+      ],
+      "asserts": [
+        "identityfile",
+        "port",
+        "serveraliveinterval",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host *.dev !db.dev\n  User devuser\n  IdentityFile ~/.ssh/dev_key\nHost db.dev\n  User dbuser\n  Port 5432\nHost * !*.dev\n  ServerAliveInterval 15\n"
+      },
+      "queries": [
+        {
+          "host": "web.dev",
+          "expected": {
+            "9.6p1": {
+              "identityfile": [
+                "~/.ssh/dev_key"
+              ],
+              "port": [
+                "22"
+              ],
+              "serveraliveinterval": [
+                "0"
+              ],
+              "user": [
+                "devuser"
+              ]
+            },
+            "9.9p2": {
+              "identityfile": [
+                "~/.ssh/dev_key"
+              ],
+              "port": [
+                "22"
+              ],
+              "serveraliveinterval": [
+                "0"
+              ],
+              "user": [
+                "devuser"
+              ]
+            },
+            "10.2p1": {
+              "identityfile": [
+                "~/.ssh/dev_key"
+              ],
+              "port": [
+                "22"
+              ],
+              "serveraliveinterval": [
+                "0"
+              ],
+              "user": [
+                "devuser"
+              ]
+            }
+          }
+        },
+        {
+          "host": "db.dev",
+          "expected": {
+            "9.6p1": {
+              "identityfile": [
+                "~/.ssh/id_rsa",
+                "~/.ssh/id_ecdsa",
+                "~/.ssh/id_ecdsa_sk",
+                "~/.ssh/id_ed25519",
+                "~/.ssh/id_ed25519_sk",
+                "~/.ssh/id_xmss",
+                "~/.ssh/id_dsa"
+              ],
+              "port": [
+                "5432"
+              ],
+              "serveraliveinterval": [
+                "0"
+              ],
+              "user": [
+                "dbuser"
+              ]
+            },
+            "9.9p2": {
+              "identityfile": [
+                "~/.ssh/id_rsa",
+                "~/.ssh/id_ecdsa",
+                "~/.ssh/id_ecdsa_sk",
+                "~/.ssh/id_ed25519",
+                "~/.ssh/id_ed25519_sk",
+                "~/.ssh/id_xmss"
+              ],
+              "port": [
+                "5432"
+              ],
+              "serveraliveinterval": [
+                "0"
+              ],
+              "user": [
+                "dbuser"
+              ]
+            },
+            "10.2p1": {
+              "identityfile": [
+                "~/.ssh/id_rsa",
+                "~/.ssh/id_ecdsa",
+                "~/.ssh/id_ecdsa_sk",
+                "~/.ssh/id_ed25519",
+                "~/.ssh/id_ed25519_sk"
+              ],
+              "port": [
+                "5432"
+              ],
+              "serveraliveinterval": [
+                "0"
+              ],
+              "user": [
+                "dbuser"
+              ]
+            }
+          }
+        },
+        {
+          "host": "prod.example.com",
+          "expected": {
+            "9.6p1": {
+              "identityfile": [
+                "~/.ssh/id_rsa",
+                "~/.ssh/id_ecdsa",
+                "~/.ssh/id_ecdsa_sk",
+                "~/.ssh/id_ed25519",
+                "~/.ssh/id_ed25519_sk",
+                "~/.ssh/id_xmss",
+                "~/.ssh/id_dsa"
+              ],
+              "port": [
+                "22"
+              ],
+              "serveraliveinterval": [
+                "15"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "identityfile": [
+                "~/.ssh/id_rsa",
+                "~/.ssh/id_ecdsa",
+                "~/.ssh/id_ecdsa_sk",
+                "~/.ssh/id_ed25519",
+                "~/.ssh/id_ed25519_sk",
+                "~/.ssh/id_xmss"
+              ],
+              "port": [
+                "22"
+              ],
+              "serveraliveinterval": [
+                "15"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "identityfile": [
+                "~/.ssh/id_rsa",
+                "~/.ssh/id_ecdsa",
+                "~/.ssh/id_ecdsa_sk",
+                "~/.ssh/id_ed25519",
+                "~/.ssh/id_ed25519_sk"
+              ],
+              "port": [
+                "22"
+              ],
+              "serveraliveinterval": [
+                "15"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "realistic-dropin-overrides",
+      "title": "Drop-in directory with ordered files and first-value-wins",
+      "tags": [
+        "realistic",
+        "include-relative",
+        "first-value"
+      ],
+      "asserts": [
+        "identityfile",
+        "port",
+        "serveraliveinterval",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Include conf.d/*.conf\n",
+        "home/.ssh/conf.d/00-global.conf": "Host *\n  ServerAliveInterval 20\n  User defaultuser\n",
+        "home/.ssh/conf.d/10-web.conf": "Host web\n  User webuser\n  Port 2201\n",
+        "home/.ssh/conf.d/20-db.conf": "Host db\n  User dbuser\n  Port 5432\n",
+        "home/.ssh/conf.d/99-identity.conf": "Host *\n  IdentityFile ~/.ssh/id_work\n"
+      },
+      "queries": [
+        {
+          "host": "web",
+          "expected": {
+            "9.6p1": {
+              "identityfile": [
+                "~/.ssh/id_work"
+              ],
+              "port": [
+                "2201"
+              ],
+              "serveraliveinterval": [
+                "20"
+              ],
+              "user": [
+                "defaultuser"
+              ]
+            },
+            "9.9p2": {
+              "identityfile": [
+                "~/.ssh/id_work"
+              ],
+              "port": [
+                "2201"
+              ],
+              "serveraliveinterval": [
+                "20"
+              ],
+              "user": [
+                "defaultuser"
+              ]
+            },
+            "10.2p1": {
+              "identityfile": [
+                "~/.ssh/id_work"
+              ],
+              "port": [
+                "2201"
+              ],
+              "serveraliveinterval": [
+                "20"
+              ],
+              "user": [
+                "defaultuser"
+              ]
+            }
+          }
+        },
+        {
+          "host": "db",
+          "expected": {
+            "9.6p1": {
+              "identityfile": [
+                "~/.ssh/id_work"
+              ],
+              "port": [
+                "5432"
+              ],
+              "serveraliveinterval": [
+                "20"
+              ],
+              "user": [
+                "defaultuser"
+              ]
+            },
+            "9.9p2": {
+              "identityfile": [
+                "~/.ssh/id_work"
+              ],
+              "port": [
+                "5432"
+              ],
+              "serveraliveinterval": [
+                "20"
+              ],
+              "user": [
+                "defaultuser"
+              ]
+            },
+            "10.2p1": {
+              "identityfile": [
+                "~/.ssh/id_work"
+              ],
+              "port": [
+                "5432"
+              ],
+              "serveraliveinterval": [
+                "20"
+              ],
+              "user": [
+                "defaultuser"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-exec-negated-or-user",
+      "title": "Match user criterion alone in a fresh file",
+      "tags": [
+        "match",
+        "match-user"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Match user alice\n  User aliceuser\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        },
+        {
+          "host": "beta",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "russh-stricthostkeychecking-accept-new",
+      "title": "StrictHostKeyChecking accept-new value",
+      "tags": [
+        "value",
+        "match-none"
+      ],
+      "asserts": [
+        "stricthostkeychecking"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  StrictHostKeyChecking accept-new\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "stricthostkeychecking": [
+                "accept-new"
+              ]
+            },
+            "9.9p2": {
+              "stricthostkeychecking": [
+                "accept-new"
+              ]
+            },
+            "10.2p1": {
+              "stricthostkeychecking": [
+                "accept-new"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "russh-inline-comment-in-host-block",
+      "title": "Inline comment inside a Host block",
+      "tags": [
+        "comments",
+        "quoting"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User alice # note\n  Port 2222\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "russh-quoted-value",
+      "title": "Double-quoted value inside Host block",
+      "tags": [
+        "quoting",
+        "value"
+      ],
+      "asserts": [
+        "identityfile",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User \"alice\"\n  IdentityFile \"~/.ssh/a\"\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "identityfile": [
+                "~/.ssh/a"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "identityfile": [
+                "~/.ssh/a"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "identityfile": [
+                "~/.ssh/a"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "russh-invalid-port-error",
+      "title": "Invalid Port value is rejected",
+      "tags": [
+        "value",
+        "error-parity"
+      ],
+      "expect_exit": 255,
+      "asserts": [],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  Port notaport\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {}
+        }
+      ]
+    },
+    {
+      "id": "russh-equals-value",
+      "title": "Keyword=value inside a Host block",
+      "tags": [
+        "quoting",
+        "whitespace",
+        "value"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User=alice\n  Port=2222\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "russh-top-level-tab-option",
+      "title": "Top-level option with tab separator",
+      "tags": [
+        "whitespace",
+        "global"
+      ],
+      "asserts": [
+        "serveraliveinterval",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "ServerAliveInterval\t30\nHost alpha\n  User alice\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "serveraliveinterval": [
+                "30"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "russh-hostname-leading-whitespace",
+      "title": "Host block with indented option lines",
+      "tags": [
+        "whitespace"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n    User alice\n    Port 2222\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2222"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "russh-host-quoted-pattern",
+      "title": "Quoted Host pattern is literal",
+      "tags": [
+        "quoting",
+        "host"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host \"alpha\"\n  User quotedhost\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "quotedhost"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "quotedhost"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "quotedhost"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "russh-host-pattern-question-mid",
+      "title": "Question mark wildcard in the middle of a Host pattern",
+      "tags": [
+        "wildcard",
+        "host"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host app-?-web\n  User qmid\n"
+      },
+      "queries": [
+        {
+          "host": "app-1-web",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "qmid"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "qmid"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "qmid"
+              ]
+            }
+          }
+        },
+        {
+          "host": "app--web",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        },
+        {
+          "host": "app-12-web",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "russh-two-identityfiles-quoted",
+      "title": "Two IdentityFile lines with one quoted path",
+      "tags": [
+        "identityfile",
+        "list",
+        "quoting"
+      ],
+      "asserts": [
+        "identityfile"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  IdentityFile ~/.ssh/plain\n  IdentityFile \"~/.ssh/quoted\"\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "identityfile": [
+                "~/.ssh/plain",
+                "~/.ssh/quoted"
+              ]
+            },
+            "9.9p2": {
+              "identityfile": [
+                "~/.ssh/plain",
+                "~/.ssh/quoted"
+              ]
+            },
+            "10.2p1": {
+              "identityfile": [
+                "~/.ssh/plain",
+                "~/.ssh/quoted"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "asyncssh-host-case-insensitive-pattern",
+      "title": "Case-sensitive Host pattern should not match uppercase alias",
+      "tags": [
+        "host",
+        "case"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host *.example.com\n  User lower\n"
+      },
+      "queries": [
+        {
+          "host": "WEB.Example.com",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "node-host-question-single",
+      "title": "Host ? wildcard single character",
+      "tags": [
+        "host",
+        "wildcard"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host node-?\n  User single\n"
+      },
+      "queries": [
+        {
+          "host": "node-a",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "single"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "single"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "single"
+              ]
+            }
+          }
+        },
+        {
+          "host": "node-ab",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "node-include-relative",
+      "title": "Include file sets User and Port",
+      "tags": [
+        "include",
+        "include-relative"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Include inc.conf\nHost alpha\n  User main\n",
+        "home/.ssh/inc.conf": "Host alpha\n  User included\n  Port 2201\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2201"
+              ],
+              "user": [
+                "included"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2201"
+              ],
+              "user": [
+                "included"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2201"
+              ],
+              "user": [
+                "included"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "node-sendenv-two-lines",
+      "title": "SendEnv across two lines",
+      "tags": [
+        "list",
+        "sendenv"
+      ],
+      "asserts": [
+        "sendenv"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  SendEnv FOO\n  SendEnv BAR\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "sendenv": [
+                "FOO",
+                "BAR"
+              ]
+            },
+            "9.9p2": {
+              "sendenv": [
+                "FOO",
+                "BAR"
+              ]
+            },
+            "10.2p1": {
+              "sendenv": [
+                "FOO",
+                "BAR"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "node-localforward-two-lines",
+      "title": "LocalForward across two lines",
+      "tags": [
+        "list",
+        "localforward"
+      ],
+      "asserts": [
+        "localforward"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  LocalForward 8080 localhost:80\n  LocalForward 8081 localhost:81\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "localforward": [
+                "8080 [localhost]:80",
+                "8081 [localhost]:81"
+              ]
+            },
+            "9.9p2": {
+              "localforward": [
+                "8080 [localhost]:80",
+                "8081 [localhost]:81"
+              ]
+            },
+            "10.2p1": {
+              "localforward": [
+                "8080 [localhost]:80",
+                "8081 [localhost]:81"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "node-certificatefile-two-lines",
+      "title": "CertificateFile across two lines",
+      "tags": [
+        "list",
+        "certificatefile"
+      ],
+      "asserts": [
+        "certificatefile"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  CertificateFile ~/.ssh/c1.pub\n  CertificateFile ~/.ssh/c2.pub\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "certificatefile": [
+                "~/.ssh/c1.pub",
+                "~/.ssh/c2.pub"
+              ]
+            },
+            "9.9p2": {
+              "certificatefile": [
+                "~/.ssh/c1.pub",
+                "~/.ssh/c2.pub"
+              ]
+            },
+            "10.2p1": {
+              "certificatefile": [
+                "~/.ssh/c1.pub",
+                "~/.ssh/c2.pub"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-negation-overrides-positive-same-block",
+      "title": "A negated pattern in the same Host line vetoes a positive match",
+      "tags": [
+        "host",
+        "negation"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha !alpha\n  User vetoed\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-match-ignores-hostname",
+      "title": "Host blocks match the command-line alias, not the configured HostName",
+      "tags": [
+        "host",
+        "wildcard",
+        "hostname"
+      ],
+      "asserts": [
+        "hostname",
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host db\n  HostName db.internal.example\n  User dbuser\nHost *.internal.example\n  Port 5555\n"
+      },
+      "queries": [
+        {
+          "host": "db",
+          "expected": {
+            "9.6p1": {
+              "hostname": [
+                "db.internal.example"
+              ],
+              "port": [
+                "22"
+              ],
+              "user": [
+                "dbuser"
+              ]
+            },
+            "9.9p2": {
+              "hostname": [
+                "db.internal.example"
+              ],
+              "port": [
+                "22"
+              ],
+              "user": [
+                "dbuser"
+              ]
+            },
+            "10.2p1": {
+              "hostname": [
+                "db.internal.example"
+              ],
+              "port": [
+                "22"
+              ],
+              "user": [
+                "dbuser"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-user-sees-earlier-user",
+      "title": "Match user observes a User set by an earlier Match block",
+      "tags": [
+        "match",
+        "match-user"
+      ],
+      "asserts": [
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Match host alpha\n  User alice\nMatch user alice\n  Port 2223\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "2223"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "2223"
+              ],
+              "user": [
+                "alice"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "2223"
+              ],
+              "user": [
+                "alice"
+              ]
+            }
+          }
+        },
+        {
+          "host": "beta",
+          "expected": {
+            "9.6p1": {
+              "port": [
+                "22"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "port": [
+                "22"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "port": [
+                "22"
+              ],
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-host-sees-earlier-hostname",
+      "title": "Match host sees a HostName assigned earlier in the file",
+      "tags": [
+        "match",
+        "match-host",
+        "tokens"
+      ],
+      "asserts": [
+        "hostname",
+        "port",
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Match host alpha\n  User original\nHost alpha\n  HostName real.example.net\nMatch host real.example.net\n  Port 2200\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "hostname": [
+                "real.example.net"
+              ],
+              "port": [
+                "2200"
+              ],
+              "user": [
+                "original"
+              ]
+            },
+            "9.9p2": {
+              "hostname": [
+                "real.example.net"
+              ],
+              "port": [
+                "2200"
+              ],
+              "user": [
+                "original"
+              ]
+            },
+            "10.2p1": {
+              "hostname": [
+                "real.example.net"
+              ],
+              "port": [
+                "2200"
+              ],
+              "user": [
+                "original"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "list-identityfile-relative",
+      "title": "Relative IdentityFile path is preserved",
+      "tags": [
+        "list",
+        "identityfile"
+      ],
+      "asserts": [
+        "identityfile"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  IdentityFile keys/id_ed25519\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "identityfile": [
+                "keys/id_ed25519"
+              ]
+            },
+            "9.9p2": {
+              "identityfile": [
+                "keys/id_ed25519"
+              ]
+            },
+            "10.2p1": {
+              "identityfile": [
+                "keys/id_ed25519"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "host-pattern-bracket-literal",
+      "title": "Bracket characters in Host patterns are literal, not character classes",
+      "tags": [
+        "host",
+        "wildcard"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Host host[0-9]\n  User bracket\n"
+      },
+      "queries": [
+        {
+          "host": "host0",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "ubuntu"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "ubuntu"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "include-relative-base-is-dot-ssh",
+      "title": "Relative Include inside an included file resolves against ~/.ssh, not the including file's directory",
+      "tags": [
+        "include",
+        "include-relative"
+      ],
+      "asserts": [
+        "user"
+      ],
+      "files": {
+        "home/.ssh/config": "Include sub/a.conf\n",
+        "home/.ssh/sub/a.conf": "Include b.conf\n",
+        "home/.ssh/b.conf": "Host alpha\n  User fromdotssh\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "user": [
+                "fromdotssh"
+              ]
+            },
+            "9.9p2": {
+              "user": [
+                "fromdotssh"
+              ]
+            },
+            "10.2p1": {
+              "user": [
+                "fromdotssh"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "syntax-hash-inside-quoted",
+      "title": "Hash inside a double-quoted value is not a comment",
+      "tags": [
+        "quoting",
+        "comments"
+      ],
+      "asserts": [
+        "identityfile"
+      ],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  IdentityFile \"/tmp/keys/a#b\"\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {
+            "9.6p1": {
+              "identityfile": [
+                "/tmp/keys/a#b"
+              ]
+            },
+            "9.9p2": {
+              "identityfile": [
+                "/tmp/keys/a#b"
+              ]
+            },
+            "10.2p1": {
+              "identityfile": [
+                "/tmp/keys/a#b"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "syntax-empty-value-error",
+      "title": "Option without a value is rejected",
+      "tags": [
+        "error-parity"
+      ],
+      "expect_exit": 255,
+      "asserts": [],
+      "files": {
+        "home/.ssh/config": "Host alpha\n  User\n"
+      },
+      "queries": [
+        {
+          "host": "alpha",
+          "expected": {}
+        }
+      ]
+    }
+  ]
+}

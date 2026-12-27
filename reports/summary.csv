@@ -1,0 +1,6 @@
+adapter,language,library,pinned_version,observed_version,evaluations,correct,documented_gap,clean_refusal,silently_wrong,unsupported,silent_value_divergence,error_acceptance,cases_with_divergence,cases_with_silent_value_divergence
+paramiko,Python,paramiko,5.1.0,5.1.0,612,484,63,27,38,0,21,17,39,7
+asyncssh,Python,asyncssh,2.25.0,2.25.0,612,563,0,1,33,15,15,18,17,5
+kevinburke-ssh_config,Go,github.com/kevinburke/ssh_config,v1.6.0,v1.6.0,612,433,3,87,89,0,51,38,47,13
+ssh2-config,Node.js,ssh2-config,0.1.0,0.1.0,612,323,0,181,108,0,105,3,80,34
+russh-config,Rust,russh-config,0.67.0,0.67.0,612,283,36,159,59,75,36,23,90,12

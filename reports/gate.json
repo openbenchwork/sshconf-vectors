@@ -1,0 +1,128 @@
+{
+  "schema": "sshconf-vectors/gate/v1",
+  "criteria": [
+    {
+      "id": "S1-corpus-and-oracle",
+      "description": "Checked-in JSON corpus covers the 150-case target, has expected values for 3 pinned real OpenSSH versions, and reproduces with zero drift against real ssh -G.",
+      "threshold": "cases>=150, versions>=3, oracle_drift==0",
+      "observed": {
+        "cases": 151,
+        "versions": 3,
+        "queries": 204,
+        "oracle_drift": 0,
+        "evidence_errors": []
+      },
+      "passed": true
+    },
+    {
+      "id": "S2-real-adapters-full-coverage",
+      "description": "At least 5 real pinned library adapters evaluated on every case/query/version with no coverage gaps, extra/duplicate cells, or harness errors.",
+      "threshold": "adapters>=5, coverage_missing==0, coverage_extra==0, harness_errors==0",
+      "observed": {
+        "adapters": 5,
+        "adapter_names": [
+          "paramiko",
+          "asyncssh",
+          "kevinburke-ssh_config",
+          "ssh2-config",
+          "russh-config"
+        ],
+        "evaluations": 3060,
+        "coverage_missing": 0,
+        "coverage_extra": 0,
+        "duplicate_cells": 0,
+        "harness_errors": 0,
+        "adapter_errors": []
+      },
+      "passed": true
+    },
+    {
+      "id": "S3-silent-errors-across-libraries",
+      "description": "Silent value divergences (oracle accepted, adapter accepted with wrong value, distinct adapter/case/option findings) total >=10 and span >=3 libraries.",
+      "threshold": "silent_findings>=10, libraries_with_silent_findings>=3",
+      "observed": {
+        "silent_findings": 89,
+        "libraries_with_silent_findings": 5,
+        "libraries": [
+          "asyncssh",
+          "kevinburke-ssh_config",
+          "paramiko",
+          "russh-config",
+          "ssh2-config"
+        ],
+        "silent_cells": 228,
+        "error_acceptances_excluded": 99
+      },
+      "passed": true
+    },
+    {
+      "id": "S4-classification-and-reports",
+      "description": "Every cell is classified; every documented_gap cell cites prior art in the manifest; divergence matrix/summary artifacts are consistent with recomputed counts.",
+      "threshold": "unclassified_cells==0, missing_citations==0, report_consistency_errors==0",
+      "observed": {
+        "classified_cells": 3060,
+        "unclassified_cells": 0,
+        "documented_gap_cells": 102,
+        "missing_citations": 0,
+        "report_consistency_errors": 0,
+        "report_errors_sample": []
+      },
+      "passed": true
+    },
+    {
+      "id": "S5-minimized-reproducers",
+      "description": "At least 10 distinct silent findings have minimized config reproducers verified to preserve OpenSSH 10.2p1 values while the adapter still diverges.",
+      "threshold": "verified_minimized>=10, unverified_minimized==0",
+      "observed": {
+        "minimized_entries": 76,
+        "verified_minimized": 76,
+        "unverified_minimized": 0,
+        "distinct_silent_findings_covered": 87,
+        "integrity_errors": []
+      },
+      "passed": true
+    }
+  ],
+  "kill_criteria": [
+    {
+      "id": "K1-fewer-than-10-silent-errors",
+      "description": "Proposal kill: fewer than 10 silent errors in total (distinct adapter/case/option silent value findings).",
+      "observed": {
+        "silent_findings": 89
+      },
+      "triggered": false
+    },
+    {
+      "id": "K2-fewer-than-3-libraries",
+      "description": "Fewer than 3 distinct libraries exhibit a silent value divergence.",
+      "observed": {
+        "libraries_with_silent_findings": 5,
+        "libraries": [
+          "asyncssh",
+          "kevinburke-ssh_config",
+          "paramiko",
+          "russh-config",
+          "ssh2-config"
+        ]
+      },
+      "triggered": false
+    }
+  ],
+  "all_success_passed": true,
+  "kill_triggered": false,
+  "gate_passed": true,
+  "corpus_sha256": "4c86a79252336ea4e9cfb5a3ef49512023729e5fa5b1d974c4facb51cfc0bbfc",
+  "prior_art_verified": "2026-12-27",
+  "openssh_versions": [
+    "9.6p1",
+    "9.9p2",
+    "10.2p1"
+  ],
+  "pinned_adapters": {
+    "paramiko": "5.1.0",
+    "asyncssh": "2.25.0",
+    "kevinburke-ssh_config": "v1.6.0",
+    "ssh2-config": "0.1.0",
+    "russh-config": "0.67.0"
+  }
+}

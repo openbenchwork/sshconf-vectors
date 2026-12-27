@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sshconf-vectors"
+version = "0.1.0"
+description = "Shared ssh_config conformance corpus judged by real OpenSSH ssh -G across five libraries"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11,<4"
+authors = [{ name = "Moy Yuan" }]
+keywords = ["ssh_config", "openssh", "conformance", "testing", "paramiko", "asyncssh", "russh-config", "ssh2-config"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "paramiko==5.1.0",
+    "asyncssh==2.25.0",
+    "invoke==3.0.3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.urls]
+Repository = "https://github.com/openbenchwork/sshconf-vectors"
+Issues = "https://github.com/openbenchwork/sshconf-vectors/issues"
+
+[project.scripts]
+sshconf-vectors = "sshconf_vectors.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "live: test needs Docker, pinned OpenSSH binaries, and built Node/Go/Rust adapters",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = [".runtime", "reports/minimized", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]

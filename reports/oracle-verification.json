@@ -1,0 +1,13 @@
+{
+  "schema": "sshconf-vectors/oracle-verification/v1",
+  "openssh_versions": [
+    "9.6p1",
+    "9.9p2",
+    "10.2p1"
+  ],
+  "cases": 151,
+  "queries": 204,
+  "corpus_sha256": "4c86a79252336ea4e9cfb5a3ef49512023729e5fa5b1d974c4facb51cfc0bbfc",
+  "oracle_drift": [],
+  "verified_exit_codes": "all per-version expected exits matched"
+}
