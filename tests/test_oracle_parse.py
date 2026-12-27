@@ -47,6 +47,7 @@ def test_build_oracle_script_quotes_hosts_and_versions(corpus):
     assert "/opt/openssh/10.2p1/bin/ssh -G other" in script
     assert "find /home/ubuntu -type d -exec chmod 700" in script
     assert "find /home/ubuntu -type f -exec chmod 600" in script
-    assert "cp -r /cases/host-literal-match/home/." in script
+    assert "cp -r /cases/host-literal-match/. /home/ubuntu/case/" in script
+    assert "cp -r /cases/host-literal-match/home/. /home/ubuntu/" in script
     assert "env -i HOME=/home/ubuntu" in script
     assert "--network" not in script  # isolation is a docker run flag

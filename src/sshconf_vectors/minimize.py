@@ -219,11 +219,13 @@ class OracleSession:
         shutil.rmtree(self.work, ignore_errors=True)
 
     def run(self, files: dict[str, str], host: str) -> tuple[int, str, dict[str, list[str]]]:
-        root_prefix = "/stage/candidate"
+        root_prefix = "/home/ubuntu/case"
         self.write_candidate(files, root_prefix)
         script = (
             "chmod -R u+rwx /home/ubuntu 2>/dev/null || true; "
             "find /home/ubuntu -mindepth 1 -delete 2>/dev/null || true; "
+            "mkdir -p /home/ubuntu/case; "
+            "cp -r /stage/candidate/. /home/ubuntu/case/ 2>/dev/null || true; "
             "cp -r /stage/candidate/home/. /home/ubuntu/ 2>/dev/null || true; "
             "find /home/ubuntu -type d -exec chmod 700 {} + 2>/dev/null || true; "
             "find /home/ubuntu -type f -exec chmod 600 {} + 2>/dev/null || true; "

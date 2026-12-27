@@ -90,6 +90,7 @@ def build_oracle_script(cases: tuple[Case, ...], versions: tuple[str, ...]) -> s
     for case in cases:
         cid = case.id
         lines.append("clean_home")
+        lines.append(f"mkdir -p /home/ubuntu/case && cp -r /cases/{cid}/. /home/ubuntu/case/")
         lines.append(f"cp -r /cases/{cid}/home/. /home/ubuntu/")
         lines.append("find /home/ubuntu -type d -exec chmod 700 {} + 2>/dev/null || true")
         lines.append("find /home/ubuntu -type f -exec chmod 600 {} + 2>/dev/null || true")
@@ -124,8 +125,11 @@ def run_oracle(
         out_dir.mkdir()
         out_dir.chmod(0o777)
         for case in cases:
-            # `{root}` resolves to the container-visible case directory.
-            materialize_case(case, cases_dir / case.id, root_placeholder=f"{CONTAINER_WORK_ROOT}/{case.id}")
+            # `{root}` resolves to a copy inside the container user's home
+            # (made by the runner script as uid 1000), so OpenSSH's ownership
+            # and permission checks pass even when the host runner has a
+            # different uid (for example GitHub Actions runner uid 1001).
+            materialize_case(case, cases_dir / case.id, root_placeholder=f"{CONTAINER_HOME}/case")
         script = work / "run.sh"
         script.write_text(build_oracle_script(cases, versions), encoding="utf-8")
         script.chmod(0o644)
